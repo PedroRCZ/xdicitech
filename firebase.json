@@ -8,6 +8,9 @@
       ".git",
       ".gitignore",
       "README.md",
+      "PRODUCT.md",
+      "DESIGN.md",
+      "xdicitech_web_oficial_cotizador_interactivo.html",
       "**/.*"
     ],
     "cleanUrls": true,
