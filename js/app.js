@@ -406,10 +406,8 @@ function filterPortfolio(category) {
 }
 
 // ==========================================================================
-// 4. MODALES ACCESIBLES (DETALLE DE PROYECTO & BIO IG)
+// 4. MODALES NATIVOS (<dialog> TOP LAYER) & MENÚ MÓVIL
 // ==========================================================================
-let lastFocusedElement = null;
-
 function openProjectModal(projectId) {
     const project = portfolioProjects.find(p => p.id === projectId);
     if (!project) return;
@@ -417,8 +415,6 @@ function openProjectModal(projectId) {
     const content = document.getElementById('project-modal-content');
     const modal = document.getElementById('project-modal');
     if (!content || !modal) return;
-
-    lastFocusedElement = document.activeElement;
 
     const areaMap = {
         web: 'Desarrollo Web & Sistemas',
@@ -449,7 +445,7 @@ function openProjectModal(projectId) {
                         <span class="inline-block px-3 py-1 rounded-full bg-[#FF6B2B]/15 border border-[#FF6B2B]/40 text-[#FF9E75] font-mono text-xs mb-3">
                             ${project.badge}
                         </span>
-                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h3>
+                        <h1 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h1>
                         <p class="text-sm text-[#D1DAE6] mt-2">${project.subtitle}</p>
 
                         <p class="text-sm text-[#F8FAFC] leading-relaxed mt-5 pt-5 border-t border-[#222C40]">
@@ -481,7 +477,7 @@ function openProjectModal(projectId) {
                     <span class="inline-block px-3 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-[#93C5FD] font-mono text-xs mb-3">
                         ${project.badge}
                     </span>
-                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h3>
+                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h1>
                     <p class="text-sm text-[#D1DAE6] mt-2">${project.subtitle}</p>
                 </div>
 
@@ -520,43 +516,52 @@ function openProjectModal(projectId) {
         `;
     }
 
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-
-    const closeBtn = modal.querySelector('button');
-    if (closeBtn) closeBtn.focus();
+    if (!modal.open && typeof modal.showModal === 'function') {
+        modal.showModal();
+    }
 }
 
 function closeProjectModal() {
     const modal = document.getElementById('project-modal');
-    if (!modal || modal.classList.contains('hidden')) return;
+    if (!modal) return;
     const video = modal.querySelector('video');
     if (video) video.pause();
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
-    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-        lastFocusedElement.focus();
+    if (modal.open && typeof modal.close === 'function') {
+        modal.close();
     }
 }
 
 function toggleBioModal(show) {
     const modal = document.getElementById('bio-modal');
-    if (!modal) return;
+    if (!modal || typeof modal.showModal !== 'function') return;
     if (show) {
-        lastFocusedElement = document.activeElement;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-        const closeBtn = modal.querySelector('button');
-        if (closeBtn) closeBtn.focus();
-    } else if (!modal.classList.contains('hidden')) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
+        if (!modal.open) modal.showModal();
+    } else if (modal.open) {
+        modal.close();
+    }
+}
+
+function initNativeDialogs() {
+    const projectModal = document.getElementById('project-modal');
+    if (projectModal) {
+        projectModal.addEventListener('close', () => {
+            const video = projectModal.querySelector('video');
+            if (video) video.pause();
+        });
+    }
+
+    // Fallback progresivo para navegadores sin <dialog closedby="any"> (ej. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+            dialog.addEventListener('pointerup', (e) => {
+                if (pressedOutside && outside(e, dialog)) dialog.close();
+            });
         }
     }
 }
@@ -579,18 +584,8 @@ function toggleMobileMenu(forceState) {
 }
 
 // ==========================================================================
-// 5. ACORDEÓN FAQ & COTIZADOR WHATSAPP
+// 5. COTIZADOR WHATSAPP
 // ==========================================================================
-function toggleFaq(button) {
-    const item = button.closest('.faq-item');
-    if (!item) return;
-
-    const isOpen = item.getAttribute('data-open') === 'true';
-    const nextState = !isOpen;
-
-    item.setAttribute('data-open', nextState ? 'true' : 'false');
-    button.setAttribute('aria-expanded', nextState ? 'true' : 'false');
-}
 
 let selectedCategory = 'Video IA & Motion Graphics';
 
@@ -711,6 +706,7 @@ const RocketLoader = {
 // 6. INICIALIZACIÓN
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+    initNativeDialogs();
     initHeroTimecode();
     renderPortfolio('all');
     updateWhatsAppPreview();
@@ -730,8 +726,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-        closeProjectModal();
-        toggleBioModal(false);
         toggleMobileMenu(false);
     }
 });
@@ -745,7 +739,6 @@ window.openProjectModal = openProjectModal;
 window.closeProjectModal = closeProjectModal;
 window.toggleBioModal = toggleBioModal;
 window.toggleMobileMenu = toggleMobileMenu;
-window.toggleFaq = toggleFaq;
 window.setQuoteCategory = setQuoteCategory;
 window.selectServiceAndScroll = selectServiceAndScroll;
 window.selectPlanAndScroll = selectPlanAndScroll;

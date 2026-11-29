@@ -312,25 +312,54 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   6. MODALES, PÍLDORA FLOTANTE Y ACORDEÓN FAQ
+   6. MODALES NATIVOS (<dialog>), PÍLDORA FLOTANTE Y ACORDEÓN (<details>)
    -------------------------------------------------------------------------- */
-.modal-backdrop {
-    transition: opacity 220ms var(--ease-out);
+dialog.studio-dialog {
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    max-width: min(56rem, calc(100vw - 1.5rem));
+    max-height: 92dvh;
+    color: var(--ink-primary);
 }
 
-.modal-panel {
-    transform-origin: center;
-    animation: modalEnter 240ms var(--ease-out) forwards;
+dialog.studio-dialog[open] {
+    display: flex;
+    flex-direction: column;
 }
 
-@keyframes modalEnter {
-    from {
-        opacity: 0;
-        transform: scale(0.96);
+dialog.studio-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.studio-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgba(4, 6, 9, 0.84);
+    backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.studio-dialog[open] {
+        transition:
+            opacity 220ms var(--ease-out),
+            transform 220ms var(--ease-out);
     }
-    to {
-        opacity: 1;
-        transform: scale(1);
+
+    dialog.studio-dialog[open]::backdrop {
+        transition: opacity 220ms var(--ease-out);
+    }
+
+    @starting-style {
+        dialog.studio-dialog[open] {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+
+        dialog.studio-dialog[open]::backdrop {
+            opacity: 0;
+        }
     }
 }
 
@@ -349,29 +378,41 @@ body {
     pointer-events: auto;
 }
 
-/* Acordeón FAQ accesible */
-.faq-answer {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 220ms var(--ease-out), opacity 200ms var(--ease-out);
-    opacity: 0;
+/* Acordeón FAQ nativo con <details> + ::details-content (Baseline moderno) */
+details.faq-details > summary {
+    list-style: none;
+    cursor: pointer;
 }
 
-.faq-item[data-open="true"] .faq-answer {
-    grid-template-rows: 1fr;
-    opacity: 1;
+details.faq-details > summary::-webkit-details-marker {
+    display: none;
 }
 
-.faq-answer-inner {
-    overflow: hidden;
-}
-
-.faq-chevron {
+details.faq-details .faq-chevron {
     transition: transform 200ms var(--ease-out);
 }
 
-.faq-item[data-open="true"] .faq-chevron {
+details.faq-details[open] .faq-chevron {
     transform: rotate(180deg);
+}
+
+details.faq-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+details.faq-details:not([open])::details-content {
+    block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    details.faq-details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 240ms;
+        transition-timing-function: var(--ease-out);
+        transition-behavior: allow-discrete;
+    }
 }
 
 /* Transición de tarjetas del portafolio al filtrar */
@@ -385,24 +426,43 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   7. SCROLLBARS PERSONALIZADOS Y COMPATIBILIDAD 404
+   7. SCROLLBARS ESTÁNDAR (scrollbar-color/width + fallback @supports)
    -------------------------------------------------------------------------- */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--bg-recessed);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--line-dark-strong);
-    border-radius: 4px;
+:root {
+    --scrollbar-thumb: #384766;
+    --scrollbar-track: #040609;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
 }
 
 .modal-scrollbar {
+    --scrollbar-thumb: #384766;
+    --scrollbar-track: #040609;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     scrollbar-width: thin;
-    scrollbar-color: var(--line-dark-strong) var(--bg-recessed);
+}
+
+@supports not (scrollbar-color: auto) {
+    :root,
+    .modal-scrollbar {
+        scrollbar-width: auto;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track,
+    .modal-scrollbar::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    ::-webkit-scrollbar-thumb,
+    .modal-scrollbar::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 4px;
+    }
 }
 
 @keyframes spaceFloat {
