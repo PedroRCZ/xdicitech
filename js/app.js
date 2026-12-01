@@ -256,14 +256,10 @@ const portfolioProjects = [
             'Terminal de Caja (/cajero) en 2s con anti-fraude 60s',
             'Gift Cards con unboxing, geofencing GPS y Dashboard ROI'
         ],
+        screenshot: 'images/projects/vuelve-hero.png',
         liveUrl: 'https://vuelv.web.app/landing',
         liveDomain: 'vuelv.web.app/landing',
-        liveStats: [
-            { value: '10s', label: 'Alta QR' },
-            { value: '2s', label: 'En caja' },
-            { value: '0', label: 'Apps' }
-        ],
-        tech: ['Firebase Cloud', 'Google Wallet', 'Escáner QR', 'WhatsApp & GPS'],
+        tech: ['Firebase Cloud', 'Google Wallet', 'Escáner QR'],
         accent: 'cobalt',
         icon: 'ph-qr-code'
     },
@@ -273,21 +269,17 @@ const portfolioProjects = [
         featuredSpan: 'lg:col-span-4',
         badge: 'E-commerce · Visor 3D',
         title: 'Space Print 3D — Tienda y Cotizador STL',
-        subtitle: 'Plataforma web para laboratorio de impresión 3D en resina y filamento con visor WebGL de modelos .STL y pedidos por WhatsApp.',
+        subtitle: 'Plataforma de impresión 3D en resina y filamento con visor WebGL de modelos .STL y pedidos por WhatsApp.',
         description: 'Sitio web y tienda en producción para Space Print 3D (Machala, con envíos a todo Ecuador). Integra un catálogo dinámico en Firestore con 65+ productos filtrables por material (Resina 4K SLA y Filamento PLA+), guía visual de escalas, galería de trabajos reales y un asistente de cotización en 3 pasos con visor 3D WebGL local para archivos .STL que calcula dimensiones aproximadas antes de enviar la orden a WhatsApp.',
         highlights: [
             'Visor 3D WebGL local para archivos .STL con cálculo de medidas',
             'Catálogo dinámico (65+ productos) con filtros y carrito WhatsApp',
             'Galería de trabajos reales, PWA y panel admin en Firestore'
         ],
+        screenshot: 'images/projects/spaceprint3d-hero.png',
         liveUrl: 'https://spaceprint3d.run.place/',
         liveDomain: 'spaceprint3d.run.place',
-        liveStats: [
-            { value: 'STL', label: 'Visor 3D' },
-            { value: '65+', label: 'Catálogo' },
-            { value: '500+', label: 'Piezas' }
-        ],
-        tech: ['WebGL 3D', 'Firebase Firestore', 'Tailwind CSS', 'PWA + WhatsApp'],
+        tech: ['WebGL 3D', 'Firestore', 'Tailwind CSS'],
         accent: 'cobalt',
         icon: 'ph-cube-transparent'
     },
@@ -304,7 +296,8 @@ const portfolioProjects = [
             'Carrito con subtotal automático y sin comisiones',
             'Envío de orden estructurada directo a WhatsApp'
         ],
-        tech: ['Tailwind CSS', 'JavaScript', 'WhatsApp API', 'SEO Local'],
+        stageType: 'whatsapp-commerce',
+        tech: ['Tailwind CSS', 'JavaScript', 'WhatsApp API'],
         accent: 'cobalt',
         icon: 'ph-shopping-bag-open'
     },
@@ -321,7 +314,8 @@ const portfolioProjects = [
             'Lineamientos de tono comercial y copy B2B',
             'Manual aplicable a redes, web y piezas de venta'
         ],
-        tech: ['Identidad Visual', 'Manual de Marca', 'Estrategia B2B', 'Copywriting'],
+        stageType: 'brand-system',
+        tech: ['Identidad Visual', 'Sistema Gráfico', 'Estrategia B2B'],
         accent: 'signal',
         icon: 'ph-bezier-curve',
         reelUrl: 'https://www.instagram.com/xdicitech/p/DP5Pr4bjf8Y/'
@@ -339,7 +333,8 @@ const portfolioProjects = [
             'Activación remota de relés industriales vía web',
             'Alertas automáticas a WhatsApp ante anomalías'
         ],
-        tech: ['ESP32 / C++', 'Sensores IoT', 'Relés Potencia', 'Alertas Móviles'],
+        stageType: 'iot-telemetry',
+        tech: ['ESP32 / C++', 'Sensores IoT', 'Relés Potencia'],
         accent: 'emerald',
         icon: 'ph-cpu'
     },
@@ -356,11 +351,146 @@ const portfolioProjects = [
             'Bitácora digital con fecha y hora en la nube',
             'Notificación móvil instantánea para administradores'
         ],
-        tech: ['Electrónica Digital', 'Microcontroladores', 'Sensores', 'Cloud Log'],
+        stageType: 'iot-access',
+        tech: ['Electrónica Digital', 'Sensores', 'Cloud Log'],
         accent: 'emerald',
         icon: 'ph-shield-check'
     }
 ];
+
+function renderProjectVisualStage(p, isHeroCard) {
+    const aspectClass = isHeroCard ? 'aspect-[16/10]' : 'aspect-video';
+
+    if (p.video) {
+        return `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-[#040609] mb-5 cursor-pointer border border-[#1E273B]" onclick="openProjectModal('${p.id}')">
+                <video src="${p.video}" poster="${p.poster}" loop muted playsinline preload="metadata"
+                    onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"
+                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"></video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+                    <span class="px-3 py-1 rounded-md bg-[#06080D]/90 backdrop-blur-sm text-xs font-mono text-[#F8FAFC] inline-flex items-center gap-1.5 border border-white/10">
+                        <i class="ph-fill ph-play text-[#FF6B2B]"></i>
+                        <span>Reproducir pieza</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-md bg-[#06080D]/85 text-[11px] font-mono text-[#D1DAE6]">HD · Reel</span>
+                </div>
+            </div>
+        `;
+    }
+
+    if (p.screenshot) {
+        return `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-[#040609] border border-[#222C40] mb-5 cursor-pointer flex flex-col" onclick="openProjectModal('${p.id}')">
+                <div class="h-7 px-3 bg-[#090D16] border-b border-[#1D2538] flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
+                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
+                    </div>
+                    <span class="font-mono text-[10px] text-[#94A3B8] truncate px-2 inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
+                        <span class="truncate">${p.liveDomain || p.liveUrl}</span>
+                    </span>
+                    <i class="ph-bold ph-arrow-up-right text-[11px] text-[#60A5FA]" aria-hidden="true"></i>
+                </div>
+                <div class="relative flex-1 overflow-hidden bg-[#040609]">
+                    <img src="${p.screenshot}" alt="Vista previa de ${p.title}" loading="lazy"
+                        class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+                    <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#040609]/80 to-transparent pointer-events-none"></div>
+                </div>
+            </div>
+        `;
+    }
+
+    const stageSpecimens = {
+        'whatsapp-commerce': `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#0B1220] via-[#070B13] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex items-center justify-center" onclick="openProjectModal('${p.id}')">
+                <div class="w-full max-w-[260px] rounded-xl bg-[#0E131F] border border-[#243047] p-3.5 shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
+                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#1E273B]">
+                        <span class="font-mono text-[10px] text-[#93C5FD]">CATÁLOGO MÓVIL</span>
+                        <span class="font-mono text-[10px] text-[#34D399]">0% COMISIÓN</span>
+                    </div>
+                    <div class="space-y-2 mb-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-[#F8FAFC] font-medium">2× Combo Clásico</span>
+                            <span class="font-mono text-[#D1DAE6]">$18.00</span>
+                        </div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-[#F8FAFC] font-medium">1× Edición Especial</span>
+                            <span class="font-mono text-[#D1DAE6]">$30.00</span>
+                        </div>
+                    </div>
+                    <div class="rounded-lg bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-1.5 flex items-center justify-between text-[11px] font-semibold text-[#6EE7B7]">
+                        <span class="inline-flex items-center gap-1.5"><i class="ph-fill ph-whatsapp-logo"></i> Enviar orden · $48.00</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        `,
+        'brand-system': `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#141016] via-[#0A0D16] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex items-center justify-between gap-4" onclick="openProjectModal('${p.id}')">
+                <div class="space-y-1.5">
+                    <span class="font-mono text-[10px] tracking-widest text-[#FF9E75] uppercase block">Sistema Visual B2B</span>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white leading-none transition-transform duration-500 ease-out group-hover:translate-x-1">x-Di-Ci-Tech</div>
+                    <div class="flex items-center gap-1.5 pt-2">
+                        <span class="w-6 h-2.5 rounded-sm bg-[#FF6B2B]"></span>
+                        <span class="w-6 h-2.5 rounded-sm bg-[#3B82F6]"></span>
+                        <span class="w-6 h-2.5 rounded-sm bg-[#F4F2EC]"></span>
+                        <span class="w-6 h-2.5 rounded-sm bg-[#161F33] border border-white/15"></span>
+                    </div>
+                </div>
+                <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#06080D] border border-[#2A354D] flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-105">
+                    <i class="ph-duotone ph-bezier-curve text-3xl text-[#FF6B2B]"></i>
+                </div>
+            </div>
+        `,
+        'iot-telemetry': `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#071512] via-[#070D14] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex flex-col justify-between" onclick="openProjectModal('${p.id}')">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#6EE7B7]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span> NODE ESP32 · ONLINE
+                    </span>
+                    <span class="font-mono text-[10px] text-[#94A3B8]">MQTT / WEB</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 my-auto py-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
+                        <span class="font-mono text-[10px] text-[#94A3B8] block">SONDA 01</span>
+                        <span class="font-display font-bold text-lg text-white">2.4°C</span>
+                    </div>
+                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
+                        <span class="font-mono text-[10px] text-[#94A3B8] block">RELÉ AC</span>
+                        <span class="font-display font-bold text-lg text-[#34D399]">ACTIVO</span>
+                    </div>
+                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
+                        <span class="font-mono text-[10px] text-[#94A3B8] block">ALERTA</span>
+                        <span class="font-display font-bold text-lg text-[#F8FAFC]">WA OK</span>
+                    </div>
+                </div>
+            </div>
+        `,
+        'iot-access': `
+            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#081316] via-[#080C14] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex flex-col justify-between" onclick="openProjectModal('${p.id}')">
+                <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] text-[#6EE7B7]">BITÁCORA CLOUD</span>
+                    <span class="font-mono text-[10px] text-[#94A3B8]">24/7 MONITOR</span>
+                </div>
+                <div class="space-y-2 my-auto py-1 transition-transform duration-500 ease-out group-hover:translate-x-1">
+                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2B3A] px-3 py-2 flex items-center justify-between text-xs">
+                        <span class="text-[#F8FAFC] inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span> Bodega Principal</span>
+                        <span class="font-mono text-[11px] text-[#6EE7B7]">CERRADA</span>
+                    </div>
+                    <div class="rounded-lg bg-[#0B121D] border border-[#3B261D] px-3 py-2 flex items-center justify-between text-xs">
+                        <span class="text-[#F8FAFC] inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#FF6B2B]"></span> Acceso Fuera Horario</span>
+                        <span class="font-mono text-[11px] text-[#FF9E75]">ALERTA 22:14</span>
+                    </div>
+                </div>
+            </div>
+        `
+    };
+
+    return stageSpecimens[p.stageType] || '';
+}
 
 function renderPortfolio(filter = 'all') {
     const grid = document.getElementById('portfolio-grid');
@@ -371,9 +501,9 @@ function renderPortfolio(filter = 'all') {
         : portfolioProjects.filter(p => p.category === filter);
 
     const badgeStyles = {
-        signal: 'bg-[#FF6B2B]/15 text-[#FF9E75] border-[#FF6B2B]/40',
-        cobalt: 'bg-[#3B82F6]/15 text-[#93C5FD] border-[#3B82F6]/40',
-        emerald: 'bg-[#10B981]/15 text-[#6EE7B7] border-[#10B981]/40'
+        signal: 'text-[#FF9E75]',
+        cobalt: 'text-[#93C5FD]',
+        emerald: 'text-[#6EE7B7]'
     };
 
     grid.innerHTML = filtered.map((p, idx) => {
@@ -381,107 +511,56 @@ function renderPortfolio(filter = 'all') {
         const isHeroCard = filter === 'all' && idx < 2;
         const badgeClass = badgeStyles[p.accent] || badgeStyles.cobalt;
         const delayMs = Math.min(idx * 45, 220);
+        const visualStage = renderProjectVisualStage(p, isHeroCard);
 
-        const accentDot = {
-            signal: 'text-[#FF6B2B]',
-            cobalt: 'text-[#60A5FA]',
-            emerald: 'text-[#34D399]'
-        }[p.accent] || 'text-[#60A5FA]';
-
-        const mediaBlock = p.video ? `
-            <div class="relative rounded-xl overflow-hidden ${isHeroCard ? 'aspect-[16/10]' : 'aspect-video'} bg-[#040609] mb-5 cursor-pointer" onclick="openProjectModal('${p.id}')">
-                <video src="${p.video}" poster="${p.poster}" loop muted playsinline preload="metadata"
-                    onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"
-                    class="w-full h-full object-cover"></video>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                    <span class="px-3 py-1 rounded-md bg-[#06080D]/90 text-xs font-mono text-[#F8FAFC] inline-flex items-center gap-1.5">
-                        <i class="ph-fill ph-play text-[#FF6B2B]"></i>
-                        <span>Reproducir pieza</span>
-                    </span>
-                    <span class="px-2.5 py-1 rounded-md bg-[#06080D]/85 text-[11px] font-mono text-[#D1DAE6]">HD · Reel</span>
-                </div>
-            </div>
-        ` : (p.liveUrl && p.liveStats ? `
-            <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
-                class="group block rounded-xl bg-[#06080D] border border-[#222C40] hover:border-[#3B82F6]/60 p-4 mb-5 transition-colors">
-                <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[#1A2233]">
-                    <span class="inline-flex items-center gap-2 font-mono text-[11px] text-[#D1DAE6] truncate">
-                        <span class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
-                        <span class="truncate">${p.liveDomain || p.liveUrl}</span>
-                    </span>
-                    <span class="font-mono text-[11px] text-[#93C5FD] group-hover:text-white inline-flex items-center gap-1 shrink-0">
-                        <span>Abrir</span>
-                        <i class="ph-bold ph-arrow-up-right"></i>
-                    </span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    ${p.liveStats.map(s => `
-                        <div class="rounded-lg bg-[#0E131F] border border-[#1E273B] px-2.5 py-2 text-center">
-                            <div class="font-display font-bold text-base text-white leading-tight">${s.value}</div>
-                            <div class="font-mono text-[10px] text-[#94A3B8] mt-0.5">${s.label}</div>
-                        </div>
-                    `).join('')}
-                </div>
-            </a>
-        ` : '');
-
-        const highlightsBlock = (!p.video && Array.isArray(p.highlights) && p.highlights.length) ? `
-            <ul class="space-y-2 mb-5 pt-3 border-t border-[#1A2233]">
-                ${p.highlights.map(item => `
-                    <li class="flex items-start gap-2 text-xs text-[#C7D2E2] leading-snug">
-                        <i class="ph-bold ph-check ${accentDot} mt-0.5 shrink-0" aria-hidden="true"></i>
-                        <span>${item}</span>
-                    </li>
-                `).join('')}
-            </ul>
-        ` : '';
-
-        const actionBlock = p.liveUrl ? `
-            <div class="flex items-center gap-2.5">
-                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press flex-1 py-3 px-3.5 rounded-xl bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/40 text-xs sm:text-sm font-semibold text-[#93C5FD] flex items-center justify-center gap-1.5">
-                    <span>Ver en vivo</span>
-                    <i class="ph-bold ph-arrow-up-right"></i>
+        const footerCta = p.liveUrl ? `
+            <div class="flex items-center gap-2 shrink-0">
+                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+                    class="btn-press px-3 py-1.5 rounded-lg bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/40 text-xs font-semibold text-[#93C5FD] hover:text-white inline-flex items-center gap-1">
+                    <span>Ver web</span>
+                    <i class="ph-bold ph-arrow-up-right text-[11px]"></i>
                 </a>
-                <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press flex-1 py-3 px-3.5 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-1.5">
-                    <span>Caso técnico</span>
-                    <i class="ph-bold ph-arrow-right text-[#FF6B2B]"></i>
+                <button type="button" onclick="openProjectModal('${p.id}')"
+                    class="btn-press px-3 py-1.5 rounded-lg bg-[#161F33] hover:bg-[#1E2A44] text-xs font-semibold text-white inline-flex items-center gap-1">
+                    <span>Caso</span>
+                    <i class="ph-bold ph-arrow-right text-[#FF6B2B] text-[11px]"></i>
                 </button>
             </div>
         ` : `
-            <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press w-full py-3 px-4 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-sm font-semibold text-white flex items-center justify-between">
-                <span>${p.video ? 'Abrir reproductor y caso técnico' : 'Ver especificaciones del caso'}</span>
-                <i class="ph-bold ph-arrow-up-right text-[#FF6B2B]"></i>
+            <button type="button" onclick="openProjectModal('${p.id}')"
+                class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-[#161F33] hover:bg-[#1E2A44] text-xs font-semibold text-white inline-flex items-center gap-1.5">
+                <span>${p.video ? 'Reproducir' : 'Ver caso'}</span>
+                <i class="ph-bold ph-arrow-up-right text-[#FF6B2B] text-[11px]"></i>
             </button>
         `;
 
         return `
-            <article class="studio-card studio-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${spanClass}" data-reveal style="--delay: ${delayMs}ms;">
+            <article class="group studio-card studio-card-interactive rounded-2xl p-5 sm:p-6 flex flex-col justify-between ${spanClass}" data-reveal style="--delay: ${delayMs}ms;">
                 <div>
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <span class="px-3 py-1 rounded-full font-mono text-xs font-medium border ${badgeClass}">
+                    ${visualStage}
+
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeClass}">
                             ${p.badge}
                         </span>
-                        <i class="ph-duotone ${p.icon} text-2xl text-[#94A3B8]" aria-hidden="true"></i>
+                        <i class="ph-duotone ${p.icon} text-lg text-[#64748B]" aria-hidden="true"></i>
                     </div>
 
-                    ${mediaBlock}
-
-                    <h3 class="font-display font-bold ${isHeroCard ? 'text-2xl sm:text-[1.65rem]' : 'text-xl'} text-white leading-snug mb-2">
-                        ${p.title}
+                    <h3 class="font-display font-bold ${isHeroCard ? 'text-2xl sm:text-[1.6rem]' : 'text-lg sm:text-xl'} text-white leading-snug mb-2">
+                        <button type="button" onclick="openProjectModal('${p.id}')" class="text-left hover:text-[#FF9E75] transition-colors">
+                            ${p.title}
+                        </button>
                     </h3>
-                    <p class="text-sm text-[#D1DAE6] leading-relaxed ${highlightsBlock ? 'mb-4' : 'mb-5'}">
+                    <p class="text-sm text-[#C7D2E2] leading-relaxed line-clamp-2 mb-5">
                         ${p.subtitle}
                     </p>
-
-                    ${highlightsBlock}
                 </div>
 
-                <div class="pt-4 border-t border-[#222C40]">
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        ${p.tech.map(t => `<span class="px-2.5 py-1 rounded-md bg-[#06080D] text-[#D1DAE6] font-mono text-xs">${t}</span>`).join('')}
-                    </div>
-                    ${actionBlock}
+                <div class="pt-3.5 border-t border-[#1D2538] flex items-center justify-between gap-3">
+                    <span class="font-mono text-[11px] text-[#94A3B8] truncate">
+                        ${p.tech.slice(0, 3).join(' · ')}
+                    </span>
+                    ${footerCta}
                 </div>
             </article>
         `;
@@ -599,6 +678,24 @@ function openProjectModal(projectId) {
                     <h1 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h1>
                     <p class="text-sm text-[#D1DAE6] mt-2">${project.subtitle}</p>
                 </div>
+
+                ${project.screenshot ? `
+                    <div class="rounded-xl overflow-hidden border border-[#222C40] bg-[#040609]">
+                        <div class="h-8 px-3.5 bg-[#090D16] border-b border-[#1D2538] flex items-center justify-between">
+                            <div class="flex items-center gap-1.5" aria-hidden="true">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
+                            </div>
+                            <span class="font-mono text-[11px] text-[#94A3B8] inline-flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                                <span>${project.liveDomain || project.liveUrl}</span>
+                            </span>
+                            <span class="w-6"></span>
+                        </div>
+                        <img src="${project.screenshot}" alt="Captura en vivo de ${project.title}" class="w-full max-h-[320px] object-cover object-top">
+                    </div>
+                ` : ''}
 
                 ${project.liveUrl ? `
                     <div class="p-3.5 rounded-xl bg-[#06080D] border border-[#222C40] flex flex-wrap items-center justify-between gap-3">
