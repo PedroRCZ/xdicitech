@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>xDiciTech | Estudio de Cine Comercial IA, Ingeniería Web &amp; Automatización</title>
-    <meta name="description" content="xDiciTech por Pedro Cruz en Machala, Ecuador. Producción audiovisual con Google Veo 3.1 y After Effects, plataformas web de alta conversión a WhatsApp e ingeniería IoT.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050505">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#050505">
+    <title>xDiciTech | Videos Comerciales, Diseño 3D y Páginas Web que Venden</title>
+    <meta name="description" content="Estudio creativo y tecnológico en Machala, Ecuador por Pedro Cruz. Creamos videos comerciales de impacto, animación 3D, páginas web rápidas y catálogos conectados a tu WhatsApp.">
+    <link rel="icon" type="image/png" href="images/logo-xdicitech.png">
+    <link rel="apple-touch-icon" href="images/logo-xdicitech.png">
 
-    <!-- Google Fonts: Bricolage Grotesque, Manrope, JetBrains Mono -->
+    <!-- Google Fonts: Kanit (Display), Manrope (Body), JetBrains Mono (Accents) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -19,10 +23,13 @@
 
     <script>
         tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true
+            },
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['"Bricolage Grotesque"', 'sans-serif'],
+                        display: ['"Kanit"', 'sans-serif'],
                         sans: ['"Manrope"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     }
@@ -31,914 +38,640 @@
         }
     </script>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261212e">
 </head>
 <body class="antialiased">
 
-    <!-- ========================================================== -->
-    <!-- BARRA DE NAVEGACIÓN ARQUITECTÓNICA                         -->
-    <!-- ========================================================== -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#06080D]/92 border-b border-[#222C40]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
+    <!-- Enlace de acceso rápido por teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-            <!-- Marca -->
-            <a href="#" class="flex items-center gap-3 group shrink-0">
-                <div class="w-10 h-10 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-                    <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
-                        <circle cx="50" cy="50" r="46" fill="#06080D" stroke="#FF6B2B" stroke-width="5" />
-                        <polygon points="18,18 47,44 82,82 53,56" fill="#3B82F6" />
-                        <path d="M58 28 C64 22, 73 22, 78 27 C83 32, 83 41, 77 47 L67 57 L52 42 Z" fill="#FFFFFF" />
-                        <circle cx="63" cy="46" r="4.2" fill="#06080D" />
-                        <path d="M42 72 C36 78, 27 78, 22 73 C17 68, 17 59, 23 53 L33 43 L48 58 Z" fill="#FFFFFF" />
-                        <circle cx="37" cy="54" r="4.2" fill="#06080D" />
-                        <circle cx="50" cy="50" r="8" fill="#FF6B2B" stroke="#06080D" stroke-width="2.5" />
-                    </svg>
-                </div>
-                <div>
-                    <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">xDici<span class="text-[#FF6B2B]">Tech</span></span>
-                    <span class="text-[11px] text-[#94A3B8] font-mono tracking-wide mt-1 block leading-none">ESTUDIO CREATIVO &amp; TECH</span>
-                </div>
-            </a>
+    <!-- Barra GPU de Progreso de Lectura -->
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-            <!-- Enlaces Desktop -->
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[#D1DAE6]" aria-label="Navegación principal">
-                <a href="#portafolio" class="hover:text-white transition-colors py-2">Portafolio</a>
-                <a href="#pipeline" class="hover:text-white transition-colors py-2">Cómo producimos</a>
-                <a href="#servicios" class="hover:text-white transition-colors py-2">Servicios</a>
-                <a href="#planes" class="hover:text-white transition-colors py-2">Planes</a>
-                <a href="#faq" class="hover:text-white transition-colors py-2">Preguntas</a>
-            </nav>
-
-            <!-- Botones de Acción -->
-            <div class="flex items-center gap-2.5">
-                <button type="button" onclick="toggleBioModal(true)" class="btn-press hidden sm:inline-flex h-11 px-4 rounded-xl bg-[#0E131F] hover:bg-[#141B2B] border border-[#222C40] text-xs font-semibold text-[#F8FAFC] items-center gap-2" title="Vista rápida para biografía de Instagram">
-                    <i class="ph-bold ph-instagram-logo text-[#FF6B2B] text-base"></i>
-                    <span>Bio IG</span>
-                </button>
-                <a href="#cotizador" class="btn-press btn-signal h-11 px-4 sm:px-5 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2">
-                    <span>Iniciar proyecto</span>
-                    <i class="ph-bold ph-arrow-up-right text-sm"></i>
-                </a>
-                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="btn-press lg:hidden w-11 h-11 rounded-xl bg-[#0E131F] border border-[#222C40] text-[#F8FAFC] flex items-center justify-center">
-                    <i class="ph-bold ph-list text-xl"></i>
-                </button>
-            </div>
+    <!-- Menú Móvil Fullscreen -->
+    <nav id="mobile-menu" hidden inert class="mobile-drawer md:hidden flex flex-col justify-between" aria-label="Menú móvil">
+        <div class="space-y-3">
+            <a href="#estudio" onclick="toggleMobileMenu(false)" style="--i: 0;" class="mobile-drawer-item btn-press block py-3 border-b border-white/15 font-display font-bold text-3xl uppercase tracking-tight text-white">El Estudio</a>
+            <a href="#servicios" onclick="toggleMobileMenu(false)" style="--i: 1;" class="mobile-drawer-item btn-press block py-3 border-b border-white/15 font-display font-bold text-3xl uppercase tracking-tight text-white">Servicios</a>
+            <a href="#planes" onclick="toggleMobileMenu(false)" style="--i: 2;" class="mobile-drawer-item btn-press block py-3 border-b border-white/15 font-display font-bold text-3xl uppercase tracking-tight text-white">Planes</a>
+            <a href="#proyectos" onclick="toggleMobileMenu(false)" style="--i: 3;" class="mobile-drawer-item btn-press block py-3 border-b border-white/15 font-display font-bold text-3xl uppercase tracking-tight text-white">Proyectos</a>
+            <a href="#cotizador" onclick="toggleMobileMenu(false)" style="--i: 4;" class="mobile-drawer-item btn-press block py-3 border-b border-white/15 font-display font-bold text-3xl uppercase tracking-tight text-[#FF4D00]">Hablemos</a>
         </div>
+        <div class="mobile-drawer-item pt-6 flex items-center justify-between text-xs font-mono text-[#8A8A96]" style="--i: 5;">
+            <span>MACHALA · ECUADOR</span>
+            <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="text-white">@xdicitech</a>
+        </div>
+    </nav>
 
-        <!-- Menú Móvil -->
-        <nav id="mobile-menu" class="hidden lg:hidden border-t border-[#222C40] bg-[#06080D] px-4 py-4 space-y-1.5" aria-label="Menú móvil">
-            <a href="#portafolio" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] hover:bg-[#0E131F]">Portafolio multimedia</a>
-            <a href="#pipeline" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] hover:bg-[#0E131F]">Anatomía de producción IA</a>
-            <a href="#servicios" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] hover:bg-[#0E131F]">Servicios e ingeniería IoT</a>
-            <a href="#planes" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] hover:bg-[#0E131F]">Planes y soluciones</a>
-            <a href="#faq" onclick="toggleMobileMenu(false)" class="block px-4 py-3 rounded-xl text-sm font-semibold text-[#F8FAFC] hover:bg-[#0E131F]">Preguntas frecuentes</a>
-            <button type="button" onclick="toggleMobileMenu(false); toggleBioModal(true);" class="w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-[#FF9E75] hover:bg-[#0E131F] flex items-center gap-2">
-                <i class="ph-bold ph-instagram-logo"></i>
-                <span>Enlaces rápidos Instagram (@xdicitech)</span>
-            </button>
-        </nav>
-    </header>
-
-    <main>
+    <main id="main-content">
         <!-- ========================================================== -->
-        <!-- ACTO I (OSCURO): ESCENARIO EDITORIAL & MONITOR DE CINE IA  -->
+        <!-- 1. HERO: NAVBAR + GIANT WORDMARK + MAGNET 3D ASTRONAUT     -->
         <!-- ========================================================== -->
-        <section class="chapter-dark pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <section id="hero" class="hero-section px-5 sm:px-8 md:px-10">
 
-            <!-- Fila Editorial Superior: Ubicación y Firma -->
-            <div class="hero-choreo-fade flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#222C40] text-xs font-mono text-[#94A3B8]">
-                <span>DIRECCIÓN CREATIVA &amp; INGENIERÍA · PEDRO CRUZ</span>
-                <span>MACHALA, EL ORO — PROYECTOS EN TODO ECUADOR</span>
+            <!-- Navbar -->
+            <header class="hero-nav hero-anim-nav relative z-50 w-full flex items-center justify-between gap-6">
+                <!-- Brand Mark (Desktop & Mobile) -->
+                <a href="#hero" class="inline-flex items-center gap-2.5 shrink-0" aria-label="xDiciTech Inicio">
+                    <img src="images/logo-xdicitech.png" alt="Logo xDiciTech" width="38" height="38" class="w-8 h-8 md:w-9 md:h-9 rounded-full object-contain shrink-0">
+                    <span class="md:hidden font-display font-bold text-lg tracking-wide uppercase text-white">xDici<span class="text-[#FF4D00]">Tech</span></span>
+                </a>
+
+                <!-- Desktop Full-Width Spread Navigation -->
+                <nav class="hidden md:flex flex-1 items-center justify-between text-base lg:text-[1.3rem] max-w-4xl ml-auto" aria-label="Navegación principal">
+                    <a href="#estudio" class="hero-nav-link py-1">Estudio</a>
+                    <a href="#servicios" class="hero-nav-link py-1">Servicios</a>
+                    <a href="#proyectos" class="hero-nav-link py-1">Proyectos</a>
+                    <a href="#cotizador" class="hero-nav-link py-1">Hablemos</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" class="btn-press md:hidden w-11 h-11 rounded-full bg-[#0C0C0E] border border-white/20 text-[#F5F5F7] flex items-center justify-center shrink-0">
+                    <span class="hamburger-lines" aria-hidden="true">
+                        <span class="hamburger-line hamburger-line--top"></span>
+                        <span class="hamburger-line hamburger-line--mid"></span>
+                        <span class="hamburger-line hamburger-line--bot"></span>
+                    </span>
+                </button>
+            </header>
+
+            <!-- Giant Display Wordmark -->
+            <div class="relative z-10 overflow-hidden mt-4 sm:mt-3 md:-mt-2">
+                <h1 class="hero-heading hero-wordmark hero-anim-title">XDICITECH</h1>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-                <!-- Columna Editorial Izquierda -->
-                <div class="lg:col-span-6 space-y-6 lg:pt-2">
-                    <h1 class="hero-choreo-lead font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.03] tracking-[-0.032em] text-white text-balance">
-                        Cine comercial con IA y plataformas web que <span class="text-[#FF6B2B]">cierran ventas</span>.
-                    </h1>
-
-                    <p class="hero-choreo-support text-[#D1DAE6] text-base sm:text-lg leading-relaxed max-w-[54ch]">
-                        Mientras las agencias tradicionales repiten plantillas, en <strong class="text-white font-bold">xDiciTech</strong> producimos spots hiperrealistas con <strong class="text-white font-semibold">Google Veo 3.1 y After Effects</strong> y programamos ecosistemas web rápidos conectados directo a tu WhatsApp.
-                    </p>
-
-                    <!-- Acciones Primarias de Alto Contraste -->
-                    <div class="hero-choreo-actions flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#cotizador" class="btn-press btn-signal h-12 px-6 rounded-xl text-sm sm:text-base inline-flex items-center gap-2.5">
-                            <span>Cotizar mi proyecto</span>
-                            <i class="ph-bold ph-arrow-right"></i>
-                        </a>
-                        <a href="#portafolio" class="btn-press h-12 px-6 rounded-xl bg-[#0E131F] hover:bg-[#141B2B] border border-[#384766] text-white font-semibold text-sm sm:text-base inline-flex items-center gap-2.5">
-                            <i class="ph-fill ph-play text-[#FF6B2B]"></i>
-                            <span>Explorar portafolio</span>
-                        </a>
-                    </div>
-
-                    <!-- Diferenciadores Concretos Frente a Agencias Comunes -->
-                    <dl class="hero-choreo-fade pt-6 border-t border-[#222C40] grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                        <div>
-                            <dt class="font-display font-bold text-white flex items-center gap-2">
-                                <i class="ph-bold ph-film-slate text-[#FF6B2B]"></i>
-                                Impacto sin rodaje costoso
-                            </dt>
-                            <dd class="text-[#94A3B8] text-xs sm:text-sm mt-1">Comerciales de nivel cinematográfico listos para pauta en días.</dd>
-                        </div>
-                        <div>
-                            <dt class="font-display font-bold text-white flex items-center gap-2">
-                                <i class="ph-bold ph-lightning text-[#60A5FA]"></i>
-                                Código propio, cero plantillas
-                            </dt>
-                            <dd class="text-[#94A3B8] text-xs sm:text-sm mt-1">Webs optimizadas para datos móviles y pedidos directos por WhatsApp.</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <!-- Columna Derecha: Deck de Proyección en Vivo con Timecode -->
-                <div class="lg:col-span-6 hero-choreo-stage">
-                    <div class="studio-card rounded-2xl p-4 sm:p-5">
-                        <!-- Controles Superiores del Monitor -->
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-[#222C40]">
-                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Seleccionar reel en monitor">
-                                <button type="button" id="hero-reel-tab-machala" onclick="switchHeroReel('machala')" aria-pressed="true" class="btn-press px-3.5 py-2 rounded-lg text-xs font-bold bg-[#FF6B2B] text-[#06080D]">
-                                    Machala VFX
-                                </button>
-                                <button type="button" id="hero-reel-tab-veo" onclick="switchHeroReel('veo')" aria-pressed="false" class="btn-press px-3.5 py-2 rounded-lg text-xs font-semibold text-[#D1DAE6] hover:text-white bg-[#06080D] border border-[#222C40]">
-                                    Comercial Veo 3.1
-                                </button>
-                                <button type="button" id="hero-reel-tab-spartan" onclick="switchHeroReel('spartan')" aria-pressed="false" class="btn-press px-3.5 py-2 rounded-lg text-xs font-semibold text-[#D1DAE6] hover:text-white bg-[#06080D] border border-[#222C40]">
-                                    Render 3D
-                                </button>
-                            </div>
-
-                            <button type="button" onclick="toggleHeroMute()" class="btn-press px-3 py-2 rounded-lg bg-[#06080D] border border-[#222C40] text-[#F8FAFC] text-xs font-mono inline-flex items-center gap-1.5">
-                                <i id="hero-mute-icon" class="ph-bold ph-speaker-slash text-sm"></i>
-                                <span id="hero-mute-label">Audio OFF</span>
-                            </button>
-                        </div>
-
-                        <!-- Pantalla de Video con Barra de Tiempo GPU -->
-                        <div id="hero-stage-frame" class="reel-swap-transition relative rounded-xl overflow-hidden aspect-[16/10] bg-[#040609]">
-                            <video id="hero-reel-video" src="videos/stranger_things_machala.mp4" poster="videos/stranger_things_machala.jpg" autoplay loop muted playsinline class="w-full h-full object-cover"></video>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none"></div>
-
-                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                                <span id="hero-reel-pipeline" class="px-2.5 py-1 rounded-md bg-[#06080D]/90 text-[11px] font-mono text-[#F8FAFC]">
-                                    Monumento real → Composición IA → After Effects 60fps
-                                </span>
-                                <span id="hero-reel-timecode" class="px-2.5 py-1 rounded-md bg-[#06080D]/90 text-[11px] font-mono text-[#FF9E75]">
-                                    00:00 / --:--
-                                </span>
-                            </div>
-
-                            <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
-                                <div>
-                                    <p id="hero-reel-title" class="font-display font-bold text-base sm:text-lg text-white leading-tight">Intervención "Machala Upside Down"</p>
-                                    <p id="hero-reel-meta" class="font-mono text-xs text-[#D1DAE6] mt-0.5">VFX + IA Generativa · Alcance orgánico local</p>
-                                </div>
-                                <a id="hero-reel-link" href="https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/" target="_blank" rel="noopener noreferrer" class="btn-press shrink-0 px-3.5 py-2 rounded-lg bg-white text-[#06080D] hover:bg-slate-200 font-bold text-xs inline-flex items-center gap-1.5">
-                                    <i class="ph-bold ph-instagram-logo"></i>
-                                    <span>Abrir Reel</span>
-                                </a>
-                            </div>
-
-                            <!-- Barra de Progreso en Tiempo Real -->
-                            <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/15 pointer-events-none">
-                                <div id="hero-reel-progress" class="reel-progress-fill h-full w-full bg-[#FF6B2B]"></div>
-                            </div>
-                        </div>
+            <!-- Floating Magnetic 3D Character Centerpiece: Stylized Astronaut-ODST -->
+            <div class="hero-magnet-anchor hero-anim-centerpiece">
+                <div id="hero-magnet" class="hero-magnet-inner">
+                    <div class="hero-character-stage">
+                        <div class="hero-character-glow" aria-hidden="true"></div>
+                        <img
+                            src="images/hero-avatar-pedro.webp"
+                            alt="Avatar 3D de Pedro Cruz, director creativo de xDiciTech"
+                            width="680"
+                            height="980"
+                            fetchpriority="high"
+                            decoding="async"
+                            draggable="false"
+                            class="hero-character-img"
+                        >
                     </div>
                 </div>
+            </div>
 
+            <!-- Hero Bottom Bar: Clear Value Blurb (Left) + Signature CTA (Right) -->
+            <div class="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-7 sm:pb-8 md:pb-10">
+                <p class="hero-anim-blurb font-display font-light uppercase tracking-wide leading-snug text-[#C8C8D0] text-xs sm:text-sm md:text-base lg:text-lg max-w-[270px] sm:max-w-[250px] md:max-w-[285px]">
+                    Videos con calidad de cine, diseño 3D y páginas web rápidas creadas para que tu marca destaque y venda más.
+                </p>
+
+                <div class="hero-anim-cta self-start sm:self-end">
+                    <a href="#cotizador" class="btn-press cta-signature">
+                        <span>Hablemos</span>
+                        <i class="ph-bold ph-arrow-up-right text-base" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- ========================================================== -->
-        <!-- BANDA ARQUITECTÓNICA DE CAPACIDADES & SECTORES             -->
+        <!-- 2. DUAL COUNTER-SCROLLING MARQUEE (REAL PROJECT MEDIA)     -->
         <!-- ========================================================== -->
-        <section aria-label="Especialidades clave" class="border-y border-[#222C40] bg-[#090D16]">
-            <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#222C40]">
-                <a href="#portafolio" class="capability-strip-item px-5 py-4 sm:px-6 sm:py-5 block">
-                    <span class="font-mono text-[11px] font-semibold text-[#FF9E75] block">01 · CINE COMERCIAL IA</span>
-                    <span class="font-display font-bold text-sm sm:text-base text-white mt-0.5 block">Google Veo 3.1 &amp; Runway</span>
-                </a>
-                <a href="#pipeline" class="capability-strip-item px-5 py-4 sm:px-6 sm:py-5 block">
-                    <span class="font-mono text-[11px] font-semibold text-[#93C5FD] block">02 · POSTPRODUCCIÓN</span>
-                    <span class="font-display font-bold text-sm sm:text-base text-white mt-0.5 block">After Effects 60 FPS &amp; 3D</span>
-                </a>
-                <a href="#servicios" class="capability-strip-item px-5 py-4 sm:px-6 sm:py-5 block">
-                    <span class="font-mono text-[11px] font-semibold text-[#93C5FD] block">03 · INGENIERÍA WEB</span>
-                    <span class="font-display font-bold text-sm sm:text-base text-white mt-0.5 block">Catálogos &amp; Embudo WhatsApp</span>
-                </a>
-                <a href="#servicios" class="capability-strip-item px-5 py-4 sm:px-6 sm:py-5 block">
-                    <span class="font-mono text-[11px] font-semibold text-[#6EE7B7] block">04 · HARDWARE CONECTADO</span>
-                    <span class="font-display font-bold text-sm sm:text-base text-white mt-0.5 block">Automatización ESP32 &amp; IoT</span>
-                </a>
+        <section id="reel-wall" aria-label="Muestra visual de trabajos de xDiciTech" class="dual-marquee-section pt-14 sm:pt-24 md:pt-32 pb-10 space-y-3">
+            <div id="marquee-row-1" class="marquee-row"></div>
+            <div id="marquee-row-2" class="marquee-row"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 3. ABOUT / EL ESTUDIO (4 3D SPACE/DESIGN ICONS + BIO)      -->
+        <!-- ========================================================== -->
+        <section id="estudio" class="about-section px-5 sm:px-8 md:px-10 py-28 sm:py-36 md:py-44">
+
+            <!-- 4 Corner Sculpted 3D Space & Design Objects (Exact 3D Jack Aesthetic) -->
+            <!-- Top-Left: 3D Ringed Space Planet -->
+            <div class="corner-emblem corner-emblem--left top-[4%] left-[2%] sm:left-[4%] md:left-[5%] w-[88px] sm:w-[144px] md:w-[196px]" data-corner-reveal style="transition-delay: 60ms; --float-delay: 0s;" aria-hidden="true">
+                <img src="images/icon-3d-planet.webp" alt="" width="440" height="291" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Top-Right: 3D Space Capsule Rocket -->
+            <div class="corner-emblem corner-emblem--right top-[3%] right-[2%] sm:right-[4%] md:right-[5%] w-[80px] sm:w-[132px] md:w-[180px]" data-corner-reveal style="transition-delay: 120ms; --float-delay: -1.4s;" aria-hidden="true">
+                <img src="images/icon-3d-rocket.webp" alt="" width="414" height="440" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Bottom-Left: 3D Translucent Creative Cinema Cube -->
+            <div class="corner-emblem corner-emblem--left bottom-[4%] left-[3%] sm:left-[6%] md:left-[8%] w-[80px] sm:w-[132px] md:w-[178px]" data-corner-reveal style="transition-delay: 180ms; --float-delay: -2.8s;" aria-hidden="true">
+                <img src="images/icon-3d-cube.webp" alt="" width="440" height="419" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Bottom-Right: 3D Metallic Cursor Pointer Arrow -->
+            <div class="corner-emblem corner-emblem--right bottom-[4%] right-[3%] sm:right-[6%] md:right-[8%] w-[72px] sm:w-[120px] md:w-[162px]" data-corner-reveal style="transition-delay: 230ms; --float-delay: -4.1s;" aria-hidden="true">
+                <img src="images/icon-3d-cursor.webp" alt="" width="330" height="440" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Center Column: Giant Heading + Scroll-Scrubbed Bio + Signature CTA -->
+            <div class="relative z-10 max-w-[640px] mx-auto text-center flex flex-col items-center">
+                <h2 class="hero-heading section-display-title" data-reveal>EL ESTUDIO</h2>
+
+                <p id="about-scrub-text" class="mt-10 sm:mt-14 md:mt-16 font-sans font-medium text-[#F5F5F7] text-lg sm:text-xl md:text-[1.45rem] leading-relaxed">
+                    Soy Pedro Cruz y desde Machala dirijo xDiciTech: un estudio donde unimos diseño, animación 3D, videos comerciales y páginas web modernas para que tu negocio deje de verse igual al resto, atraiga nuevos clientes y reciba pedidos todos los días.
+                </p>
+
+                <div class="mt-12 sm:mt-16 md:mt-20" data-reveal>
+                    <a href="#cotizador" class="btn-press cta-signature">
+                        <span>Iniciar proyecto</span>
+                        <i class="ph-bold ph-arrow-up-right text-base" aria-hidden="true"></i>
+                    </a>
+                </div>
             </div>
         </section>
 
         <!-- ========================================================== -->
-        <!-- 2. PORTAFOLIO EDITORIAL BENTO ASIMÉTRICO                   -->
+        <!-- 4. SERVICES SHEET (LIGHT POLARITY INVERSION: #ECEAE4)      -->
         <!-- ========================================================== -->
-        <section id="portafolio" class="chapter-dark py-20 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12" data-reveal>
-                <div class="lg:col-span-7">
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.028em]">
-                        Obra publicada y casos reales
-                    </h2>
-                    <p class="text-[#D1DAE6] text-base sm:text-lg mt-3 max-w-[58ch]">
-                        Producciones audiovisuales verificables, aplicaciones web progresivas e integraciones electrónicas construidas en estudio.
-                    </p>
-                </div>
+        <section id="servicios" class="services-sheet px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32">
+            <div class="max-w-5xl mx-auto">
 
-                <div class="lg:col-span-5 flex flex-wrap lg:justify-end gap-2" role="group" aria-label="Filtrar portafolio">
-                    <button type="button" onclick="filterPortfolio('all')" id="filter-all" aria-pressed="true" class="btn-press px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#FF6B2B] text-[#06080D]">
-                        Todos (9)
-                    </button>
-                    <button type="button" onclick="filterPortfolio('design')" id="filter-design" aria-pressed="false" class="btn-press px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#0E131F] text-[#D1DAE6] hover:text-white border border-[#222C40]">
-                        Cine IA &amp; Marca
-                    </button>
-                    <button type="button" onclick="filterPortfolio('web')" id="filter-web" aria-pressed="false" class="btn-press px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#0E131F] text-[#D1DAE6] hover:text-white border border-[#222C40]">
-                        Sistemas Web
-                    </button>
-                    <button type="button" onclick="filterPortfolio('iot')" id="filter-iot" aria-pressed="false" class="btn-press px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#0E131F] text-[#D1DAE6] hover:text-white border border-[#222C40]">
-                        Hardware IoT
-                    </button>
-                </div>
-            </div>
+                <!-- Giant Solid Display Heading -->
+                <h2 class="font-display font-black uppercase text-center text-[#09090B] section-display-title mb-14 sm:mb-20 md:mb-24" data-reveal>
+                    SERVICIOS
+                </h2>
 
-            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6"></div>
-        </section>
-
-        <!-- ========================================================== -->
-        <!-- 3. PIPELINE INTERACTIVO: POR QUÉ NO SOMOS UNA AGENCIA COMÚN-->
-        <!-- ========================================================== -->
-        <section id="pipeline" class="chapter-dark py-20 md:py-24 border-t border-[#222C40] bg-[#090D16]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end" data-reveal>
-                    <div class="lg:col-span-7">
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.028em] text-balance">
-                            Ingeniería de producción detrás de cada campaña
-                        </h2>
-                    </div>
-                    <div class="lg:col-span-5">
-                        <p class="text-[#D1DAE6] text-sm sm:text-base leading-relaxed">
-                            Cualquiera puede generar una imagen suelta; las marcas contratan a <strong class="text-white">xDiciTech</strong> por dirección narrativa, consistencia visual y conversión técnica medida. Explora cada etapa:
-                        </p>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" data-reveal style="--delay: 70ms;">
-                    <!-- Botones de Etapa -->
-                    <div class="lg:col-span-5 flex flex-col gap-3" role="tablist" aria-label="Etapas del pipeline de producción">
-                        <button type="button" id="pipe-tab-0" role="tab" aria-selected="true" onclick="switchPipelineStep(0)" class="btn-press text-left p-5 rounded-xl bg-[#141B2B] border border-[#FF6B2B] transition-colors">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="font-mono text-xs font-semibold text-[#FF9E75]">01 · DIRECCIÓN COMERCIAL</span>
-                                <i class="ph-bold ph-arrow-right text-[#FF6B2B]"></i>
-                            </div>
-                            <div class="font-display font-bold text-lg text-white">Guion y arquitectura de retención</div>
-                            <p class="text-xs text-[#94A3B8] mt-1">Estrategia para capturar atención en los primeros 3 segundos.</p>
-                        </button>
-
-                        <button type="button" id="pipe-tab-1" role="tab" aria-selected="false" onclick="switchPipelineStep(1)" class="btn-press text-left p-5 rounded-xl bg-[#0E131F] border border-[#222C40] hover:border-[#384766] transition-colors">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="font-mono text-xs font-semibold text-[#93C5FD]">02 · SÍNTESIS VEO 3.1 &amp; CGI 3D</span>
-                                <i class="ph-bold ph-arrow-right text-[#94A3B8]"></i>
-                            </div>
-                            <div class="font-display font-bold text-lg text-white">Rodaje virtual sin límites físicos</div>
-                            <p class="text-xs text-[#94A3B8] mt-1">Google Veo 3.1, Runway Gen-3 y Blender 3D integrados.</p>
-                        </button>
-
-                        <button type="button" id="pipe-tab-2" role="tab" aria-selected="false" onclick="switchPipelineStep(2)" class="btn-press text-left p-5 rounded-xl bg-[#0E131F] border border-[#222C40] hover:border-[#384766] transition-colors">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="font-mono text-xs font-semibold text-[#6EE7B7]">03 · AFTER EFFECTS &amp; WEB</span>
-                                <i class="ph-bold ph-arrow-right text-[#94A3B8]"></i>
-                            </div>
-                            <div class="font-display font-bold text-lg text-white">Master 60 FPS y cierre en WhatsApp</div>
-                            <p class="text-xs text-[#94A3B8] mt-1">Postproducción publicitaria unida a tu plataforma de ventas.</p>
-                        </button>
-                    </div>
-
-                    <!-- Visor Técnico de la Etapa Activa -->
-                    <div id="pipeline-display-panel" class="lg:col-span-7 studio-card reel-swap-transition rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
-                        <div>
-                            <span id="pipe-step-tag" class="inline-block px-3 py-1 rounded-full bg-[#FF6B2B]/15 border border-[#FF6B2B]/40 font-mono text-xs text-[#FF9E75] mb-4">
-                                FASE 01 / DIRECCIÓN COMERCIAL
-                            </span>
-                            <h3 id="pipe-title" class="font-display font-bold text-2xl sm:text-3xl text-white leading-snug mb-4">
-                                Guion de retención y arquitectura visual antes de generar un solo pixel
+                <!-- 5-Item Oversized Numbered Vertical List -->
+                <div class="divide-y-0">
+                    <!-- 01 -->
+                    <button type="button" onclick="selectServiceAndScroll('Video comercial')" class="service-row btn-press w-full text-left py-7 sm:py-9 md:py-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-14" data-reveal>
+                        <span class="service-num shrink-0 sm:w-[150px] md:w-[200px]">01</span>
+                        <div class="flex-1">
+                            <h3 class="font-display font-semibold uppercase tracking-wide text-xl sm:text-2xl md:text-3xl text-[#09090B]">
+                                Videos Comerciales de Impacto
                             </h3>
-                            <p id="pipe-summary" class="text-sm sm:text-base text-[#D1DAE6] leading-relaxed mb-6">
-                                La diferencia entre un video casero hecho con IA y un comercial que vende está en la dirección creativa. Analizamos el dolor de tu cliente ideal en los primeros 3 segundos y diseñamos cada plano con intención publicitaria.
+                            <p class="mt-2 text-sm sm:text-base md:text-lg text-[#27272D] opacity-85 max-w-2xl leading-relaxed">
+                                Creamos anuncios que parecen de película para lanzar tus productos y captar clientes en Instagram, TikTok y Facebook sin gastar miles en cámaras o actores.
                             </p>
                         </div>
+                        <i class="ph-bold ph-arrow-up-right hidden sm:block text-2xl text-[#09090B]/45 shrink-0" aria-hidden="true"></i>
+                    </button>
 
-                        <div class="space-y-4 pt-5 border-t border-[#222C40]">
-                            <div class="font-mono text-xs text-[#93C5FD] bg-[#040609] px-4 py-3 rounded-xl overflow-x-auto" id="pipe-code-box">
-                                prompt_spec: { camera: "anamorphic_35mm", lighting: "golden_hour_desert", pacing: "hook_0_3s", target: "conversion_meta_ads" }
-                            </div>
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                                <div>
-                                    <span id="pipe-spec-label" class="font-mono text-[11px] text-[#94A3B8] block">ENTREGABLE DE FASE</span>
-                                    <span id="pipe-spec-value" class="font-display font-bold text-sm sm:text-base text-white">Escaleta comercial + Dirección de arte + Hook visual</span>
-                                </div>
-                                <span id="pipe-advantage" class="text-xs font-medium text-[#6EE7B7] max-w-xs">
-                                    Sin improvisación: sabes exactamente qué historia contará tu marca antes de producir.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================== -->
-        <!-- ACTO II (DOSSIER PIEDRA CLARA): MÁXIMO CONTRASTE EJECUTIVO -->
-        <!-- ========================================================== -->
-        <section id="servicios" class="chapter-stone py-20 md:py-28 border-t border-[#D5D1C6]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <!-- Encabezado Editorial de Alto Contraste -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-12 border-b border-[#D5D1C6]" data-reveal>
-                    <div class="lg:col-span-8">
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#090C12] tracking-[-0.03em] text-balance">
-                            Capacidades diseñadas para empresas que buscan resultados reales
-                        </h2>
-                    </div>
-                    <div class="lg:col-span-4">
-                        <p class="text-[#2D3848] text-sm sm:text-base leading-relaxed">
-                            Unificamos dirección audiovisual, ingeniería de software y automatización electrónica bajo un solo estándar de calidad.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Dos Motores Principales en Hojas Arquitectónicas -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 mt-12">
-
-                    <!-- Servicio 1: Cine IA & Marca -->
-                    <div class="dossier-card dossier-card-interactive rounded-2xl p-7 sm:p-9 flex flex-col justify-between" data-reveal>
-                        <div>
-                            <div class="flex items-center justify-between gap-4 mb-6">
-                                <span class="px-3 py-1 rounded-full bg-[#090C12] text-white font-mono text-xs font-semibold">
-                                    MOTOR 01 · CINE IA &amp; MARCA
-                                </span>
-                                <i class="ph-duotone ph-film-reel text-3xl text-[#C2410C]" aria-hidden="true"></i>
-                            </div>
-
-                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#090C12] mb-3">
-                                Comerciales con IA, Motion Graphics &amp; Branding
+                    <!-- 02 -->
+                    <button type="button" onclick="selectServiceAndScroll('Animación 3D')" class="service-row btn-press w-full text-left py-7 sm:py-9 md:py-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-14" data-reveal style="--delay: 40ms;">
+                        <span class="service-num shrink-0 sm:w-[150px] md:w-[200px]">02</span>
+                        <div class="flex-1">
+                            <h3 class="font-display font-semibold uppercase tracking-wide text-xl sm:text-2xl md:text-3xl text-[#09090B]">
+                                Animación 3D e Imagen de Marca
                             </h3>
-                            <p class="text-[#2D3848] text-sm sm:text-base leading-relaxed mb-6">
-                                Elevamos el valor percibido de tu empresa con anuncios cinematográficos, animaciones a 60 FPS e identidades visuales memorables listas para dominar pauta digital.
+                            <p class="mt-2 text-sm sm:text-base md:text-lg text-[#27272D] opacity-85 max-w-2xl leading-relaxed">
+                                Diseñamos visuales en 3D, efectos modernos e identidad gráfica para que tu empresa inspire confianza y destaque frente a tu competencia desde el primer segundo.
                             </p>
-
-                            <ul class="space-y-3.5 text-sm text-[#090C12] pt-5 border-t border-[#D5D1C6] mb-8">
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#C2410C] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Spots comerciales en Google Veo 3.1 y Runway:</strong> impacto visual de cine para lanzamientos, retail y marcas comerciales.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#C2410C] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Postproducción en After Effects &amp; 3D Blender:</strong> renders de producto, VFX e identidad gráfica vectorial completa.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#C2410C] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Formatos optimizados para conversión:</strong> piezas adaptadas a Reels, TikTok y anuncios de Meta Ads.</span>
-                                </li>
-                            </ul>
                         </div>
+                        <i class="ph-bold ph-arrow-up-right hidden sm:block text-2xl text-[#09090B]/45 shrink-0" aria-hidden="true"></i>
+                    </button>
 
-                        <button type="button" onclick="selectServiceAndScroll('Video IA & Motion Graphics')" class="btn-press w-full py-3.5 px-5 rounded-xl bg-[#090C12] hover:bg-[#1E2536] text-white font-bold text-sm flex items-center justify-center gap-2">
-                            <span>Cotizar producción audiovisual</span>
-                            <i class="ph-bold ph-arrow-up-right text-[#FF6B2B]"></i>
-                        </button>
-                    </div>
-
-                    <!-- Servicio 2: Desarrollo Web & Sistemas -->
-                    <div class="dossier-card dossier-card-interactive rounded-2xl p-7 sm:p-9 flex flex-col justify-between" data-reveal style="--delay: 80ms;">
-                        <div>
-                            <div class="flex items-center justify-between gap-4 mb-6">
-                                <span class="px-3 py-1 rounded-full bg-[#1D4ED8] text-white font-mono text-xs font-semibold">
-                                    MOTOR 02 · WEB &amp; CONVERSIÓN
-                                </span>
-                                <i class="ph-duotone ph-browsers text-3xl text-[#1D4ED8]" aria-hidden="true"></i>
-                            </div>
-
-                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#090C12] mb-3">
-                                Sitios Corporativos, Catálogos &amp; Sistemas Web
+                    <!-- 03 -->
+                    <button type="button" onclick="selectServiceAndScroll('Página web')" class="service-row btn-press w-full text-left py-7 sm:py-9 md:py-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-14" data-reveal style="--delay: 70ms;">
+                        <span class="service-num shrink-0 sm:w-[150px] md:w-[200px]">03</span>
+                        <div class="flex-1">
+                            <h3 class="font-display font-semibold uppercase tracking-wide text-xl sm:text-2xl md:text-3xl text-[#09090B]">
+                                Páginas Web que Sí Venden
                             </h3>
-                            <p class="text-[#2D3848] text-sm sm:text-base leading-relaxed mb-6">
-                                Desarrollamos plataformas a medida con carga instantánea para comercio, servicios profesionales y sector exportador, enfocadas en transformar visitas en contactos calificados.
-                            </p>
-
-                            <ul class="space-y-3.5 text-sm text-[#090C12] pt-5 border-t border-[#D5D1C6] mb-8">
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#1D4ED8] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Landing Pages y Webs Corporativas B2B:</strong> arquitectura en Tailwind CSS y Firebase Hosting con máxima velocidad móvil.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#1D4ED8] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Catálogos con Carrito Directo a WhatsApp:</strong> recibe pedidos detallados listos para facturar sin pagar comisiones por venta.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <i class="ph-fill ph-check-circle text-[#1D4ED8] text-lg shrink-0 mt-0.5"></i>
-                                    <span><strong>Aplicaciones PWA, Fidelización QR y Bio Propia:</strong> sistemas sin descargas y reemplazo profesional de Linktree en tu dominio.</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <button type="button" onclick="selectServiceAndScroll('Desarrollo Web & Sistemas')" class="btn-press w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-sm flex items-center justify-center gap-2">
-                            <span>Cotizar plataforma web</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Especialidad de Ingeniería IoT (Formato Horizontal Ejecutivo) -->
-                <div class="dossier-card rounded-2xl p-7 sm:p-8 mt-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-reveal style="--delay: 130ms;">
-                    <div class="flex items-start gap-4 max-w-3xl">
-                        <div class="w-12 h-12 rounded-xl bg-[#090C12] text-[#34D399] flex items-center justify-center shrink-0 mt-0.5">
-                            <i class="ph-duotone ph-cpu text-2xl"></i>
-                        </div>
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
-                                <h3 class="font-display font-bold text-xl text-[#090C12]">División de Ingeniería: Electrónica &amp; Automatización IoT</h3>
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 font-mono text-xs font-semibold border border-emerald-800/25">ESP32 · Telemetría Real</span>
-                            </div>
-                            <p class="text-sm text-[#2D3848] leading-relaxed">
-                                Soluciones de hardware conectado para cuartos fríos, farmacias, camaroneras, bodegas y locales comerciales en El Oro: monitoreo de temperatura con alertas directas a WhatsApp, control remoto de iluminación y paneles web en vivo.
+                            <p class="mt-2 text-sm sm:text-base md:text-lg text-[#27272D] opacity-85 max-w-2xl leading-relaxed">
+                                Construimos sitios modernos y veloces que se ven impecables en cualquier celular, explican claro lo que ofreces y convierten visitas en clientes reales.
                             </p>
                         </div>
-                    </div>
+                        <i class="ph-bold ph-arrow-up-right hidden sm:block text-2xl text-[#09090B]/45 shrink-0" aria-hidden="true"></i>
+                    </button>
 
-                    <button type="button" onclick="selectServiceAndScroll('Electrónica & Automatización IoT')" class="btn-press shrink-0 py-3.5 px-5 rounded-xl bg-white hover:bg-[#090C12] text-[#090C12] hover:text-white border-2 border-[#090C12] font-bold text-sm inline-flex items-center justify-center gap-2">
-                        <span>Consultar ingeniería IoT</span>
-                        <i class="ph-bold ph-arrow-right"></i>
+                    <!-- 04 -->
+                    <button type="button" onclick="selectServiceAndScroll('Catálogo a WhatsApp')" class="service-row btn-press w-full text-left py-7 sm:py-9 md:py-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-14" data-reveal style="--delay: 90ms;">
+                        <span class="service-num shrink-0 sm:w-[150px] md:w-[200px]">04</span>
+                        <div class="flex-1">
+                            <h3 class="font-display font-semibold uppercase tracking-wide text-xl sm:text-2xl md:text-3xl text-[#09090B]">
+                                Catálogos con Pedidos a WhatsApp
+                            </h3>
+                            <p class="mt-2 text-sm sm:text-base md:text-lg text-[#27272D] opacity-85 max-w-2xl leading-relaxed">
+                                Tu tienda digital abierta día y noche: tus clientes miran tus productos, arman su carrito fácilmente y te envían el pedido listo a tu WhatsApp, sin pagar comisiones.
+                            </p>
+                        </div>
+                        <i class="ph-bold ph-arrow-up-right hidden sm:block text-2xl text-[#09090B]/45 shrink-0" aria-hidden="true"></i>
+                    </button>
+
+                    <!-- 05 -->
+                    <button type="button" onclick="selectServiceAndScroll('Monitoreo para local')" class="service-row btn-press w-full text-left py-7 sm:py-9 md:py-11 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-14" data-reveal style="--delay: 110ms;">
+                        <span class="service-num shrink-0 sm:w-[150px] md:w-[200px]">05</span>
+                        <div class="flex-1">
+                            <h3 class="font-display font-semibold uppercase tracking-wide text-xl sm:text-2xl md:text-3xl text-[#09090B]">
+                                Monitoreo Inteligente para Locales
+                            </h3>
+                            <p class="mt-2 text-sm sm:text-base md:text-lg text-[#27272D] opacity-85 max-w-2xl leading-relaxed">
+                                Instalamos sensores conectados para cuartos fríos, farmacias, camaroneras y bodegas que vigilan temperatura o equipos y te envían alertas al celular al instante.
+                            </p>
+                        </div>
+                        <i class="ph-bold ph-arrow-up-right hidden sm:block text-2xl text-[#09090B]/45 shrink-0" aria-hidden="true"></i>
                     </button>
                 </div>
 
-                <!-- ====================================================== -->
-                <!-- PROCESO DE EJECUCIÓN EN 3 HITOS CLAROS                 -->
-                <!-- ====================================================== -->
-                <div id="proceso" class="mt-24 pt-16 border-t border-[#D5D1C6]">
-                    <div class="max-w-2xl mb-12" data-reveal>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#090C12] tracking-[-0.028em]">
-                            De la idea a producción en tres pasos
-                        </h2>
-                        <p class="text-[#2D3848] text-base mt-2">
-                            Trato directo con quien diseña y programa tu proyecto, sin teléfonos descompuestos ni demoras innecesarias.
+                <!-- Proceso en 3 Pasos -->
+                <div id="proceso" class="mt-20 sm:mt-28 pt-14 border-t border-[#09090B]/15">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal>
+                        <h3 class="font-display font-black uppercase text-3xl sm:text-5xl text-[#09090B] leading-none">
+                            Cómo trabajamos
+                        </h3>
+                        <p class="text-sm sm:text-base text-[#27272D] max-w-md">
+                            Hablas directo conmigo de principio a fin, sin enredos técnicos ni esperas innecesarias.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-reveal style="--delay: 60ms;">
-                        <div class="pt-5 border-t-2 border-[#090C12]">
-                            <span class="font-mono text-xs font-bold text-[#C2410C]">PASO 01 · 24 HORAS</span>
-                            <h3 class="font-display font-bold text-xl text-[#090C12] mt-2 mb-2">Diagnóstico y alcance cerrado</h3>
-                            <p class="text-sm text-[#2D3848] leading-relaxed">
-                                Revisamos tus objetivos por WhatsApp o reunión breve y entregamos propuesta formal con entregables, cronograma e inversión exacta.
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal style="--delay: 60ms;">
+                        <div class="pt-5 border-t-2 border-[#09090B]">
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span class="font-display font-black text-3xl text-[#09090B]">01</span>
+                                <span class="font-mono text-xs font-bold text-[#C23B00]">EN 24 HORAS</span>
+                            </div>
+                            <h4 class="font-display font-bold text-xl uppercase text-[#09090B] mb-1.5">Escuchamos tu idea</h4>
+                            <p class="text-sm text-[#27272D] leading-relaxed">
+                                Conversamos por WhatsApp sobre lo que quieres lograr y recibes una propuesta clara con tiempos de entrega y precio cerrado.
                             </p>
                         </div>
 
-                        <div class="pt-5 border-t-2 border-[#090C12]">
-                            <span class="font-mono text-xs font-bold text-[#1D4ED8]">PASO 02 · DIRECCIÓN &amp; CORTE</span>
-                            <h3 class="font-display font-bold text-xl text-[#090C12] mt-2 mb-2">Prototipo y revisión guiada</h3>
-                            <p class="text-sm text-[#2D3848] leading-relaxed">
-                                Presentamos el primer corte visual del comercial o entorno de prueba web en vivo para afinar detalles contigo antes del lanzamiento.
+                        <div class="pt-5 border-t-2 border-[#09090B]">
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span class="font-display font-black text-3xl text-[#09090B]">02</span>
+                                <span class="font-mono text-xs font-bold text-[#1D4ED8]">AVANCE GUIADO</span>
+                            </div>
+                            <h4 class="font-display font-bold text-xl uppercase text-[#09090B] mb-1.5">Ves cómo cobra vida</h4>
+                            <p class="text-sm text-[#27272D] leading-relaxed">
+                                Te mostramos un primer adelanto del video o de tu página funcionando para afinar cada detalle contigo antes de salir al público.
                             </p>
                         </div>
 
-                        <div class="pt-5 border-t-2 border-[#090C12]">
-                            <span class="font-mono text-xs font-bold text-emerald-800">PASO 03 · LANZAMIENTO</span>
-                            <h3 class="font-display font-bold text-xl text-[#090C12] mt-2 mb-2">Publicación lista para captar</h3>
-                            <p class="text-sm text-[#2D3848] leading-relaxed">
-                                Desplegamos tu web con certificado SSL y dominio limpio o entregamos los masters de video listos para pautar y atraer clientes.
+                        <div class="pt-5 border-t-2 border-[#09090B]">
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span class="font-display font-black text-3xl text-[#09090B]">03</span>
+                                <span class="font-mono text-xs font-bold text-emerald-800">LISTO PARA VENDER</span>
+                            </div>
+                            <h4 class="font-display font-bold text-xl uppercase text-[#09090B] mb-1.5">Salimos al aire</h4>
+                            <p class="text-sm text-[#27272D] leading-relaxed">
+                                Dejamos tu página publicada con tu nombre o te entregamos los videos listos para subir a redes, pautar y atraer clientes.
                             </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- ====================================================== -->
-                <!-- PLANES ORIENTATIVOS (CONTRASTE MONOLITO CENTRAL)       -->
-                <!-- ====================================================== -->
-                <div id="planes" class="mt-24 pt-16 border-t border-[#D5D1C6]">
-                    <div class="max-w-3xl mb-12" data-reveal>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#090C12] tracking-[-0.03em]">
-                            Modalidades de trabajo
-                        </h2>
-                        <p class="text-[#2D3848] text-base mt-3">
-                            Selecciona la modalidad que mejor encaje con tu objetivo actual para cargar los detalles directamente en el cotizador.
+                <!-- Modalidades de Trabajo (3 Packs Orientativos) -->
+                <div id="planes" class="mt-20 sm:mt-24 pt-14 pb-8 border-t border-[#09090B]/15">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-reveal>
+                        <h3 class="font-display font-black uppercase text-3xl sm:text-5xl text-[#09090B] leading-none">
+                            Planes populares
+                        </h3>
+                        <p class="text-sm sm:text-base text-[#27272D] max-w-md">
+                            Elige por dónde quieres empezar y continuamos directo en WhatsApp.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-
-                        <!-- Plan 1: Hoja Clara -->
-                        <div class="dossier-card dossier-card-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between" data-reveal>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                        <!-- Pack 1 -->
+                        <div class="paper-card p-7 flex flex-col justify-between" data-reveal>
                             <div>
-                                <span class="font-mono text-xs font-bold text-[#C2410C] uppercase tracking-wider">PRODUCCIÓN AUDIOVISUAL</span>
-                                <h3 class="font-display font-extrabold text-2xl text-[#090C12] mt-2">Pack Impacto Visual IA</h3>
-                                <p class="text-sm text-[#2D3848] mt-2 mb-6">
-                                    Ideal para lanzamientos de producto, campañas en Instagram/TikTok y anuncios pagados de alta retención.
+                                <span class="font-mono text-xs font-bold text-[#C23B00] uppercase">VIDEO Y ANUNCIOS</span>
+                                <h4 class="font-display font-bold text-2xl uppercase text-[#09090B] mt-2">Impacto en Redes</h4>
+                                <p class="text-sm text-[#27272D] mt-2 mb-5">
+                                    Ideal para lanzar un producto, destacar frente a la competencia o atraer clientes con videos que nadie pasa de largo.
                                 </p>
-
-                                <ul class="space-y-3 text-sm text-[#090C12] pt-5 border-t border-[#D5D1C6] mb-8">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#C2410C] mt-1 shrink-0"></i>
-                                        <span>Spot o Reel comercial generado con Google Veo 3.1 / Runway.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#C2410C] mt-1 shrink-0"></i>
-                                        <span>Edición rítmica, VFX y textos dinámicos en After Effects (60 FPS).</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#C2410C] mt-1 shrink-0"></i>
-                                        <span>Guion enfocado en ventas y master de audio profesional.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#C2410C] mt-1 shrink-0"></i>
-                                        <span>Entrega en formatos listos para Reels y Meta Ads.</span>
-                                    </li>
+                                <ul class="space-y-2.5 text-sm text-[#09090B] pt-4 border-t border-[#09090B]/15 mb-7">
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#C23B00] mt-1 shrink-0" aria-hidden="true"></i><span>Video comercial con calidad de cine hecho para tu marca.</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#C23B00] mt-1 shrink-0" aria-hidden="true"></i><span>Edición dinámica con música, efectos visuales y textos claros.</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#C23B00] mt-1 shrink-0" aria-hidden="true"></i><span>Listo para publicar en Instagram, TikTok y anuncios pagados.</span></li>
                                 </ul>
                             </div>
-
-                            <button type="button" onclick="selectPlanAndScroll('Video IA & Motion Graphics', 'Deseo cotizar el Pack Impacto Visual IA (Comercial / Reels de alto impacto).')" class="btn-press w-full py-3.5 px-5 rounded-xl bg-[#090C12] hover:bg-[#1E2536] text-white font-bold text-sm flex items-center justify-center gap-2">
-                                <span>Elegir Impacto Visual</span>
-                                <i class="ph-bold ph-arrow-right"></i>
+                            <button type="button" onclick="selectPlanAndScroll(['Video comercial', 'Animación 3D'], 'Quiero cotizar el plan Impacto en Redes para mi negocio.')" class="btn-press w-full py-3.5 px-5 rounded-full bg-[#09090B] text-white font-display font-semibold uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                                <span>Me interesa este plan</span>
+                                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
 
-                        <!-- Plan 2: Monolito Oscuro Protagonista (Contraste Máximo sobre Piedra) -->
-                        <div class="monolith-card monolith-card-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between" data-reveal style="--delay: 70ms;">
+                        <!-- Pack 2 (Monolito Protagonista) -->
+                        <div class="monolith-card p-7 flex flex-col justify-between" data-reveal style="--delay: 70ms;">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-xs font-bold text-[#FF9E75] uppercase tracking-wider">CONVERSIÓN DIGITAL</span>
-                                    <span class="px-3 py-1 rounded-full bg-[#FF6B2B] text-[#06080D] font-mono text-[11px] font-bold">MÁS ELEGIDO</span>
+                                    <span class="font-mono text-xs font-bold text-[#FF6A26] uppercase">VENTAS 24/7</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#FF4D00] text-[#050505] font-mono text-[10px] font-bold">MÁS ELEGIDO</span>
                                 </div>
-                                <h3 class="font-display font-extrabold text-2xl text-white mt-2">Pack Presencia &amp; Ventas Web</h3>
-                                <p class="text-sm text-[#D1DAE6] mt-2 mb-6">
-                                    Tu plataforma comercial trabajando 24/7 para filtrar interesados y enviarte pedidos listos a WhatsApp.
+                                <h4 class="font-display font-bold text-2xl uppercase text-white mt-2">Página Web + WhatsApp</h4>
+                                <p class="text-sm text-[#C8C8D0] mt-2 mb-5">
+                                    Tu negocio abierto día y noche para mostrar lo que vendes con nivel profesional y recibir pedidos listos en tu celular.
                                 </p>
-
-                                <ul class="space-y-3 text-sm text-[#F8FAFC] pt-5 border-t border-[#222C40] mb-8">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#FF6B2B] mt-1 shrink-0"></i>
-                                        <span>Landing page corporativa o catálogo interactivo con carrito a WhatsApp.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#FF6B2B] mt-1 shrink-0"></i>
-                                        <span>Diseño UI exclusivo adaptado a tu marca (cero plantillas genéricas).</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#FF6B2B] mt-1 shrink-0"></i>
-                                        <span>Modo Bio Link propio integrado para tus redes sociales.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#FF6B2B] mt-1 shrink-0"></i>
-                                        <span>Hosting ultrarrápido en Firebase con SSL y configuración de dominio.</span>
-                                    </li>
+                                <ul class="space-y-2.5 text-sm text-[#F5F5F7] pt-4 border-t border-white/15 mb-7">
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#FF4D00] mt-1 shrink-0" aria-hidden="true"></i><span>Página de ventas o catálogo con pedidos directos a tu WhatsApp.</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#FF4D00] mt-1 shrink-0" aria-hidden="true"></i><span>Diseño único con tu estilo y tus colores (cero plantillas repetidas).</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#FF4D00] mt-1 shrink-0" aria-hidden="true"></i><span>Incluye enlace propio para tu perfil de Instagram y carga veloz.</span></li>
                                 </ul>
                             </div>
-
-                            <button type="button" onclick="selectPlanAndScroll('Desarrollo Web & Sistemas', 'Deseo cotizar el Pack Presencia y Ventas Web (Landing o Catálogo conectado a WhatsApp).')" class="btn-press btn-signal w-full py-3.5 px-5 rounded-xl text-sm flex items-center justify-center gap-2">
-                                <span>Elegir Pack Ventas Web</span>
-                                <i class="ph-bold ph-arrow-right"></i>
+                            <button type="button" onclick="selectPlanAndScroll(['Página web', 'Catálogo a WhatsApp'], 'Quiero cotizar el plan Página Web + WhatsApp para mi negocio.')" class="btn-press cta-signature w-full">
+                                <span>Elegir Web + WhatsApp</span>
+                                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
 
-                        <!-- Plan 3: Hoja Clara -->
-                        <div class="dossier-card dossier-card-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between" data-reveal style="--delay: 140ms;">
+                        <!-- Pack 3 -->
+                        <div class="paper-card p-7 flex flex-col justify-between" data-reveal style="--delay: 90ms;">
                             <div>
-                                <span class="font-mono text-xs font-bold text-[#1D4ED8] uppercase tracking-wider">ECOSISTEMA COMPLETO</span>
-                                <h3 class="font-display font-extrabold text-2xl text-[#090C12] mt-2"> Alianza Integral / Medida</h3>
-                                <p class="text-sm text-[#2D3848] mt-2 mb-6">
-                                    Para empresas que buscan lanzar marca, campaña audiovisual con IA, sistema web a medida o hardware IoT.
+                                <span class="font-mono text-xs font-bold text-[#1D4ED8] uppercase">PROYECTO COMPLETO</span>
+                                <h4 class="font-display font-bold text-2xl uppercase text-[#09090B] mt-2">Marca, Web y Tecnología</h4>
+                                <p class="text-sm text-[#27272D] mt-2 mb-5">
+                                    Para empresas que quieren renovarse por completo: nueva imagen, campaña de videos, sistema a medida o monitoreo.
                                 </p>
-
-                                <ul class="space-y-3 text-sm text-[#090C12] pt-5 border-t border-[#D5D1C6] mb-8">
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0"></i>
-                                        <span>Identidad visual + Comerciales IA + Plataforma Web / PWA completa.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0"></i>
-                                        <span>Paneles administrativos en la nube, tarjetas QR o bases de datos.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0"></i>
-                                        <span>Proyectos electrónicos ESP32 y telemetría comercial bajo requerimiento.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0"></i>
-                                        <span>Soporte técnico prioritario y escalabilidad por etapas.</span>
-                                    </li>
+                                <ul class="space-y-2.5 text-sm text-[#09090B] pt-4 border-t border-[#09090B]/15 mb-7">
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0" aria-hidden="true"></i><span>Imagen de marca + videos comerciales + página o tienda completa.</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0" aria-hidden="true"></i><span>Tarjetas digitales de clientes frecuentes con QR o paneles propios.</span></li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-[#1D4ED8] mt-1 shrink-0" aria-hidden="true"></i><span>Sensores de monitoreo con alertas al celular si tu local lo requiere.</span></li>
                                 </ul>
                             </div>
-
-                            <button type="button" onclick="selectPlanAndScroll('Pack Integral (Web + Video IA + Tech)', 'Deseo cotizar una Alianza Integral a Medida para mi empresa.')" class="btn-press w-full py-3.5 px-5 rounded-xl bg-[#090C12] hover:bg-[#1E2536] text-white font-bold text-sm flex items-center justify-center gap-2">
-                                <span>Solicitar propuesta a medida</span>
-                                <i class="ph-bold ph-arrow-right"></i>
+                            <button type="button" onclick="selectPlanAndScroll(['Video comercial', 'Página web', 'Imagen de marca'], 'Quiero conversar sobre un proyecto completo a medida para mi empresa.')" class="btn-press w-full py-3.5 px-5 rounded-full bg-[#09090B] text-white font-display font-semibold uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                                <span>Armar plan a medida</span>
+                                <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </section>
 
         <!-- ========================================================== -->
-        <!-- ACTO III (OSCURO): FAQ + TERMINAL DE BRIEF A WHATSAPP      -->
+        <!-- 5. PROJECTS DARK SHEET + STICKY-STACKING CASE CARDS        -->
         <!-- ========================================================== -->
-        <section id="faq" class="chapter-dark py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-            <div class="mb-10" data-reveal>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-[-0.028em]">
-                    Preguntas habituales antes de empezar
-                </h2>
-                <p class="text-[#D1DAE6] text-base mt-2">
-                    Claridad total en tiempos, inversión y modalidad de entrega.
-                </p>
-            </div>
+        <section id="proyectos" class="projects-sheet px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-20 sm:pb-28">
+            <div class="max-w-6xl mx-auto">
 
-            <div class="divide-y divide-[#222C40] border-y border-[#222C40]" data-reveal>
-                <details class="faq-details" open>
-                    <summary class="w-full py-5 flex items-center justify-between gap-4 text-left text-white hover:text-[#FF9E75] transition-colors font-display font-bold text-base sm:text-lg">
-                        <span>¿Cómo se cotiza un comercial con IA o un desarrollo web?</span>
-                        <i class="ph-bold ph-caret-down faq-chevron text-[#94A3B8] shrink-0" aria-hidden="true"></i>
-                    </summary>
-                    <div class="pb-5 text-sm text-[#D1DAE6] leading-relaxed max-w-[68ch]">
-                        Cotizamos según el retorno y complejidad real de tu proyecto: duración y número de escenas en video IA, o módulos requeridos en web (landing de captación, catálogo interactivo con pedidos a WhatsApp o sistema en la nube). Al enviar tu brief abajo recibes opciones claras y sin letras pequeñas.
-                    </div>
-                </details>
-
-                <details class="faq-details">
-                    <summary class="w-full py-5 flex items-center justify-between gap-4 text-left text-white hover:text-[#FF9E75] transition-colors font-display font-bold text-base sm:text-lg">
-                        <span>¿Cuáles son los tiempos reales de entrega?</span>
-                        <i class="ph-bold ph-caret-down faq-chevron text-[#94A3B8] shrink-0" aria-hidden="true"></i>
-                    </summary>
-                    <div class="pb-5 text-sm text-[#D1DAE6] leading-relaxed max-w-[68ch]">
-                        Un comercial o Reel con IA toma entre 3 y 6 días hábiles incluyendo ajustes. Una Landing Page o catálogo digital se entrega entre 5 y 10 días hábiles. Proyectos integrales o de automatización electrónica IoT se trabajan por cronograma semanal acordado.
-                    </div>
-                </details>
-
-                <details class="faq-details">
-                    <summary class="w-full py-5 flex items-center justify-between gap-4 text-left text-white hover:text-[#FF9E75] transition-colors font-display font-bold text-base sm:text-lg">
-                        <span>¿Atienden empresas fuera de Machala?</span>
-                        <i class="ph-bold ph-caret-down faq-chevron text-[#94A3B8] shrink-0" aria-hidden="true"></i>
-                    </summary>
-                    <div class="pb-5 text-sm text-[#D1DAE6] leading-relaxed max-w-[68ch]">
-                        Sí. Nuestra base está en Machala (El Oro) para atención presencial e implementaciones físicas IoT en la región, y ejecutamos producción audiovisual con IA, branding y plataformas web de forma remota para empresas en Guayaquil, Quito, Cuenca y el exterior.
-                    </div>
-                </details>
-
-                <details class="faq-details">
-                    <summary class="w-full py-5 flex items-center justify-between gap-4 text-left text-white hover:text-[#FF9E75] transition-colors font-display font-bold text-base sm:text-lg">
-                        <span>¿Qué materiales necesito tener listos para iniciar?</span>
-                        <i class="ph-bold ph-caret-down faq-chevron text-[#94A3B8] shrink-0" aria-hidden="true"></i>
-                    </summary>
-                    <div class="pb-5 text-sm text-[#D1DAE6] leading-relaxed max-w-[68ch]">
-                        Solo necesitas contarnos qué producto o servicio deseas impulsar. Si cuentas con logo o fotografías base las incorporamos; si tu marca empieza desde cero, nos encargamos también de la identidad visual y la redacción comercial.
-                    </div>
-                </details>
-            </div>
-        </section>
-
-        <!-- ========================================================== -->
-        <!-- COTIZADOR INTERACTIVO -> WHATSAPP DIRECTO                  -->
-        <!-- ========================================================== -->
-        <section id="cotizador" class="chapter-dark py-20 md:py-24 bg-[#090D16] border-t border-[#222C40]">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-10" data-reveal>
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.03em]">
-                        Inicia tu proyecto hoy
-                    </h2>
-                    <p class="text-[#D1DAE6] text-base sm:text-lg mt-2">
-                        Configura tu solicitud en tres clics y envíala directo al WhatsApp de Pedro Cruz sin formularios eternos.
+                <!-- Giant Display Heading -->
+                <div class="text-center mb-10 sm:mb-14" data-reveal>
+                    <h2 class="hero-heading section-display-title">PROYECTOS</h2>
+                    <p class="mt-4 text-sm sm:text-base text-[#C8C8D0] max-w-xl mx-auto">
+                        Trabajos reales creados en estudio: comerciales de impacto, animación 3D y tiendas funcionando hoy mismo. Toca cualquiera para verlo en detalle.
                     </p>
                 </div>
 
-                <div class="space-y-8" data-reveal style="--delay: 60ms;">
-                    <!-- Paso 1 -->
-                    <div>
-                        <span class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#D1DAE6] mb-3">
-                            1. Selecciona la línea de servicio
-                        </span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label="Línea de servicio">
-                            <button type="button" onclick="setQuoteCategory('Video IA & Motion Graphics')" data-cat="Video IA & Motion Graphics" aria-pressed="true" class="quote-cat-btn btn-press p-4 rounded-xl border-2 border-[#FF6B2B] bg-[#141B2B] text-left transition-colors">
-                                <i class="ph-duotone ph-video-camera text-2xl text-[#FF6B2B] mb-1.5 block"></i>
-                                <div class="font-display font-bold text-sm text-white">Cine IA &amp; Motion</div>
-                                <div class="text-xs text-[#D1DAE6] mt-0.5">Spots Veo 3.1, Reels, Marca</div>
-                            </button>
-                            <button type="button" onclick="setQuoteCategory('Desarrollo Web & Sistemas')" data-cat="Desarrollo Web & Sistemas" aria-pressed="false" class="quote-cat-btn btn-press p-4 rounded-xl border border-[#222C40] bg-[#0E131F] hover:border-[#384766] text-left transition-colors">
-                                <i class="ph-duotone ph-globe text-2xl text-[#60A5FA] mb-1.5 block"></i>
-                                <div class="font-display font-bold text-sm text-white">Desarrollo Web</div>
-                                <div class="text-xs text-[#94A3B8] mt-0.5">Landing, Catálogo, PWA</div>
-                            </button>
-                            <button type="button" onclick="setQuoteCategory('Electrónica & Automatización IoT')" data-cat="Electrónica & Automatización IoT" aria-pressed="false" class="quote-cat-btn btn-press p-4 rounded-xl border border-[#222C40] bg-[#0E131F] hover:border-[#384766] text-left transition-colors">
-                                <i class="ph-duotone ph-cpu text-2xl text-[#34D399] mb-1.5 block"></i>
-                                <div class="font-display font-bold text-sm text-white">Ingeniería IoT</div>
-                                <div class="text-xs text-[#94A3B8] mt-0.5">ESP32, Sensores, Alertas</div>
-                            </button>
-                            <button type="button" onclick="setQuoteCategory('Pack Integral (Web + Video IA + Tech)')" data-cat="Pack Integral (Web + Video IA + Tech)" aria-pressed="false" class="quote-cat-btn btn-press p-4 rounded-xl border border-[#222C40] bg-[#0E131F] hover:border-[#384766] text-left transition-colors">
-                                <i class="ph-duotone ph-stack text-2xl text-[#F8FAFC] mb-1.5 block"></i>
-                                <div class="font-display font-bold text-sm text-white">Alianza Integral</div>
-                                <div class="text-xs text-[#94A3B8] mt-0.5">Campaña + Web + Tech</div>
-                            </button>
+                <!-- Filtros Minimalistas en Píldora -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 sm:mb-16" role="group" aria-label="Filtrar proyectos" data-reveal>
+                    <button type="button" onclick="filterPortfolio('all')" id="filter-all" aria-pressed="true" class="filter-btn btn-press px-5 py-2.5 rounded-full font-display font-semibold text-xs sm:text-sm uppercase tracking-wider bg-[#FF4D00] text-[#050505]">
+                        Todos <span id="filter-count-all" class="opacity-80"></span>
+                    </button>
+                    <button type="button" onclick="filterPortfolio('design')" id="filter-design" aria-pressed="false" class="filter-btn btn-press px-5 py-2.5 rounded-full font-display font-medium text-xs sm:text-sm uppercase tracking-wider bg-[#0C0C0E] text-[#C8C8D0] border border-white/20">
+                        Videos &amp; 3D <span id="filter-count-design" class="opacity-75"></span>
+                    </button>
+                    <button type="button" onclick="filterPortfolio('web')" id="filter-web" aria-pressed="false" class="filter-btn btn-press px-5 py-2.5 rounded-full font-display font-medium text-xs sm:text-sm uppercase tracking-wider bg-[#0C0C0E] text-[#C8C8D0] border border-white/20">
+                        Páginas &amp; Tiendas <span id="filter-count-web" class="opacity-75"></span>
+                    </button>
+                </div>
+
+                <!-- Sticky Stacking Cards Container -->
+                <div id="portfolio-stack" class="relative"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 6. FAQ (LENGUAJE CLARO Y CERCANO)                          -->
+        <!-- ========================================================== -->
+        <section id="faq" class="bg-[#050505] py-16 sm:py-24 px-5 sm:px-8 md:px-10 border-t border-white/10">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-10" data-reveal>
+                    <h2 class="hero-heading text-4xl sm:text-6xl">PREGUNTAS</h2>
+                    <p class="text-[#C8C8D0] text-sm sm:text-base mt-3">
+                        Respuestas claras sobre precios, tiempos de entrega y cómo empezamos.
+                    </p>
+                </div>
+
+                <div class="divide-y divide-white/15 border-y border-white/15" data-reveal>
+                    <details class="faq-details" open>
+                        <summary class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left text-white font-display font-semibold text-base sm:text-xl">
+                            <span>¿Cuánto cuesta un video comercial o una página web?</span>
+                            <i class="ph-bold ph-plus faq-plus text-[#8A8A96] text-lg shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <div class="pb-6 text-sm sm:text-base text-[#C8C8D0] leading-relaxed max-w-[66ch]">
+                            Cada presupuesto se arma a la medida de lo que realmente necesitas: la duración de tu video o si buscas una página informativa, un catálogo con pedidos a WhatsApp o un sistema más completo. Escríbeme abajo y te doy opciones claras, con precio cerrado y sin letras pequeñas.
                         </div>
+                    </details>
+
+                    <details class="faq-details">
+                        <summary class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left text-white font-display font-semibold text-base sm:text-xl">
+                            <span>¿En cuántos días entregan el trabajo?</span>
+                            <i class="ph-bold ph-plus faq-plus text-[#8A8A96] text-lg shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <div class="pb-6 text-sm sm:text-base text-[#C8C8D0] leading-relaxed max-w-[66ch]">
+                            Un video comercial para redes toma entre 3 y 6 días hábiles incluyendo revisiones. Una página web o catálogo digital queda listo entre 5 y 10 días hábiles. Si es un proyecto grande, acordamos entregas paso a paso desde el primer día.
+                        </div>
+                    </details>
+
+                    <details class="faq-details">
+                        <summary class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left text-white font-display font-semibold text-base sm:text-xl">
+                            <span>¿Trabajan con negocios fuera de Machala?</span>
+                            <i class="ph-bold ph-plus faq-plus text-[#8A8A96] text-lg shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <div class="pb-6 text-sm sm:text-base text-[#C8C8D0] leading-relaxed max-w-[66ch]">
+                            Por supuesto. Estamos en Machala (El Oro) para reuniones presenciales e instalación de equipos en la provincia, y trabajamos a distancia sin complicaciones con negocios de Guayaquil, Quito, Cuenca y otros países.
+                        </div>
+                    </details>
+
+                    <details class="faq-details">
+                        <summary class="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left text-white font-display font-semibold text-base sm:text-xl">
+                            <span>¿Qué necesito tener listo para empezar?</span>
+                            <i class="ph-bold ph-plus faq-plus text-[#8A8A96] text-lg shrink-0" aria-hidden="true"></i>
+                        </summary>
+                        <div class="pb-6 text-sm sm:text-base text-[#C8C8D0] leading-relaxed max-w-[66ch]">
+                            Solo contarnos qué vendes y qué te gustaría lograr. Si ya tienes logo o fotos de tus productos las usamos; y si estás empezando desde cero, nosotros nos encargamos del diseño y los textos por ti.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- 7. HABLEMOS — CUBERTO / AWWWARDS PILL INQUIRY SECTION      -->
+        <!-- ========================================================== -->
+        <section id="cotizador" class="bg-[#050505] py-20 sm:py-28 md:py-32 px-5 sm:px-8 md:px-10 border-t border-white/12">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+                <!-- Left Column: Human Studio Invitation & Direct Channels -->
+                <div class="lg:col-span-5 space-y-6" data-reveal>
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0C0C0E] border border-white/15">
+                        <span class="w-2 h-2 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                        <span class="text-xs font-medium text-[#C8C8D0]">Disponible para nuevos proyectos</span>
                     </div>
 
-                    <!-- Paso 2 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label for="quote-name" class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#D1DAE6] mb-2">
-                                2. Tu nombre o empresa
-                            </label>
-                            <input type="text" id="quote-name" oninput="updateWhatsAppPreview()" placeholder="Ej. Ing. Carlos Mendoza — Exportadora El Oro" class="w-full px-4 py-3.5 rounded-xl bg-[#06080D] border border-[#384766] focus:border-[#FF6B2B] text-sm text-white placeholder-[#94A3B8]">
-                        </div>
-                        <div>
-                            <label for="quote-urgency" class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#D1DAE6] mb-2">
-                                Plazo estimado
-                            </label>
-                            <select id="quote-urgency" onchange="updateWhatsAppPreview()" class="w-full px-4 py-3.5 rounded-xl bg-[#06080D] border border-[#384766] focus:border-[#FF6B2B] text-sm text-white">
-                                <option value="Lo antes posible (Esta semana)">Lo antes posible (Iniciar esta semana)</option>
-                                <option value="En las próximas 2 a 3 semanas">En las próximas 2 a 3 semanas</option>
-                                <option value="Evaluando presupuesto y alcance">Evaluando presupuesto y alcance</option>
-                            </select>
-                        </div>
-                    </div>
+                    <h2 class="hero-heading text-5xl sm:text-6xl md:text-7xl">HABLEMOS</h2>
 
-                    <!-- Paso 3 -->
-                    <div>
-                        <label for="quote-details" class="block font-mono text-xs font-semibold uppercase tracking-wider text-[#D1DAE6] mb-2">
-                            3. Objetivo principal de tu proyecto (opcional)
-                        </label>
-                        <textarea id="quote-details" rows="3" oninput="updateWhatsAppPreview()" placeholder="Ej. Necesitamos un comercial con IA para nuevo lanzamiento y una página con catálogo conectado a WhatsApp..." class="w-full px-4 py-3.5 rounded-xl bg-[#06080D] border border-[#384766] focus:border-[#FF6B2B] text-sm text-white placeholder-[#94A3B8]"></textarea>
-                    </div>
+                    <p class="text-[#C8C8D0] text-base sm:text-lg leading-relaxed max-w-md">
+                        ¿Tienes una idea o quieres darle otra cara a tu negocio? Marca lo que te interesa y conversemos directo por WhatsApp, sin compromiso.
+                    </p>
 
-                    <!-- Vista Previa -->
-                    <div class="p-5 rounded-xl bg-[#06080D] border border-[#222C40]">
-                        <div class="flex items-center justify-between gap-4 mb-2.5">
-                            <span class="font-mono text-xs text-[#94A3B8]">Resumen listo para enviar:</span>
-                            <button type="button" onclick="copyBriefToClipboard()" class="btn-press px-3 py-1.5 rounded-lg bg-[#141B2B] hover:bg-[#1E2A44] text-xs font-mono text-[#F8FAFC] inline-flex items-center gap-1.5">
-                                <i class="ph-bold ph-copy"></i>
-                                <span id="copy-btn-text">Copiar brief</span>
-                            </button>
-                        </div>
-                        <p id="whatsapp-preview-box" class="font-mono text-xs text-[#D1DAE6] whitespace-pre-line leading-relaxed"></p>
-                    </div>
-
-                    <!-- Botones Finales de Alto Contraste -->
-                    <div class="flex flex-col sm:flex-row items-center gap-3.5">
-                        <button type="button" onclick="sendQuoteViaWhatsApp()" class="btn-press w-full sm:flex-1 py-4 px-6 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04130C] font-extrabold text-base flex items-center justify-center gap-2.5">
-                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                            <span id="whatsapp-send-label">Enviar brief por WhatsApp</span>
+                    <div class="pt-4 space-y-3 border-t border-white/12 max-w-sm">
+                        <button type="button" onclick="sendDirectWhatsApp()" class="btn-press w-full flex items-center justify-between py-2.5 text-sm text-[#F5F5F7] hover:text-[#34D399] transition-colors cursor-pointer">
+                            <span class="inline-flex items-center gap-2.5">
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#10B981] shrink-0" aria-hidden="true">
+                                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                                </svg>
+                                <span>WhatsApp · Chat directo</span>
+                            </span>
+                            <i class="ph-bold ph-arrow-up-right text-xs text-[#8A8A96]" aria-hidden="true"></i>
                         </button>
-                        <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="btn-press w-full sm:w-auto py-4 px-6 rounded-xl bg-[#0E131F] hover:bg-[#141B2B] border border-[#384766] text-white font-semibold text-sm inline-flex items-center justify-center gap-2">
-                            <i class="ph-bold ph-instagram-logo text-[#FF6B2B] text-lg"></i>
-                            <span>Ver @xdicitech</span>
+
+                        <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-between py-2.5 text-sm text-[#F5F5F7] hover:text-[#FF6A26] transition-colors">
+                            <span class="inline-flex items-center gap-2.5">
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-[#FF4D00] shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <span>Instagram · @xdicitech</span>
+                            </span>
+                            <i class="ph-bold ph-arrow-up-right text-xs text-[#8A8A96]" aria-hidden="true"></i>
                         </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Conversational Pill Selectors & Minimalist Underline Inputs -->
+                <div class="lg:col-span-7 space-y-9" data-reveal style="--delay: 70ms;">
+
+                    <!-- Group 1: Multi-select Interest Pills -->
+                    <div>
+                        <p class="text-sm sm:text-base font-medium text-white mb-3.5">
+                            Me interesa... <span class="text-xs text-[#8A8A96] font-normal ml-1">(puedes marcar varios)</span>
+                        </p>
+                        <div id="inquiry-service-pills" class="flex flex-wrap gap-2.5" role="group" aria-label="Qué te gustaría crear">
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Video comercial" aria-pressed="true" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Video comercial</span>
+                            </button>
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Página web" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Página web</span>
+                            </button>
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Catálogo a WhatsApp" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Catálogo a WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Animación 3D" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Animación 3D</span>
+                            </button>
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Imagen de marca" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Imagen de marca</span>
+                            </button>
+                            <button type="button" onclick="toggleInquiryService(this)" data-service="Monitoreo para local" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Monitoreo para local</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Single-select Timeline Pills -->
+                    <div>
+                        <p class="text-sm sm:text-base font-medium text-white mb-3.5">
+                            ¿Para cuándo te gustaría tenerlo?
+                        </p>
+                        <div id="inquiry-timeline-pills" class="flex flex-wrap gap-2.5" role="radiogroup" aria-label="Plazo estimado">
+                            <button type="button" role="radio" onclick="setInquiryTimeline(this)" data-timeline="Esta semana" aria-checked="true" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Esta semana</span>
+                            </button>
+                            <button type="button" role="radio" onclick="setInquiryTimeline(this)" data-timeline="En 2 a 3 semanas" aria-checked="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>En 2 a 3 semanas</span>
+                            </button>
+                            <button type="button" role="radio" onclick="setInquiryTimeline(this)" data-timeline="Solo estoy cotizando" aria-checked="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Solo estoy cotizando</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Group 3: Clean Editorial Underline Fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 pt-1">
+                        <div class="editorial-field-wrap">
+                            <label for="quote-name" class="block text-xs uppercase tracking-wider text-[#C8C8D0] mb-1">
+                                Tu nombre o negocio
+                            </label>
+                            <input type="text" id="quote-name" enterkeyhint="next" placeholder="Ej. Carlos — Café del Puerto" class="editorial-field">
+                            <span class="editorial-field-line" aria-hidden="true"></span>
+                        </div>
+
+                        <div class="editorial-field-wrap">
+                            <label for="quote-details" class="block text-xs uppercase tracking-wider text-[#C8C8D0] mb-1">
+                                Tu idea en una frase (opcional)
+                            </label>
+                            <input type="text" id="quote-details" enterkeyhint="send" onkeydown="if(event.key==='Enter'){event.preventDefault();sendQuoteViaWhatsApp();}" placeholder="Ej. Lanzar nueva colección y recibir pedidos" class="editorial-field">
+                            <span class="editorial-field-line" aria-hidden="true"></span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Row -->
+                    <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-xs text-[#8A8A96]">
+                            Te respondo personalmente en menos de 24 horas.
+                        </p>
+
+                        <button type="button" onclick="sendQuoteViaWhatsApp()" class="btn-press cta-signature px-8 py-4 self-start sm:self-auto">
+                            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current shrink-0" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                            </svg>
+                            <span id="whatsapp-send-label">Conversar por WhatsApp</span>
+                            <i class="ph-bold ph-arrow-right text-sm" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ========================================================== -->
-    <!-- PÍLDORA FLOTANTE DE CONVERSIÓN EN SCROLL                   -->
-    <!-- ========================================================== -->
-    <div id="floating-whatsapp-bar" class="floating-cta fixed bottom-4 right-4 z-30">
-        <button type="button" onclick="sendDirectWhatsApp()" class="btn-press h-12 px-5 rounded-full bg-[#10B981] hover:bg-[#34D399] text-[#04130C] font-extrabold text-xs sm:text-sm shadow-2xl shadow-black/70 inline-flex items-center gap-2">
-            <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-            <span>Hablar con Pedro Cruz</span>
+    <!-- Píldora Flotante WhatsApp -->
+    <div id="floating-whatsapp-bar" class="floating-cta fixed z-40">
+        <button type="button" onclick="sendDirectWhatsApp()" aria-label="Hablar con Pedro Cruz por WhatsApp" class="btn-press w-14 h-14 sm:w-auto sm:h-12 sm:px-5 rounded-full bg-[#10B981] text-[#04130C] font-display font-bold uppercase tracking-wide text-xs sm:text-sm shadow-2xl shadow-black/70 inline-flex items-center justify-center gap-2 whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-5 sm:h-5 fill-current shrink-0" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+            <span class="hidden sm:inline">WhatsApp directo</span>
         </button>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- FOOTER EJECUTIVO                                           -->
-    <!-- ========================================================== -->
-    <footer class="border-t border-[#222C40] bg-[#040609] py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <!-- Footer Monumental -->
+    <footer class="bg-[#050505] border-t border-white/15 pt-14 pb-24 sm:pb-14 px-5 sm:px-8 md:px-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 flex items-center justify-center">
-                    <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
-                        <circle cx="50" cy="50" r="46" fill="#06080D" stroke="#FF6B2B" stroke-width="5" />
-                        <polygon points="18,18 47,44 82,82 53,56" fill="#3B82F6" />
-                        <path d="M58 28 C64 22, 73 22, 78 27 C83 32, 83 41, 77 47 L67 57 L52 42 Z" fill="#FFFFFF" />
-                        <path d="M42 72 C36 78, 27 78, 22 73 C17 68, 17 59, 23 53 L33 43 L48 58 Z" fill="#FFFFFF" />
-                        <circle cx="50" cy="50" r="8" fill="#FF6B2B" />
-                    </svg>
-                </div>
+                <img src="images/logo-xdicitech.png" alt="Logo xDiciTech" width="40" height="40" class="w-10 h-10 rounded-full object-contain shrink-0">
                 <div>
-                    <span class="font-display font-bold text-white">xDiciTech</span>
-                    <span class="text-xs text-[#94A3B8] block">Pedro Cruz · Machala, El Oro, Ecuador</span>
+                    <span class="font-display font-bold uppercase tracking-wide text-white text-lg leading-none block">xDiciTech</span>
+                    <span class="text-xs text-[#8A8A96] block mt-0.5">Pedro Cruz · Machala, El Oro, Ecuador</span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#D1DAE6]">
-                <a href="#portafolio" class="hover:text-white transition-colors">Portafolio</a>
-                <a href="#planes" class="hover:text-white transition-colors">Modalidades</a>
-                <button type="button" onclick="toggleBioModal(true)" class="hover:text-white transition-colors">Bio IG</button>
-                <a href="https://wa.me/593998985649" target="_blank" rel="noopener noreferrer" class="hover:text-[#6EE7B7] inline-flex items-center gap-1.5 transition-colors">
-                    <i class="ph-fill ph-whatsapp-logo text-[#10B981]"></i>
-                    <span>+593 99 898 5649</span>
-                </a>
-                <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF9E75] inline-flex items-center gap-1.5 transition-colors">
-                    <i class="ph-fill ph-instagram-logo text-[#FF6B2B]"></i>
+            <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-[#C8C8D0]">
+                <a href="#estudio" class="hover:text-white transition-colors">Estudio</a>
+                <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+                <a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a>
+                <button type="button" onclick="sendDirectWhatsApp()" class="hover:text-[#34D399] inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#10B981] shrink-0" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </button>
+                <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6A26] inline-flex items-center gap-1.5 transition-colors">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-[#FF4D00] shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
                     <span>@xdicitech</span>
                 </a>
             </div>
 
-            <p class="text-xs text-[#94A3B8] font-mono">
-                xDiciTech © 2026
-            </p>
+            <p class="text-xs text-[#8A8A96] font-mono">xDiciTech © 2026</p>
         </div>
     </footer>
 
-    <!-- ========================================================== -->
-    <!-- MODAL 1: ACCESO RÁPIDO BIO INSTAGRAM (<dialog> nativo)     -->
-    <!-- ========================================================== -->
-    <dialog id="bio-modal" closedby="any" aria-labelledby="bio-modal-title" class="studio-dialog w-full max-w-md">
-        <div class="studio-card w-full max-h-[92dvh] overflow-y-auto modal-scrollbar rounded-2xl p-6 sm:p-7 relative">
-            <form method="dialog" class="sticky top-0 float-right z-20">
-                <button type="submit" aria-label="Cerrar enlaces rápidos" class="btn-press w-10 h-10 rounded-full bg-[#161F33] hover:bg-[#1E2A44] text-[#F8FAFC] flex items-center justify-center">
-                    <i class="ph-bold ph-x" aria-hidden="true"></i>
-                </button>
-            </form>
-
-            <div class="text-center pt-2 pb-6">
-                <div class="w-16 h-16 mx-auto mb-3">
-                    <svg viewBox="0 0 100 100" class="w-full h-full" aria-hidden="true">
-                        <circle cx="50" cy="50" r="46" fill="#06080D" stroke="#FF6B2B" stroke-width="5" />
-                        <polygon points="18,18 47,44 82,82 53,56" fill="#3B82F6" />
-                        <path d="M58 28 C64 22, 73 22, 78 27 C83 32, 83 41, 77 47 L67 57 L52 42 Z" fill="#FFFFFF" />
-                        <path d="M42 72 C36 78, 27 78, 22 73 C17 68, 17 59, 23 53 L33 43 L48 58 Z" fill="#FFFFFF" />
-                        <circle cx="50" cy="50" r="8" fill="#FF6B2B" />
-                    </svg>
-                </div>
-                <h1 id="bio-modal-title" class="font-display font-bold text-xl text-white">@xdicitech</h1>
-                <p class="text-xs text-[#D1DAE6] mt-1">Pedro Cruz · Cine IA, Sistemas Web &amp; IoT · Machala</p>
-            </div>
-
-            <div class="space-y-2.5">
-                <button type="button" autofocus onclick="toggleBioModal(false); selectServiceAndScroll('Video IA & Motion Graphics');" class="btn-press w-full p-4 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-white flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <i class="ph-duotone ph-video-camera text-2xl text-[#FF6B2B]" aria-hidden="true"></i>
-                        <div class="text-left">
-                            <div class="font-display font-bold text-sm">Comerciales con IA &amp; Motion</div>
-                            <div class="text-xs text-[#D1DAE6]">Google Veo 3.1, Reels y Branding</div>
-                        </div>
-                    </div>
-                    <i class="ph-bold ph-caret-right text-[#94A3B8]" aria-hidden="true"></i>
-                </button>
-
-                <button type="button" onclick="toggleBioModal(false); selectServiceAndScroll('Desarrollo Web & Sistemas');" class="btn-press w-full p-4 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-white flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <i class="ph-duotone ph-code text-2xl text-[#60A5FA]" aria-hidden="true"></i>
-                        <div class="text-left">
-                            <div class="font-display font-bold text-sm">Páginas Web &amp; Catálogos</div>
-                            <div class="text-xs text-[#D1DAE6]">Conversión directa a WhatsApp</div>
-                        </div>
-                    </div>
-                    <i class="ph-bold ph-caret-right text-[#94A3B8]" aria-hidden="true"></i>
-                </button>
-
-                <button type="button" onclick="toggleBioModal(false); selectServiceAndScroll('Electrónica & Automatización IoT');" class="btn-press w-full p-4 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-white flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <i class="ph-duotone ph-cpu text-2xl text-[#34D399]" aria-hidden="true"></i>
-                        <div class="text-left">
-                            <div class="font-display font-bold text-sm">Automatización &amp; IoT (ESP32)</div>
-                            <div class="text-xs text-[#D1DAE6]">Sensores y alertas para locales</div>
-                        </div>
-                    </div>
-                    <i class="ph-bold ph-caret-right text-[#94A3B8]" aria-hidden="true"></i>
-                </button>
-
-                <button type="button" onclick="sendDirectWhatsApp()" class="btn-press w-full p-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04130C] font-bold flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <i class="ph-fill ph-whatsapp-logo text-2xl" aria-hidden="true"></i>
-                        <div class="text-left">
-                            <div class="font-display font-extrabold text-sm">Escribir por WhatsApp</div>
-                            <div class="text-xs font-semibold">+593 99 898 5649 · Atención directa</div>
-                        </div>
-                    </div>
-                    <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <form method="dialog" class="mt-5 pt-4 border-t border-[#222C40] text-center">
-                <button type="submit" class="text-xs font-semibold text-[#D1DAE6] hover:text-white underline underline-offset-4">
-                    Explorar web completa
-                </button>
-            </form>
-        </div>
-    </dialog>
-
-    <!-- ========================================================== -->
-    <!-- MODAL 2: REPRODUCTOR Y CASO TÉCNICO (<dialog> nativo)      -->
-    <!-- ========================================================== -->
-    <dialog id="project-modal" closedby="any" aria-label="Ficha técnica del proyecto" class="studio-dialog w-full max-w-xl md:max-w-4xl">
-        <div id="project-modal-dialog" class="studio-card w-full max-h-[92dvh] overflow-y-auto modal-scrollbar rounded-2xl p-6 sm:p-8 relative">
+    <!-- Modal Nativo de Caso / Reproductor (<dialog>) -->
+    <dialog id="project-modal" closedby="any" aria-label="Detalle del proyecto" class="studio-dialog w-full">
+        <div id="project-modal-dialog" class="bg-[#0C0C0E] border-2 border-white/20 w-full max-h-[90dvh] overflow-y-auto rounded-[28px] sm:rounded-[36px] p-5 sm:p-7 relative" style="overscroll-behavior: contain;">
             <form method="dialog" class="sticky top-0 float-right z-30">
-                <button type="submit" autofocus aria-label="Cerrar ficha del proyecto" class="btn-press w-10 h-10 rounded-full bg-[#161F33] hover:bg-[#1E2A44] text-[#F8FAFC] flex items-center justify-center">
+                <button type="submit" autofocus aria-label="Cerrar proyecto" class="btn-press w-10 h-10 rounded-full bg-[#141418] border border-white/20 text-[#F5F5F7] flex items-center justify-center">
                     <i class="ph-bold ph-x text-base" aria-hidden="true"></i>
                 </button>
             </form>
@@ -946,7 +679,7 @@
         </div>
     </dialog>
 
-    <script src="js/scroll-fx.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/scroll-fx.js?v=20261212e"></script>
+    <script src="js/app.js?v=20261212e"></script>
 </body>
 </html>

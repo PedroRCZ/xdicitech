@@ -1,214 +1,36 @@
 /**
  * ==========================================================================
- * xDiciTech — Lógica Interactiva: Showreel, Pipeline IA, Bento & WhatsApp
+ * xDiciTech — App Logic: Dual Marquee, Sticky Projects & Cuberto Pill Inquiry
  * Archivo: js/app.js
  * ==========================================================================
  */
 
 const WHATSAPP_PHONE = "593998985649";
 
-// ==========================================================================
-// 1. SHOWREEL DEL HERO CON TIMECODE EN VIVO Y CROSSFADE SUAVE
-// ==========================================================================
-const heroReels = {
-    machala: {
-        title: 'Intervención "Machala Upside Down"',
-        meta: 'VFX + IA Generativa · Alcance orgánico local',
-        pipeline: 'Monumento real → Composición IA → After Effects 60fps',
-        video: 'videos/stranger_things_machala.mp4',
-        poster: 'videos/stranger_things_machala.jpg',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
-    },
-    veo: {
-        title: 'Comercial "Videos Imposibles"',
-        meta: 'Google Veo 3.1 · Spot publicitario sin rodaje físico',
-        pipeline: 'Guion comercial → Síntesis Veo 3.1 → Color Grading',
-        video: 'videos/veo_videos_imposibles.mp4',
-        poster: 'videos/veo_videos_imposibles.jpg',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
-    },
-    spartan: {
-        title: 'Cinemática 3D "Spartan Resting"',
-        meta: 'Blender 3D + Iluminación CGI + Diseño Sonoro',
-        pipeline: 'Escena 3D → Shaders reflectivos → Masterización de audio',
-        video: 'videos/spartan_halo_render.mp4',
-        poster: 'videos/spartan_halo_render.jpg',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/'
-    }
-};
-
-function formatTimecode(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-    const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const secs = Math.floor(seconds % 60).toString().padStart(2, '0');
-    return `${mins}:${secs}`;
-}
-
-function initHeroTimecode() {
-    const videoEl = document.getElementById('hero-reel-video');
-    const progressEl = document.getElementById('hero-reel-progress');
-    const timecodeEl = document.getElementById('hero-reel-timecode');
-    if (!videoEl) return;
-
-    const updateReadout = () => {
-        const dur = videoEl.duration || 0;
-        const cur = videoEl.currentTime || 0;
-        if (progressEl && dur > 0) {
-            const ratio = Math.min(Math.max(cur / dur, 0), 1);
-            progressEl.style.transform = `scaleX(${ratio})`;
-        }
-        if (timecodeEl) {
-            timecodeEl.textContent = dur > 0
-                ? `${formatTimecode(cur)} / ${formatTimecode(dur)}`
-                : '00:00 / --:--';
-        }
-    };
-
-    videoEl.addEventListener('timeupdate', updateReadout);
-    videoEl.addEventListener('loadedmetadata', updateReadout);
-}
-
-function switchHeroReel(key) {
-    const reel = heroReels[key];
-    if (!reel) return;
-
-    const videoEl = document.getElementById('hero-reel-video');
-    const stageWrap = document.getElementById('hero-stage-frame');
-    const titleEl = document.getElementById('hero-reel-title');
-    const metaEl = document.getElementById('hero-reel-meta');
-    const pipeEl = document.getElementById('hero-reel-pipeline');
-    const linkEl = document.getElementById('hero-reel-link');
-    const progressEl = document.getElementById('hero-reel-progress');
-
-    Object.keys(heroReels).forEach(k => {
-        const tabBtn = document.getElementById(`hero-reel-tab-${k}`);
-        if (!tabBtn) return;
-        const active = k === key;
-        tabBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        tabBtn.className = active
-            ? 'btn-press px-3.5 py-2 rounded-lg text-xs font-bold bg-[#FF6B2B] text-[#06080D]'
-            : 'btn-press px-3.5 py-2 rounded-lg text-xs font-semibold text-[#D1DAE6] hover:text-white bg-[#06080D] border border-[#222C40]';
-    });
-
-    if (stageWrap) stageWrap.classList.add('is-swapping');
-
-    setTimeout(() => {
-        if (videoEl) {
-            const wasMuted = videoEl.muted;
-            videoEl.src = reel.video;
-            videoEl.poster = reel.poster;
-            videoEl.muted = wasMuted;
-            if (progressEl) progressEl.style.transform = 'scaleX(0)';
-            videoEl.play().catch(() => {});
-        }
-        if (titleEl) titleEl.textContent = reel.title;
-        if (metaEl) metaEl.textContent = reel.meta;
-        if (pipeEl) pipeEl.textContent = reel.pipeline;
-        if (linkEl) linkEl.href = reel.reelUrl;
-        if (stageWrap) stageWrap.classList.remove('is-swapping');
-    }, 150);
-}
-
-function toggleHeroMute() {
-    const videoEl = document.getElementById('hero-reel-video');
-    const iconEl = document.getElementById('hero-mute-icon');
-    const labelEl = document.getElementById('hero-mute-label');
-    if (!videoEl) return;
-
-    videoEl.muted = !videoEl.muted;
-    if (iconEl) {
-        iconEl.className = videoEl.muted ? 'ph-bold ph-speaker-slash text-sm' : 'ph-bold ph-speaker-high text-sm text-[#FF6B2B]';
-    }
-    if (labelEl) {
-        labelEl.textContent = videoEl.muted ? 'Audio OFF' : 'Audio ON';
-    }
+function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
 // ==========================================================================
-// 2. SELECTOR INTERACTIVO DE PIPELINE DE PRODUCCIÓN (DIFERENCIADOR 2026)
-// ==========================================================================
-const pipelineStages = [
-    {
-        step: 'FASE 01 / DIRECCIÓN COMERCIAL',
-        title: 'Guion de retención y arquitectura visual antes de generar un solo pixel',
-        summary: 'La diferencia entre un video casero hecho con IA y un comercial que vende está en la dirección creativa. Analizamos el dolor de tu cliente ideal en los primeros 3 segundos y diseñamos cada plano con intención publicitaria.',
-        specLabel: 'ENTREGABLE DE FASE',
-        specValue: 'Escaleta comercial + Dirección de arte + Hook visual',
-        codeReadout: 'prompt_spec: { camera: "anamorphic_35mm", lighting: "golden_hour_desert", pacing: "hook_0_3s", target: "conversion_meta_ads" }',
-        advantage: 'Sin improvisación: sabes exactamente qué historia contará tu marca antes de producir.'
-    },
-    {
-        step: 'FASE 02 / SÍNTESIS CINEMATOGRÁFICA IA & 3D',
-        title: 'Escenas que costarían miles de dólares en rodaje, creadas en estudio digital',
-        summary: 'Combinamos Google Veo 3.1, Runway y modelado en Blender 3D para construir locaciones, vehículos, efectos climáticos o renders de producto con coherencia física y sin gastos de alquiler de equipos ni locaciones.',
-        specLabel: 'MOTOR DE SÍNTESIS',
-        specValue: 'Google Veo 3.1 + Runway Gen-3 + Blender CGI',
-        codeReadout: 'render_pipeline: { engine: "veo_3_1_hd", physics: "coherent_motion", vfx_layers: 4, traditional_shoot_cost_saved: "80%" }',
-        advantage: 'Impacto visual de gran marca accesible para negocios y empresas en crecimiento.'
-    },
-    {
-        step: 'FASE 03 / POSTPRODUCCIÓN 60 FPS & EMBUDO WEB',
-        title: 'Edición de alto impacto conectada a un sistema web que cierra ventas',
-        summary: 'Integramos tipografía cinética, diseño sonoro y colorización en After Effects. Y para que las vistas no se queden en simples likes, conectamos la campaña a una landing o catálogo ultrarrápido directo a tu WhatsApp.',
-        specLabel: 'CONVERSIÓN FINAL',
-        specValue: 'Master 9:16 / 16:9 a 60 FPS + Landing / Catálogo WhatsApp',
-        codeReadout: 'deploy_target: { framerate: "60fps", web_stack: "tailwind_firebase", checkout_route: "wa.me/direct_brief" }',
-        advantage: 'Un solo estudio resuelve tanto la atención en redes como el cierre comercial en tu web.'
-    }
-];
-
-function switchPipelineStep(index) {
-    const data = pipelineStages[index];
-    if (!data) return;
-
-    const panel = document.getElementById('pipeline-display-panel');
-    const stepEl = document.getElementById('pipe-step-tag');
-    const titleEl = document.getElementById('pipe-title');
-    const summaryEl = document.getElementById('pipe-summary');
-    const specLabelEl = document.getElementById('pipe-spec-label');
-    const specValEl = document.getElementById('pipe-spec-value');
-    const codeEl = document.getElementById('pipe-code-box');
-    const advEl = document.getElementById('pipe-advantage');
-
-    for (let i = 0; i < 3; i++) {
-        const btn = document.getElementById(`pipe-tab-${i}`);
-        if (!btn) continue;
-        const active = i === index;
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-        btn.className = active
-            ? 'btn-press text-left p-5 rounded-xl bg-[#141B2B] border border-[#FF6B2B] transition-colors'
-            : 'btn-press text-left p-5 rounded-xl bg-[#0E131F] border border-[#222C40] hover:border-[#384766] transition-colors';
-    }
-
-    if (panel) panel.classList.add('is-swapping');
-
-    setTimeout(() => {
-        if (stepEl) stepEl.textContent = data.step;
-        if (titleEl) titleEl.textContent = data.title;
-        if (summaryEl) summaryEl.textContent = data.summary;
-        if (specLabelEl) specLabelEl.textContent = data.specLabel;
-        if (specValEl) specValEl.textContent = data.specValue;
-        if (codeEl) codeEl.textContent = data.codeReadout;
-        if (advEl) advEl.textContent = data.advantage;
-        if (panel) panel.classList.remove('is-swapping');
-    }, 130);
-}
-
-// ==========================================================================
-// 3. PORTAFOLIO EDITORIAL ASIMÉTRICO (BENTO GRID)
+// 1. PORTFOLIO DATA (LENGUAJE CLARO, COMERCIAL Y CERCANO)
 // ==========================================================================
 const portfolioProjects = [
     {
         id: 'p_veo',
         category: 'design',
-        featuredSpan: 'lg:col-span-7',
-        badge: 'Google Veo 3.1 · Spot IA',
+        categoryLabel: 'VIDEO COMERCIAL · CINE IA',
+        badge: 'Spot Publicitario',
         title: 'Comercial "Videos Imposibles"',
-        subtitle: 'Producción publicitaria cinematográfica generada con Google Veo 3.1 y postproducción en After Effects.',
-        description: 'Escena comercial en vehículo descapotable acelerando por el desierto con física, polvo e iluminación hiperrealista. Demuestra cómo las marcas locales y nacionales pueden lanzar comerciales de alto presupuesto sin costos de rodaje físico.',
-        tech: ['Google Veo 3.1', 'After Effects', 'Color Grading', 'Formato 9:16'],
+        subtitle: 'Anuncio con acabado de película creado en estudio digital, sin costos de filmación en exteriores.',
+        description: 'Una escena de alto impacto en medio del desierto con luz, movimiento y sonido dignos de cine. Demuestra cómo cualquier negocio puede lanzar comerciales memorables sin gastar miles de dólares alquilando cámaras, autos o locaciones.',
+        highlights: [
+            'Acabado visual de gran marca accesible para negocios reales',
+            'Color, ritmo y sonido pensados para retener la mirada desde el segundo 1',
+            'Listo en formato vertical para Instagram, TikTok y anuncios pagados'
+        ],
+        tech: ['Anuncio de Cine', 'Redes Sociales', 'Edición Profesional', 'Vertical 9:16'],
+        inquiryPills: ['Video comercial'],
         accent: 'signal',
-        icon: 'ph-video-camera',
         video: 'videos/veo_videos_imposibles.mp4',
         poster: 'videos/veo_videos_imposibles.jpg',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
@@ -216,388 +38,270 @@ const portfolioProjects = [
     {
         id: 'p2',
         category: 'design',
-        featuredSpan: 'lg:col-span-5',
-        badge: 'VFX · Campaña Viral Local',
-        title: 'Intervención "Machala Upside Down"',
-        subtitle: 'Stranger Things en el monumento icónico de Machala: dirección creativa y VFX con IA.',
-        description: 'Recreación cinematográfica del redondel emblemático de Machala bajo tormenta eléctrica y atmósfera de Stranger Things. Diseñada para capturar atención inmediata e impulsar conversación orgánica regional.',
-        tech: ['IA Generativa', 'Composición VFX', 'After Effects', 'Storytelling'],
+        categoryLabel: 'EFECTOS VISUALES · CAMPAÑA VIRAL',
+        badge: 'Campaña Viral en Machala',
+        title: 'Machala "Upside Down"',
+        subtitle: 'El monumento más famoso de Machala transformado al estilo Stranger Things para captar todas las miradas.',
+        description: 'Tomamos un lugar que toda la ciudad reconoce y lo transformamos con efectos de cine y tormenta eléctrica. Una pieza creada para detener el dedo al hacer scroll, generar conversación y lograr miles de reproducciones orgánicas.',
+        highlights: [
+            'Lugar real de la ciudad intervenido con efectos de película',
+            'Historia visual pensada para que la gente la comparta sola',
+            'Ideal para lanzamientos, eventos y campañas que buscan hacerse notar'
+        ],
+        tech: ['Efectos Visuales', 'Campaña Local', 'Alto Alcance', 'Reels & TikTok'],
+        inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
-        icon: 'ph-film-strip',
         video: 'videos/stranger_things_machala.mp4',
         poster: 'videos/stranger_things_machala.jpg',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
     },
     {
-        id: 'p_spartan',
-        category: 'design',
-        featuredSpan: 'lg:col-span-4',
-        badge: 'CGI & Render 3D',
-        title: 'Cinemática 3D "Spartan Resting"',
-        subtitle: 'Iluminación natural fotorrealista, materiales reflectivos y atmósfera sonora.',
-        description: 'Composición 3D de alta fidelidad con reflejos ópticos en visor dorado y diseño sonoro envolvente, demostrando control técnico sobre texturas, cámara e iluminación CGI.',
-        tech: ['Blender 3D', 'Shaders CGI', 'VFX', 'Sound Design'],
-        accent: 'signal',
-        icon: 'ph-cube',
-        video: 'videos/spartan_halo_render.mp4',
-        poster: 'videos/spartan_halo_render.jpg',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/'
-    },
-    {
         id: 'p1',
         category: 'web',
-        featuredSpan: 'lg:col-span-4',
-        badge: 'SaaS en Vivo · Web App',
-        title: 'Vuelve — Fidelización QR y Gift Cards',
-        subtitle: 'Tarjetas digitales de sellos y Gift Cards con unboxing para comercios locales, sin apps y con Google Wallet.',
-        description: 'Plataforma SaaS en producción para comercios locales en Ecuador y Latinoamérica. El cliente escanea el QR del mostrador y guarda su tarjeta en 10 segundos (pantalla de inicio o Google Wallet) sin descargar apps. Desde la Terminal de Caja (/cajero) se sella en 2 segundos con freno anti-fraude de 60s. Integra Gift Cards virales con 6 plantillas y unboxing animado, referidos por WhatsApp (+1 sello), geofencing GPS, Megáfono Flash, modo multi-sucursal y Dashboard ROI.',
+        categoryLabel: 'PLATAFORMA EN VIVO · FIDELIZACIÓN',
+        badge: 'Sistema Web en Producción',
+        title: 'Vuelve — Tarjetas de Clientes y Regalos',
+        subtitle: 'Sistema para que cafeterías, tiendas y locales premien a sus clientes frecuentes desde el celular sin instalar nada.',
+        description: 'Con Vuelve, el cliente solo escanea un código QR en el mostrador y guarda su tarjeta de sellos en el teléfono en 10 segundos (incluso en Google Wallet). El negocio premia compras repetidas, envía tarjetas de regalo animadas y ve cuántas ventas vuelven.',
         highlights: [
-            'Alta en 10s vía QR + pase oficial en Google Wallet',
-            'Terminal de Caja (/cajero) en 2s con anti-fraude 60s',
-            'Gift Cards con unboxing, geofencing GPS y Dashboard ROI'
+            'El cliente guarda su tarjeta en 10 segundos sin descargar aplicaciones',
+            'Tarjetas de regalo digitales listas para compartir por WhatsApp',
+            'Panel sencillo para que el dueño vea clientes recurrentes y ventas'
         ],
         screenshot: 'images/projects/vuelve-hero.png',
         liveUrl: 'https://vuelv.web.app/landing',
         liveDomain: 'vuelv.web.app/landing',
-        tech: ['Firebase Cloud', 'Google Wallet', 'Escáner QR'],
-        accent: 'cobalt',
-        icon: 'ph-qr-code'
+        tech: ['Clientes Frecuentes', 'Código QR', 'Google Wallet', 'Tarjetas de Regalo'],
+        inquiryPills: ['Página web'],
+        accent: 'cobalt'
     },
     {
         id: 'p_spaceprint',
         category: 'web',
-        featuredSpan: 'lg:col-span-4',
-        badge: 'E-commerce · Visor 3D',
-        title: 'Space Print 3D — Tienda y Cotizador STL',
-        subtitle: 'Plataforma de impresión 3D en resina y filamento con visor WebGL de modelos .STL y pedidos por WhatsApp.',
-        description: 'Sitio web y tienda en producción para Space Print 3D (Machala, con envíos a todo Ecuador). Integra un catálogo dinámico en Firestore con 65+ productos filtrables por material (Resina 4K SLA y Filamento PLA+), guía visual de escalas, galería de trabajos reales y un asistente de cotización en 3 pasos con visor 3D WebGL local para archivos .STL que calcula dimensiones aproximadas antes de enviar la orden a WhatsApp.',
+        categoryLabel: 'TIENDA ONLINE · VISOR 3D',
+        badge: 'Tienda Digital + WhatsApp',
+        title: 'Space Print 3D — Catálogo y Cotizador',
+        subtitle: 'Tienda en línea con más de 65 productos e impresión 3D personalizada con pedidos directos a WhatsApp.',
+        description: 'Página y catálogo real para Space Print 3D en Machala (con envíos a todo Ecuador). Los clientes exploran figuras por material, revisan trabajos reales o suben su propio modelo 3D para cotizar medidas y enviar su pedido directo a WhatsApp.',
         highlights: [
-            'Visor 3D WebGL local para archivos .STL con cálculo de medidas',
-            'Catálogo dinámico (65+ productos) con filtros y carrito WhatsApp',
-            'Galería de trabajos reales, PWA y panel admin en Firestore'
+            'Catálogo rápido con más de 65 productos y carrito directo a WhatsApp',
+            'Visor interactivo donde el cliente mira su pieza en 3D antes de pedir',
+            'Panel fácil para que el dueño actualice fotos, precios y productos'
         ],
         screenshot: 'images/projects/spaceprint3d-hero.png',
         liveUrl: 'https://spaceprint3d.run.place/',
         liveDomain: 'spaceprint3d.run.place',
-        tech: ['WebGL 3D', 'Firestore', 'Tailwind CSS'],
-        accent: 'cobalt',
-        icon: 'ph-cube-transparent'
+        tech: ['Catálogo Online', 'Pedidos a WhatsApp', 'Visor 3D', 'Autoadministrable'],
+        inquiryPills: ['Catálogo a WhatsApp', 'Página web'],
+        accent: 'cobalt'
     },
     {
-        id: 'p4',
-        category: 'web',
-        featuredSpan: 'lg:col-span-6',
-        badge: 'Conversión WhatsApp',
-        title: 'Catálogo Interactivo sin Comisiones',
-        subtitle: 'Selección ágil de productos en móvil con orden estructurada directa a WhatsApp.',
-        description: 'Plataforma web rápida para comercios, tiendas y restaurantes donde el comprador filtra el inventario, arma su carrito con cálculo exacto y envía el pedido listo para despachar en un clic.',
-        highlights: [
-            'Filtrado instantáneo por categorías y búsqueda móvil',
-            'Carrito con subtotal automático y sin comisiones',
-            'Envío de orden estructurada directo a WhatsApp'
-        ],
-        stageType: 'whatsapp-commerce',
-        tech: ['Tailwind CSS', 'JavaScript', 'WhatsApp API'],
-        accent: 'cobalt',
-        icon: 'ph-shopping-bag-open'
-    },
-    {
-        id: 'p5',
+        id: 'p_spartan',
         category: 'design',
-        featuredSpan: 'lg:col-span-6',
-        badge: 'Branding & Posicionamiento',
-        title: 'Metodología de Marca "x-Di-Ci-Tech"',
-        subtitle: 'Identidad visual y sistema gráfico construido para diferenciación B2B.',
-        description: 'Arquitectura estratégica que une visión innovadora, diseño persuasivo, rigor analítico y ejecución tecnológica para empresas que buscan dejar atrás una imagen genérica.',
+        categoryLabel: 'ANIMACIÓN 3D · ESTÉTICA ESPACIAL',
+        badge: 'Escena 3D y Sonido',
+        title: 'Cinemática 3D "Spartan Resting"',
+        subtitle: 'Personaje espacial renderizado en 3D con iluminación realista, reflejos en el casco y diseño sonoro envolvente.',
+        description: 'Pieza de animación 3D creada para mostrar el nivel de detalle, iluminación y atmósfera espacial que podemos llevar a la presentación de un producto, logotipo o campaña especial de tu marca.',
         highlights: [
-            'Sistema tipográfico y paleta de alto contraste',
-            'Lineamientos de tono comercial y copy B2B',
-            'Manual aplicable a redes, web y piezas de venta'
+            'Acabado 3D detallado con reflejos de luz naturales sobre materiales',
+            'Movimiento de cámara suave con estética de cine y ciencia ficción',
+            'Sonido envolvente que refuerza la personalidad de la marca'
         ],
-        stageType: 'brand-system',
-        tech: ['Identidad Visual', 'Sistema Gráfico', 'Estrategia B2B'],
+        tech: ['Animación 3D', 'Iluminación de Estudio', 'Diseño Sonoro', 'Estética Sci-Fi'],
+        inquiryPills: ['Animación 3D'],
         accent: 'signal',
-        icon: 'ph-bezier-curve',
-        reelUrl: 'https://www.instagram.com/xdicitech/p/DP5Pr4bjf8Y/'
-    },
-    {
-        id: 'p3',
-        category: 'iot',
-        featuredSpan: 'lg:col-span-6',
-        badge: 'Hardware + Web IoT',
-        title: 'Telemetría & Control con ESP32',
-        subtitle: 'Monitoreo térmico y encendido remoto comercial desde el navegador.',
-        description: 'Integración electrónica con microcontroladores ESP32, sondas ambientales y relés industriales conectados a alertas en WhatsApp para cuartos fríos, farmacias, camaroneras y locales.',
-        highlights: [
-            'Lectura térmica continua con umbrales configurables',
-            'Activación remota de relés industriales vía web',
-            'Alertas automáticas a WhatsApp ante anomalías'
-        ],
-        stageType: 'iot-telemetry',
-        tech: ['ESP32 / C++', 'Sensores IoT', 'Relés Potencia'],
-        accent: 'emerald',
-        icon: 'ph-cpu'
-    },
-    {
-        id: 'p6',
-        category: 'iot',
-        featuredSpan: 'lg:col-span-6',
-        badge: 'Automatización Física',
-        title: 'Supervisión de Accesos y Apertura',
-        subtitle: 'Sensores electrónicos con registro en la nube fuera de horario laboral.',
-        description: 'Solución de seguridad y control para bodegas y oficinas que notifica al instante cualquier apertura no programada con bitácora digital accesible desde el teléfono.',
-        highlights: [
-            'Detección inmediata de apertura fuera de horario',
-            'Bitácora digital con fecha y hora en la nube',
-            'Notificación móvil instantánea para administradores'
-        ],
-        stageType: 'iot-access',
-        tech: ['Electrónica Digital', 'Sensores', 'Cloud Log'],
-        accent: 'emerald',
-        icon: 'ph-shield-check'
+        video: 'videos/spartan_halo_render.mp4',
+        poster: 'videos/spartan_halo_render.jpg',
+        reelUrl: 'https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/'
     }
 ];
 
-function renderProjectVisualStage(p, isHeroCard) {
-    const aspectClass = isHeroCard ? 'aspect-[16/10]' : 'aspect-video';
+// ==========================================================================
+// 2. DUAL COUNTER-SCROLLING MARQUEE (REAL MEDIA TILES)
+// ==========================================================================
+function renderDualMarquee() {
+    const row1 = document.getElementById('marquee-row-1');
+    const row2 = document.getElementById('marquee-row-2');
+    if (!row1 || !row2) return;
 
-    if (p.video) {
-        return `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-[#040609] mb-5 cursor-pointer border border-[#1E273B]" onclick="openProjectModal('${p.id}')">
-                <video src="${p.video}" poster="${p.poster}" loop muted playsinline preload="metadata"
-                    onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"
-                    class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"></video>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-                    <span class="px-3 py-1 rounded-md bg-[#06080D]/90 backdrop-blur-sm text-xs font-mono text-[#F8FAFC] inline-flex items-center gap-1.5 border border-white/10">
-                        <i class="ph-fill ph-play text-[#FF6B2B]"></i>
-                        <span>Reproducir pieza</span>
-                    </span>
-                    <span class="px-2.5 py-1 rounded-md bg-[#06080D]/85 text-[11px] font-mono text-[#D1DAE6]">HD · Reel</span>
-                </div>
-            </div>
-        `;
-    }
+    const baseTiles = [
+        { id: 'p_veo', img: 'videos/veo_videos_imposibles.jpg', label: 'Comercial Videos Imposibles' },
+        { id: 'p1', img: 'images/projects/vuelve-hero.png', label: 'Vuelve Tarjetas Digitales' },
+        { id: 'p2', img: 'videos/stranger_things_machala.jpg', label: 'Machala Upside Down' },
+        { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.png', label: 'Space Print 3D Tienda Online' },
+        { id: 'p_spartan', img: 'videos/spartan_halo_render.jpg', label: 'Cinemática 3D Spartan' }
+    ];
 
-    if (p.screenshot) {
-        return `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-[#040609] border border-[#222C40] mb-5 cursor-pointer flex flex-col" onclick="openProjectModal('${p.id}')">
-                <div class="h-7 px-3 bg-[#090D16] border-b border-[#1D2538] flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-1.5" aria-hidden="true">
-                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
-                        <span class="w-2 h-2 rounded-full bg-[#334155]"></span>
-                    </div>
-                    <span class="font-mono text-[10px] text-[#94A3B8] truncate px-2 inline-flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
-                        <span class="truncate">${p.liveDomain || p.liveUrl}</span>
-                    </span>
-                    <i class="ph-bold ph-arrow-up-right text-[11px] text-[#60A5FA]" aria-hidden="true"></i>
-                </div>
-                <div class="relative flex-1 overflow-hidden bg-[#040609]">
-                    <img src="${p.screenshot}" alt="Vista previa de ${p.title}" loading="lazy"
-                        class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]">
-                    <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#040609]/80 to-transparent pointer-events-none"></div>
-                </div>
-            </div>
-        `;
-    }
+    const row1Items = [...baseTiles, ...baseTiles, ...baseTiles];
+    const row2Items = [...baseTiles.slice().reverse(), ...baseTiles.slice().reverse(), ...baseTiles.slice().reverse()];
 
-    const stageSpecimens = {
-        'whatsapp-commerce': `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#0B1220] via-[#070B13] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex items-center justify-center" onclick="openProjectModal('${p.id}')">
-                <div class="w-full max-w-[260px] rounded-xl bg-[#0E131F] border border-[#243047] p-3.5 shadow-2xl transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                    <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[#1E273B]">
-                        <span class="font-mono text-[10px] text-[#93C5FD]">CATÁLOGO MÓVIL</span>
-                        <span class="font-mono text-[10px] text-[#34D399]">0% COMISIÓN</span>
-                    </div>
-                    <div class="space-y-2 mb-3">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-[#F8FAFC] font-medium">2× Combo Clásico</span>
-                            <span class="font-mono text-[#D1DAE6]">$18.00</span>
-                        </div>
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-[#F8FAFC] font-medium">1× Edición Especial</span>
-                            <span class="font-mono text-[#D1DAE6]">$30.00</span>
-                        </div>
-                    </div>
-                    <div class="rounded-lg bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-1.5 flex items-center justify-between text-[11px] font-semibold text-[#6EE7B7]">
-                        <span class="inline-flex items-center gap-1.5"><i class="ph-fill ph-whatsapp-logo"></i> Enviar orden · $48.00</span>
-                        <i class="ph-bold ph-arrow-right"></i>
-                    </div>
-                </div>
-            </div>
-        `,
-        'brand-system': `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#141016] via-[#0A0D16] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex items-center justify-between gap-4" onclick="openProjectModal('${p.id}')">
-                <div class="space-y-1.5">
-                    <span class="font-mono text-[10px] tracking-widest text-[#FF9E75] uppercase block">Sistema Visual B2B</span>
-                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white leading-none transition-transform duration-500 ease-out group-hover:translate-x-1">x-Di-Ci-Tech</div>
-                    <div class="flex items-center gap-1.5 pt-2">
-                        <span class="w-6 h-2.5 rounded-sm bg-[#FF6B2B]"></span>
-                        <span class="w-6 h-2.5 rounded-sm bg-[#3B82F6]"></span>
-                        <span class="w-6 h-2.5 rounded-sm bg-[#F4F2EC]"></span>
-                        <span class="w-6 h-2.5 rounded-sm bg-[#161F33] border border-white/15"></span>
-                    </div>
-                </div>
-                <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#06080D] border border-[#2A354D] flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-105">
-                    <i class="ph-duotone ph-bezier-curve text-3xl text-[#FF6B2B]"></i>
-                </div>
-            </div>
-        `,
-        'iot-telemetry': `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#071512] via-[#070D14] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex flex-col justify-between" onclick="openProjectModal('${p.id}')">
-                <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#6EE7B7]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span> NODE ESP32 · ONLINE
-                    </span>
-                    <span class="font-mono text-[10px] text-[#94A3B8]">MQTT / WEB</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2 my-auto py-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
-                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
-                        <span class="font-mono text-[10px] text-[#94A3B8] block">SONDA 01</span>
-                        <span class="font-display font-bold text-lg text-white">2.4°C</span>
-                    </div>
-                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
-                        <span class="font-mono text-[10px] text-[#94A3B8] block">RELÉ AC</span>
-                        <span class="font-display font-bold text-lg text-[#34D399]">ACTIVO</span>
-                    </div>
-                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2E2B] p-2.5">
-                        <span class="font-mono text-[10px] text-[#94A3B8] block">ALERTA</span>
-                        <span class="font-display font-bold text-lg text-[#F8FAFC]">WA OK</span>
-                    </div>
-                </div>
-            </div>
-        `,
-        'iot-access': `
-            <div class="relative rounded-xl overflow-hidden ${aspectClass} bg-gradient-to-br from-[#081316] via-[#080C14] to-[#040609] border border-[#222C40] mb-5 cursor-pointer p-4 flex flex-col justify-between" onclick="openProjectModal('${p.id}')">
-                <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] text-[#6EE7B7]">BITÁCORA CLOUD</span>
-                    <span class="font-mono text-[10px] text-[#94A3B8]">24/7 MONITOR</span>
-                </div>
-                <div class="space-y-2 my-auto py-1 transition-transform duration-500 ease-out group-hover:translate-x-1">
-                    <div class="rounded-lg bg-[#0B121D] border border-[#1E2B3A] px-3 py-2 flex items-center justify-between text-xs">
-                        <span class="text-[#F8FAFC] inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#10B981]"></span> Bodega Principal</span>
-                        <span class="font-mono text-[11px] text-[#6EE7B7]">CERRADA</span>
-                    </div>
-                    <div class="rounded-lg bg-[#0B121D] border border-[#3B261D] px-3 py-2 flex items-center justify-between text-xs">
-                        <span class="text-[#F8FAFC] inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#FF6B2B]"></span> Acceso Fuera Horario</span>
-                        <span class="font-mono text-[11px] text-[#FF9E75]">ALERTA 22:14</span>
-                    </div>
-                </div>
-            </div>
-        `
+    const buildTile = (item) => `
+        <button type="button" onclick="openProjectModal('${item.id}')" aria-label="Ver proyecto ${item.label}" class="marquee-tile group">
+            <img src="${item.img}" alt="${item.label}" loading="lazy">
+        </button>
+    `;
+
+    row1.innerHTML = row1Items.map(buildTile).join('');
+    row2.innerHTML = row2Items.map(buildTile).join('');
+}
+
+// ==========================================================================
+// 3. STICKY-STACKING PROJECTS
+// ==========================================================================
+let currentPortfolioFilter = 'all';
+
+function updateFilterCounts() {
+    const counts = {
+        all: portfolioProjects.length,
+        design: portfolioProjects.filter(p => p.category === 'design').length,
+        web: portfolioProjects.filter(p => p.category === 'web').length
     };
+    Object.entries(counts).forEach(([key, count]) => {
+        const el = document.getElementById(`filter-count-${key}`);
+        if (el) el.textContent = `(${count})`;
+    });
+}
 
-    return stageSpecimens[p.stageType] || '';
+function onCardVideoPointerEnter(videoEl, event) {
+    if (!videoEl) return;
+    if (event && event.pointerType && event.pointerType !== 'mouse') return;
+    if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    videoEl.play().catch(() => {});
+}
+
+function onCardVideoPointerLeave(videoEl) {
+    if (!videoEl) return;
+    videoEl.pause();
 }
 
 function renderPortfolio(filter = 'all') {
-    const grid = document.getElementById('portfolio-grid');
-    if (!grid) return;
+    const container = document.getElementById('portfolio-stack');
+    if (!container) return;
 
     const filtered = filter === 'all'
         ? portfolioProjects
         : portfolioProjects.filter(p => p.category === filter);
 
-    const badgeStyles = {
-        signal: 'text-[#FF9E75]',
-        cobalt: 'text-[#93C5FD]',
-        emerald: 'text-[#6EE7B7]'
-    };
+    container.innerHTML = filtered.map((p, idx) => {
+        const indexNum = String(idx + 1).padStart(2, '0');
+        const safeTitle = p.title.replace(/"/g, '&quot;');
+        const accentColor = p.accent === 'cobalt' ? 'text-[#60A5FA]' : 'text-[#FF6A26]';
 
-    grid.innerHTML = filtered.map((p, idx) => {
-        const spanClass = filter === 'all' ? p.featuredSpan : 'lg:col-span-4';
-        const isHeroCard = filter === 'all' && idx < 2;
-        const badgeClass = badgeStyles[p.accent] || badgeStyles.cobalt;
-        const delayMs = Math.min(idx * 45, 220);
-        const visualStage = renderProjectVisualStage(p, isHeroCard);
+        const primaryVisual = p.video ? `
+            <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver video ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer">
+                <video src="${p.video}" poster="${p.poster}" loop muted playsinline preload="none"
+                    onpointerenter="onCardVideoPointerEnter(this, event)" onpointerleave="onCardVideoPointerLeave(this)"
+                    class="portfolio-media-zoom w-full h-full object-cover"></video>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                    <span class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/20 font-sans font-semibold text-xs text-white inline-flex items-center gap-1.5">
+                        <i class="ph-fill ph-play text-[#FF4D00]" aria-hidden="true"></i>
+                        <span>Ver video</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/75 font-mono text-[10px] text-[#C8C8D0]">VIDEO</span>
+                </div>
+            </div>
+        ` : `
+            <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver detalle de ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer flex flex-col">
+                <div class="h-8 px-4 bg-[#141418] border-b border-white/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                        <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                        <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                    </div>
+                    <span class="font-mono text-[11px] text-[#8A8A96] truncate px-2 inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                        <span>${p.liveDomain || p.liveUrl}</span>
+                    </span>
+                    <i class="ph-bold ph-arrow-up-right text-xs text-[#60A5FA]" aria-hidden="true"></i>
+                </div>
+                <div class="relative flex-1 overflow-hidden bg-[#020203]">
+                    <img src="${p.screenshot}" alt="Vista previa de ${safeTitle}" loading="lazy" class="portfolio-media-zoom w-full h-full object-cover object-top">
+                </div>
+            </div>
+        `;
 
-        const footerCta = p.liveUrl ? `
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
-                    class="btn-press px-3 py-1.5 rounded-lg bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/40 text-xs font-semibold text-[#93C5FD] hover:text-white inline-flex items-center gap-1">
-                    <span>Ver web</span>
-                    <i class="ph-bold ph-arrow-up-right text-[11px]"></i>
+        const actionBtn = p.liveUrl ? `
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press cta-outline-pill">
+                    <span>Visitar web</span>
+                    <i class="ph-bold ph-arrow-up-right text-sm" aria-hidden="true"></i>
                 </a>
-                <button type="button" onclick="openProjectModal('${p.id}')"
-                    class="btn-press px-3 py-1.5 rounded-lg bg-[#161F33] hover:bg-[#1E2A44] text-xs font-semibold text-white inline-flex items-center gap-1">
-                    <span>Caso</span>
-                    <i class="ph-bold ph-arrow-right text-[#FF6B2B] text-[11px]"></i>
+                <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press px-4 py-2.5 rounded-full bg-[#FF4D00] text-[#050505] font-display font-semibold text-xs sm:text-sm uppercase tracking-wider">
+                    Detalle
                 </button>
             </div>
         ` : `
-            <button type="button" onclick="openProjectModal('${p.id}')"
-                class="btn-press shrink-0 px-3 py-1.5 rounded-lg bg-[#161F33] hover:bg-[#1E2A44] text-xs font-semibold text-white inline-flex items-center gap-1.5">
-                <span>${p.video ? 'Reproducir' : 'Ver caso'}</span>
-                <i class="ph-bold ph-arrow-up-right text-[#FF6B2B] text-[11px]"></i>
+            <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press cta-outline-pill shrink-0">
+                <span>Ver video</span>
+                <i class="ph-bold ph-play text-[#FF4D00] text-sm" aria-hidden="true"></i>
             </button>
         `;
 
         return `
-            <article class="group studio-card studio-card-interactive rounded-2xl p-5 sm:p-6 flex flex-col justify-between ${spanClass}" data-reveal style="--delay: ${delayMs}ms;">
-                <div>
-                    ${visualStage}
-
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider ${badgeClass}">
-                            ${p.badge}
-                        </span>
-                        <i class="ph-duotone ${p.icon} text-lg text-[#64748B]" aria-hidden="true"></i>
+            <div class="stack-card-slot">
+                <article class="stack-card p-5 sm:p-7 md:p-9" style="--stack-index: ${idx};">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 mb-5 sm:mb-7 border-b border-white/15">
+                        <div class="flex items-center gap-4 sm:gap-6 min-w-0">
+                            <span class="font-display font-black text-4xl sm:text-6xl md:text-7xl leading-none text-white/90 shrink-0">${indexNum}</span>
+                            <div class="min-w-0">
+                                <span class="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider ${accentColor} block">${p.categoryLabel}</span>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-white leading-tight text-balance">${p.title}</h3>
+                            </div>
+                        </div>
+                        ${actionBtn}
                     </div>
 
-                    <h3 class="font-display font-bold ${isHeroCard ? 'text-2xl sm:text-[1.6rem]' : 'text-lg sm:text-xl'} text-white leading-snug mb-2">
-                        <button type="button" onclick="openProjectModal('${p.id}')" class="text-left hover:text-[#FF9E75] transition-colors">
-                            ${p.title}
-                        </button>
-                    </h3>
-                    <p class="text-sm text-[#C7D2E2] leading-relaxed line-clamp-2 mb-5">
-                        ${p.subtitle}
-                    </p>
-                </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+                        <div class="lg:col-span-5 flex flex-col justify-between gap-6 py-1">
+                            <p class="text-sm sm:text-base text-[#C8C8D0] leading-relaxed">${p.description}</p>
 
-                <div class="pt-3.5 border-t border-[#1D2538] flex items-center justify-between gap-3">
-                    <span class="font-mono text-[11px] text-[#94A3B8] truncate">
-                        ${p.tech.slice(0, 3).join(' · ')}
-                    </span>
-                    ${footerCta}
-                </div>
-            </article>
+                            <div class="pt-5 border-t border-white/15 space-y-4">
+                                <ul class="space-y-2.5">
+                                    ${(p.highlights || []).map(h => `
+                                        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F5F7]">
+                                            <i class="ph-bold ph-check text-[#FF4D00] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                            <span>${h}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    ${p.tech.map(t => `<span class="px-2.5 py-1 rounded-full bg-[#141418] border border-white/12 font-sans text-xs text-[#C8C8D0]">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7">
+                            ${primaryVisual}
+                        </div>
+                    </div>
+                </article>
+            </div>
         `;
     }).join('');
 
-    if (typeof window.observeRevealElements === 'function') {
-        window.observeRevealElements();
+    if (typeof window.initStickyStackCards === 'function') {
+        window.initStickyStackCards();
     }
 }
 
 function filterPortfolio(category) {
-    const buttons = ['all', 'design', 'web', 'iot'];
-    buttons.forEach(b => {
+    currentPortfolioFilter = category;
+    ['all', 'design', 'web'].forEach(b => {
         const el = document.getElementById(`filter-${b}`);
         if (!el) return;
         const active = b === category;
         el.setAttribute('aria-pressed', active ? 'true' : 'false');
         el.className = active
-            ? 'btn-press px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#FF6B2B] text-[#06080D]'
-            : 'btn-press px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm bg-[#0E131F] text-[#D1DAE6] hover:text-white border border-[#222C40]';
+            ? 'filter-btn btn-press px-5 py-2.5 rounded-full font-display font-semibold text-xs sm:text-sm uppercase tracking-wider bg-[#FF4D00] text-[#050505]'
+            : 'filter-btn btn-press px-5 py-2.5 rounded-full font-display font-medium text-xs sm:text-sm uppercase tracking-wider bg-[#0C0C0E] text-[#C8C8D0] border border-white/20';
     });
-
-    const grid = document.getElementById('portfolio-grid');
-    if (!grid) {
-        renderPortfolio(category);
-        return;
-    }
-
-    grid.classList.add('portfolio-grid-animating');
-    setTimeout(() => {
-        renderPortfolio(category);
-        grid.classList.remove('portfolio-grid-animating');
-    }, 150);
+    renderPortfolio(category);
 }
 
 // ==========================================================================
-// 4. MODALES NATIVOS (<dialog> TOP LAYER) & MENÚ MÓVIL
+// 4. MODAL NATIVO (<dialog>) & MENÚ MÓVIL
 // ==========================================================================
 function openProjectModal(projectId) {
     const project = portfolioProjects.find(p => p.id === projectId);
@@ -607,161 +311,106 @@ function openProjectModal(projectId) {
     const modal = document.getElementById('project-modal');
     if (!content || !modal) return;
 
-    const areaMap = {
-        web: 'Desarrollo Web & Sistemas',
-        design: 'Video IA & Motion Graphics',
-        iot: 'Electrónica & Automatización IoT'
-    };
-    const targetArea = areaMap[project.category] || 'Video IA & Motion Graphics';
     const safeTitle = project.title.replace(/'/g, '');
+    const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
 
     if (project.video) {
         content.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
                 <div class="md:col-span-5 flex flex-col items-center">
-                    <div class="w-full max-w-[270px] sm:max-w-[300px] mx-auto rounded-2xl overflow-hidden aspect-[9/16] bg-black border border-[#222C40]">
-                        <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-black"></video>
+                    <div class="w-full max-w-[270px] sm:max-w-[300px] mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
+                        <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
                     </div>
                     ${project.reelUrl ? `
-                        <a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" class="btn-press mt-3.5 w-full max-w-[270px] sm:max-w-[300px] py-3 px-4 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-white text-xs font-semibold flex items-center justify-center gap-2">
-                            <i class="ph-fill ph-instagram-logo text-base text-[#FF6B2B]"></i>
-                            <span>Ver publicación original en Instagram</span>
-                            <i class="ph-bold ph-arrow-up-right text-xs"></i>
+                        <a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" class="btn-press mt-3.5 w-full max-w-[270px] sm:max-w-[300px] py-3 px-4 rounded-full bg-[#141418] border border-white/15 text-white text-xs font-sans font-semibold flex items-center justify-center gap-2">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-[#FF4D00] shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                            <span>Ver en Instagram</span>
+                            <i class="ph-bold ph-arrow-up-right text-xs" aria-hidden="true"></i>
                         </a>
                     ` : ''}
                 </div>
 
                 <div class="md:col-span-7 flex flex-col justify-between space-y-5">
                     <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-[#FF6B2B]/15 border border-[#FF6B2B]/40 text-[#FF9E75] font-mono text-xs mb-3">
+                        <span class="inline-block px-3 py-1 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/45 text-[#FF6A26] font-mono text-xs mb-3">
                             ${project.badge}
                         </span>
-                        <h1 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h1>
-                        <p class="text-sm text-[#D1DAE6] mt-2">${project.subtitle}</p>
-
-                        <p class="text-sm text-[#F8FAFC] leading-relaxed mt-5 pt-5 border-t border-[#222C40]">
-                            ${project.description}
-                        </p>
-
-                        <div class="mt-5">
-                            <span class="font-mono text-xs uppercase tracking-wider text-[#94A3B8] block mb-2.5">Stack de producción</span>
-                            <div class="flex flex-wrap gap-2">
-                                ${project.tech.map(t => `<span class="px-3 py-1.5 rounded-lg bg-[#06080D] text-[#F8FAFC] font-mono text-xs border border-[#222C40]">${t}</span>`).join('')}
-                            </div>
-                        </div>
+                        <h2 id="project-modal-title" class="font-display font-bold text-2xl sm:text-3xl uppercase text-white leading-tight">${project.title}</h2>
+                        <p class="text-sm text-[#C8C8D0] mt-2">${project.subtitle}</p>
                     </div>
 
-                    <div class="pt-5 border-t border-[#222C40] flex flex-wrap items-center justify-end gap-3">
-                        <button type="button" onclick="closeProjectModal()" class="btn-press px-4 py-3 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-[#F8FAFC] text-sm font-semibold">Cerrar</button>
-                        <button type="button" onclick="closeProjectModal(); selectPlanAndScroll('${targetArea}', 'Me interesa cotizar una producción como: ${safeTitle}');" class="btn-press btn-signal px-5 py-3 rounded-xl text-sm flex items-center gap-2">
-                            <span>Cotizar algo similar</span>
-                            <i class="ph-bold ph-arrow-right"></i>
+                    <p class="text-sm text-[#F5F5F7] leading-relaxed pt-5 border-t border-white/15">${project.description}</p>
+
+                    <div class="flex flex-wrap gap-2">
+                        ${project.tech.map(t => `<span class="px-3 py-1.5 rounded-full bg-[#050505] text-[#F5F5F7] font-sans text-xs border border-white/15">${t}</span>`).join('')}
+                    </div>
+
+                    <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-end gap-3">
+                        <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
+                        <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
+                            <span>Quiero algo así</span>
+                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                         </button>
                     </div>
                 </div>
             </div>
         `;
     } else {
-        const modalBadgeStyles = {
-            signal: 'bg-[#FF6B2B]/15 border-[#FF6B2B]/40 text-[#FF9E75]',
-            cobalt: 'bg-[#3B82F6]/15 border-[#3B82F6]/40 text-[#93C5FD]',
-            emerald: 'bg-[#10B981]/15 border-[#10B981]/40 text-[#6EE7B7]'
-        };
-        const modalBadgeClass = modalBadgeStyles[project.accent] || modalBadgeStyles.cobalt;
-
         content.innerHTML = `
-            <div class="space-y-5 max-w-2xl mx-auto">
+            <div class="space-y-4 max-w-2xl mx-auto">
                 <div>
-                    <span class="inline-block px-3 py-1 rounded-full border ${modalBadgeClass} font-mono text-xs mb-3">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#2563EB]/15 border border-[#2563EB]/45 text-[#93C5FD] font-mono text-xs mb-2">
                         ${project.badge}
                     </span>
-                    <h1 class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight">${project.title}</h1>
-                    <p class="text-sm text-[#D1DAE6] mt-2">${project.subtitle}</p>
+                    <h2 id="project-modal-title" class="font-display font-bold text-xl sm:text-3xl uppercase text-white leading-tight">${project.title}</h2>
+                    <p class="text-sm text-[#C8C8D0] mt-1.5">${project.subtitle}</p>
                 </div>
 
                 ${project.screenshot ? `
-                    <div class="rounded-xl overflow-hidden border border-[#222C40] bg-[#040609]">
-                        <div class="h-8 px-3.5 bg-[#090D16] border-b border-[#1D2538] flex items-center justify-between">
-                            <div class="flex items-center gap-1.5" aria-hidden="true">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#334155]"></span>
-                            </div>
-                            <span class="font-mono text-[11px] text-[#94A3B8] inline-flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                                <span>${project.liveDomain || project.liveUrl}</span>
-                            </span>
-                            <span class="w-6"></span>
-                        </div>
-                        <img src="${project.screenshot}" alt="Captura en vivo de ${project.title}" class="w-full max-h-[320px] object-cover object-top">
+                    <div class="rounded-[20px] overflow-hidden border border-white/15 bg-[#020203]">
+                        <img src="${project.screenshot}" alt="Captura de ${project.title.replace(/"/g, '&quot;')}" class="w-full max-h-[240px] object-cover object-top">
                     </div>
                 ` : ''}
 
                 ${project.liveUrl ? `
-                    <div class="p-3.5 rounded-xl bg-[#06080D] border border-[#222C40] flex flex-wrap items-center justify-between gap-3">
-                        <span class="text-xs font-mono text-[#D1DAE6] inline-flex items-center gap-2">
+                    <div class="p-3 rounded-[16px] bg-[#050505] border border-white/15 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-xs font-sans text-[#C8C8D0] inline-flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
-                            <span>En producción: ${project.liveDomain || project.liveUrl}</span>
+                            <span>Funcionando en vivo: ${project.liveDomain || project.liveUrl}</span>
                         </span>
-                        <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press px-3.5 py-2 rounded-lg bg-[#3B82F6]/15 hover:bg-[#3B82F6]/25 border border-[#3B82F6]/40 text-[#93C5FD] hover:text-white font-mono text-xs font-semibold inline-flex items-center gap-1.5">
-                            <span>Abrir sitio en vivo</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
+                        <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-2 rounded-full bg-[#2563EB]/20 border border-[#2563EB]/50 text-[#93C5FD] font-sans text-xs font-semibold inline-flex items-center gap-1.5">
+                            <span>Visitar página</span>
+                            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
                         </a>
                     </div>
                 ` : ''}
 
-                ${project.reelUrl ? `
-                    <div class="pt-3 flex items-center justify-between gap-3">
-                        <span class="text-xs font-mono text-[#D1DAE6] inline-flex items-center gap-2">
-                            <i class="ph-fill ph-instagram-logo text-[#FF6B2B] text-lg"></i>
-                            Caso publicado en @xdicitech
-                        </span>
-                        <a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" class="btn-press px-3.5 py-2 rounded-lg bg-[#161F33] hover:bg-[#1E2A44] text-white font-mono text-xs inline-flex items-center gap-1.5">
-                            <span>Abrir post</span>
-                            <i class="ph-bold ph-arrow-up-right"></i>
-                        </a>
-                    </div>
-                ` : ''}
+                <p class="text-sm text-[#F5F5F7] leading-relaxed pt-3 border-t border-white/15">${project.description}</p>
 
-                <p class="text-sm text-[#F8FAFC] leading-relaxed pt-4 border-t border-[#222C40]">
-                    ${project.description}
-                </p>
-
-                ${Array.isArray(project.highlights) && project.highlights.length ? `
-                    <div>
-                        <span class="font-mono text-xs uppercase tracking-wider text-[#94A3B8] block mb-2.5">Capacidades clave</span>
-                        <ul class="space-y-2">
-                            ${project.highlights.map(item => `
-                                <li class="flex items-start gap-2 text-sm text-[#D1DAE6]">
-                                    <i class="ph-bold ph-check text-[#FF6B2B] mt-1 shrink-0" aria-hidden="true"></i>
-                                    <span>${item}</span>
-                                </li>
-                            `).join('')}
-                        </ul>
-                    </div>
-                ` : ''}
-
-                <div>
-                    <span class="font-mono text-xs uppercase tracking-wider text-[#94A3B8] block mb-2.5">Tecnologías aplicadas</span>
-                    <div class="flex flex-wrap gap-2">
-                        ${project.tech.map(t => `<span class="px-3 py-1.5 rounded-lg bg-[#06080D] text-[#F8FAFC] font-mono text-xs border border-[#222C40]">${t}</span>`).join('')}
-                    </div>
+                <div class="flex flex-wrap gap-2">
+                    ${project.tech.map(t => `<span class="px-3 py-1 rounded-full bg-[#050505] text-[#F5F5F7] font-sans text-xs border border-white/15">${t}</span>`).join('')}
                 </div>
 
-                <div class="pt-5 border-t border-[#222C40] flex flex-wrap justify-end gap-3">
-                    <button type="button" onclick="closeProjectModal()" class="btn-press px-4 py-3 rounded-xl bg-[#161F33] hover:bg-[#1E2A44] text-[#F8FAFC] text-sm font-semibold">Cerrar</button>
-                    <button type="button" onclick="closeProjectModal(); selectPlanAndScroll('${targetArea}', 'Me interesa cotizar una solución como: ${safeTitle}');" class="btn-press btn-signal px-5 py-3 rounded-xl text-sm flex items-center gap-2">
-                        <span>Cotizar proyecto similar</span>
-                        <i class="ph-bold ph-arrow-right"></i>
+                <div class="pt-4 border-t border-white/15 flex flex-wrap justify-end gap-3">
+                    <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
+                    <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
+                        <span>Quiero algo así</span>
+                        <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
         `;
     }
 
+    modal.setAttribute('aria-labelledby', 'project-modal-title');
     if (!modal.open && typeof modal.showModal === 'function') {
         modal.showModal();
     }
+    window.updateFloatingCtaVisibility?.();
 }
 
 function closeProjectModal() {
@@ -769,19 +418,8 @@ function closeProjectModal() {
     if (!modal) return;
     const video = modal.querySelector('video');
     if (video) video.pause();
-    if (modal.open && typeof modal.close === 'function') {
-        modal.close();
-    }
-}
-
-function toggleBioModal(show) {
-    const modal = document.getElementById('bio-modal');
-    if (!modal || typeof modal.showModal !== 'function') return;
-    if (show) {
-        if (!modal.open) modal.showModal();
-    } else if (modal.open) {
-        modal.close();
-    }
+    if (modal.open && typeof modal.close === 'function') modal.close();
+    window.updateFloatingCtaVisibility?.();
 }
 
 function initNativeDialogs() {
@@ -790,10 +428,10 @@ function initNativeDialogs() {
         projectModal.addEventListener('close', () => {
             const video = projectModal.querySelector('video');
             if (video) video.pause();
+            window.updateFloatingCtaVisibility?.();
         });
     }
 
-    // Fallback progresivo para navegadores sin <dialog closedby="any"> (ej. Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
         const outside = (e, dialog) => {
             const r = dialog.getBoundingClientRect();
@@ -809,184 +447,180 @@ function initNativeDialogs() {
     }
 }
 
+let mobileMenuToken = 0;
+let mobileMenuCloseTimer = null;
+
 function toggleMobileMenu(forceState) {
     const drawer = document.getElementById('mobile-menu');
     const btn = document.getElementById('mobile-menu-btn');
     if (!drawer) return;
 
-    const isOpen = !drawer.classList.contains('hidden');
+    const isOpen = !drawer.hasAttribute('hidden') && drawer.classList.contains('is-open');
     const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+    const token = ++mobileMenuToken;
+    clearTimeout(mobileMenuCloseTimer);
 
     if (nextOpen) {
-        drawer.classList.remove('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
+        drawer.removeAttribute('hidden');
+        drawer.inert = false;
+        void drawer.offsetHeight;
+        drawer.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (btn) {
+            btn.setAttribute('aria-expanded', 'true');
+            btn.setAttribute('aria-label', 'Cerrar menú');
+        }
     } else {
-        drawer.classList.add('hidden');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
+        drawer.classList.remove('is-open');
+        drawer.inert = true;
+        document.body.style.overflow = '';
+        if (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-label', 'Abrir menú');
+        }
+        mobileMenuCloseTimer = setTimeout(() => {
+            if (token === mobileMenuToken && !drawer.classList.contains('is-open')) {
+                drawer.setAttribute('hidden', '');
+            }
+        }, 160);
     }
+
+    window.updateFloatingCtaVisibility?.();
 }
 
 // ==========================================================================
-// 5. COTIZADOR WHATSAPP
+// 5. CUBERTO / AWWWARDS PILL INQUIRY -> CONVERSACIÓN NATURAL EN WHATSAPP
 // ==========================================================================
+let selectedTimeline = 'Esta semana';
+let sendQuoteTimer = null;
 
-let selectedCategory = 'Video IA & Motion Graphics';
+function getSelectedServices() {
+    const buttons = Array.from(document.querySelectorAll('#inquiry-service-pills [data-service]'));
+    const active = buttons
+        .filter(btn => btn.getAttribute('aria-pressed') === 'true')
+        .map(btn => btn.getAttribute('data-service'));
+    return active.length ? active : ['Asesoría para mi negocio'];
+}
 
-function setQuoteCategory(categoryName) {
-    selectedCategory = categoryName;
-    const buttons = document.querySelectorAll('.quote-cat-btn');
+function setSelectedServices(serviceList) {
+    const wanted = new Set(Array.isArray(serviceList) ? serviceList : [serviceList]);
+    const buttons = document.querySelectorAll('#inquiry-service-pills [data-service]');
     buttons.forEach(btn => {
-        const isSelected = btn.getAttribute('data-cat') === categoryName;
-        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-        btn.className = isSelected
-            ? 'quote-cat-btn btn-press p-4 rounded-xl border-2 border-[#FF6B2B] bg-[#141B2B] text-left transition-colors'
-            : 'quote-cat-btn btn-press p-4 rounded-xl border border-[#222C40] bg-[#0E131F] hover:border-[#384766] text-left transition-colors';
+        const match = wanted.has(btn.getAttribute('data-service'));
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
     });
-    updateWhatsAppPreview();
+}
+
+function toggleInquiryService(btnEl) {
+    if (!btnEl) return;
+    const isPressed = btnEl.getAttribute('aria-pressed') === 'true';
+    const allPressed = document.querySelectorAll('#inquiry-service-pills [aria-pressed="true"]');
+    // Keep at least 1 pill selected so the inquiry always makes sense
+    if (isPressed && allPressed.length <= 1) return;
+    btnEl.setAttribute('aria-pressed', isPressed ? 'false' : 'true');
+}
+
+function setInquiryTimeline(btnEl) {
+    if (!btnEl) return;
+    selectedTimeline = btnEl.getAttribute('data-timeline') || 'Esta semana';
+    document.querySelectorAll('#inquiry-timeline-pills [role="radio"]').forEach(b => {
+        b.setAttribute('aria-checked', b === btnEl ? 'true' : 'false');
+    });
 }
 
 function selectServiceAndScroll(serviceName) {
-    setQuoteCategory(serviceName);
-    const cotizadorSection = document.getElementById('cotizador');
-    if (cotizadorSection) {
-        cotizadorSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    setSelectedServices([serviceName]);
+    const cotizador = document.getElementById('cotizador');
+    if (cotizador) cotizador.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
-function selectPlanAndScroll(categoryName, presetNote) {
-    setQuoteCategory(categoryName);
+function selectPlanAndScroll(services, presetNote) {
+    setSelectedServices(services);
     const detailsInput = document.getElementById('quote-details');
     if (detailsInput && presetNote) {
         detailsInput.value = presetNote;
-        updateWhatsAppPreview();
     }
-    const cotizadorSection = document.getElementById('cotizador');
-    if (cotizadorSection) {
-        cotizadorSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    const cotizador = document.getElementById('cotizador');
+    if (cotizador) cotizador.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
 
-function buildBriefText() {
+function buildConversationalMessage() {
     const nameInput = document.getElementById('quote-name');
-    const urgencySelect = document.getElementById('quote-urgency');
     const detailsInput = document.getElementById('quote-details');
 
-    const name = (nameInput && nameInput.value.trim()) || 'Por confirmar';
-    const urgency = (urgencySelect && urgencySelect.value) || 'Lo antes posible';
-    const details = (detailsInput && detailsInput.value.trim()) || 'Deseo recibir propuesta y asesoría para mi marca.';
+    const name = (nameInput && nameInput.value.trim()) || '';
+    const details = (detailsInput && detailsInput.value.trim()) || '';
+    const services = getSelectedServices().join(', ');
 
-    return `Hola Pedro (xDiciTech), quiero cotizar un proyecto:\n\n` +
-           `• Cliente / Empresa: ${name}\n` +
-           `• Línea de servicio: ${selectedCategory}\n` +
-           `• Plazo estimado: ${urgency}\n` +
-           `• Objetivo: ${details}\n\n` +
-           `Quedo atento para revisar alcance y presupuesto.`;
-}
+    let msg = name
+        ? `Hola Pedro, soy ${name}. `
+        : `Hola Pedro, vi la web de xDiciTech. `;
 
-function updateWhatsAppPreview() {
-    const previewBox = document.getElementById('whatsapp-preview-box');
-    if (previewBox) {
-        previewBox.textContent = buildBriefText();
+    msg += `Me interesa conversar sobre: ${services}`;
+    if (selectedTimeline) {
+        msg += ` (${selectedTimeline.toLowerCase()})`;
     }
+    msg += `.`;
+
+    if (details) {
+        msg += `\n\nIdea: ${details}`;
+    }
+
+    return msg;
 }
 
 function sendQuoteViaWhatsApp() {
-    const text = encodeURIComponent(buildBriefText());
+    const text = encodeURIComponent(buildConversationalMessage());
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
-
     const btnLabel = document.getElementById('whatsapp-send-label');
     if (btnLabel) {
-        const original = btnLabel.textContent;
+        clearTimeout(sendQuoteTimer);
         btnLabel.textContent = 'Abriendo WhatsApp...';
-        setTimeout(() => {
-            btnLabel.textContent = original;
+        sendQuoteTimer = setTimeout(() => {
+            btnLabel.textContent = 'Conversar por WhatsApp';
         }, 1800);
     }
-
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function sendDirectWhatsApp() {
-    const msg = encodeURIComponent('Hola Pedro, vi el portafolio de xDiciTech y me gustaría conversar sobre un proyecto para mi empresa.');
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${msg}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const msg = encodeURIComponent('Hola Pedro, vi los trabajos de xDiciTech y me gustaría conversar sobre una idea para mi negocio.');
+    window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, '_blank', 'noopener,noreferrer');
 }
-
-function copyBriefToClipboard() {
-    const text = buildBriefText();
-    const copyBtnText = document.getElementById('copy-btn-text');
-
-    const showCopied = () => {
-        if (copyBtnText) {
-            copyBtnText.textContent = 'Copiado';
-            setTimeout(() => {
-                copyBtnText.textContent = 'Copiar brief';
-            }, 2000);
-        }
-    };
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showCopied).catch(() => {});
-    } else {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showCopied();
-    }
-}
-
-const RocketLoader = {
-    show: function(options = {}) {
-        if (typeof options.onComplete === 'function') options.onComplete();
-    },
-    hide: function() {}
-};
 
 // ==========================================================================
 // 6. INICIALIZACIÓN
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
     initNativeDialogs();
-    initHeroTimecode();
+    renderDualMarquee();
+    updateFilterCounts();
     renderPortfolio('all');
-    updateWhatsAppPreview();
 
-    if (typeof window.observeRevealElements === 'function') {
-        window.observeRevealElements();
-    }
-    if (typeof window.initScrollFloatingCta === 'function') {
-        window.initScrollFloatingCta();
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('bio') === '1' || window.location.hash === '#bio') {
-        toggleBioModal(true);
-    }
+    window.observeRevealElements?.();
+    window.initHeroMagnet?.();
+    window.initDualMarqueeScroll?.();
+    window.initAboutScrubText?.();
+    window.initStickyStackCards?.();
+    window.initScrollProgress?.();
+    window.initScrollFloatingCta?.();
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-        toggleMobileMenu(false);
-    }
+    if (e.key === 'Escape') toggleMobileMenu(false);
 });
 
-window.switchHeroReel = switchHeroReel;
-window.toggleHeroMute = toggleHeroMute;
-window.switchPipelineStep = switchPipelineStep;
+window.prefersReducedMotion = prefersReducedMotion;
 window.renderPortfolio = renderPortfolio;
 window.filterPortfolio = filterPortfolio;
+window.onCardVideoPointerEnter = onCardVideoPointerEnter;
+window.onCardVideoPointerLeave = onCardVideoPointerLeave;
 window.openProjectModal = openProjectModal;
 window.closeProjectModal = closeProjectModal;
-window.toggleBioModal = toggleBioModal;
 window.toggleMobileMenu = toggleMobileMenu;
-window.setQuoteCategory = setQuoteCategory;
+window.toggleInquiryService = toggleInquiryService;
+window.setInquiryTimeline = setInquiryTimeline;
 window.selectServiceAndScroll = selectServiceAndScroll;
 window.selectPlanAndScroll = selectPlanAndScroll;
-window.updateWhatsAppPreview = updateWhatsAppPreview;
 window.sendQuoteViaWhatsApp = sendQuoteViaWhatsApp;
 window.sendDirectWhatsApp = sendDirectWhatsApp;
-window.copyBriefToClipboard = copyBriefToClipboard;
-window.RocketLoader = RocketLoader;
