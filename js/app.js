@@ -32,25 +32,6 @@ function svgIcon(name, className = 'w-4 h-4 shrink-0') {
 // ==========================================================================
 const portfolioProjects = [
     {
-        id: 'p_incursion',
-        category: 'design',
-        categoryLabel: 'EFECTOS VISUALES · CINE IA',
-        badge: 'Incursión VFX en Machala',
-        title: 'Machala "Incursión" (Doomsday)',
-        subtitle: 'Una ciudad invertida descendiendo desde el cielo sobre Machala y Puerto Bolívar con acabado de superproducción.',
-        description: 'Inspirada en las incursiones de Avengers: Doomsday, esta pieza transforma el malecón de Puerto Bolívar y la catedral de Machala en una escena cinematográfica con otro mundo chocando desde el cielo, estelas de impacto y diseño sonoro envolvente.',
-        highlights: [
-            'Escenarios reales de Machala y Puerto Bolívar integrados con VFX e IA generativa',
-            'Composición de doble horizonte, estelas atmosféricas y ritmo de tráiler de cine',
-            'Formato vertical 9:16 diseñado para máximo impacto en Instagram Reels y TikTok'
-        ],
-        tech: ['Efectos Visuales', 'Cine IA', 'Campaña Viral', 'Vertical 9:16'],
-        inquiryPills: ['Video comercial', 'Animación 3D'],
-        accent: 'signal',
-        poster: 'videos/machala_incursion.webp',
-        reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
-    },
-    {
         id: 'p1',
         category: 'web',
         categoryLabel: 'PLATAFORMA EN VIVO · FIDELIZACIÓN',
@@ -71,24 +52,24 @@ const portfolioProjects = [
         accent: 'cobalt'
     },
     {
-        id: 'p_veo',
-        category: 'design',
-        categoryLabel: 'VIDEO COMERCIAL · CINE IA',
-        badge: 'Spot Publicitario',
-        title: 'Comercial "Videos Imposibles"',
-        subtitle: 'Anuncio con acabado de película creado en estudio digital, sin costos de filmación en exteriores.',
-        description: 'Una escena de alto impacto en medio del desierto con luz, movimiento y sonido dignos de cine. Demuestra cómo cualquier negocio puede lanzar comerciales memorables sin gastar miles de dólares alquilando cámaras, autos o locaciones.',
+        id: 'p_spaceprint',
+        category: 'web',
+        categoryLabel: 'TIENDA ONLINE · VISOR 3D',
+        badge: 'Tienda Digital + WhatsApp',
+        title: 'Space Print 3D — Catálogo y Cotizador',
+        subtitle: 'Tienda en línea con más de 65 productos e impresión 3D personalizada con pedidos directos a WhatsApp.',
+        description: 'Página y catálogo real para Space Print 3D en Machala (con envíos a todo Ecuador). Los clientes exploran figuras por material, revisan trabajos reales o suben su propio modelo 3D para cotizar medidas y enviar su pedido directo a WhatsApp.',
         highlights: [
-            'Acabado visual de gran marca accesible para negocios reales',
-            'Color, ritmo y sonido pensados para retener la mirada desde el segundo 1',
-            'Listo en formato vertical para Instagram, TikTok y anuncios pagados'
+            'Catálogo rápido con más de 65 productos y carrito directo a WhatsApp',
+            'Visor interactivo donde el cliente mira su pieza en 3D antes de pedir',
+            'Panel fácil para que el dueño actualice fotos, precios y productos'
         ],
-        tech: ['Anuncio de Cine', 'Redes Sociales', 'Edición Profesional', 'Vertical 9:16'],
-        inquiryPills: ['Video comercial'],
-        accent: 'signal',
-        video: 'videos/veo_videos_imposibles.mp4',
-        poster: 'videos/veo_videos_imposibles.webp',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
+        screenshot: 'images/projects/spaceprint3d-hero.webp',
+        liveUrl: 'https://spaceprint3d.run.place/',
+        liveDomain: 'spaceprint3d.run.place',
+        tech: ['Catálogo Online', 'Pedidos a WhatsApp', 'Visor 3D', 'Autoadministrable'],
+        inquiryPills: ['Catálogo a WhatsApp', 'Página web'],
+        accent: 'cobalt'
     },
     {
         id: 'p_booksshop',
@@ -111,6 +92,25 @@ const portfolioProjects = [
         accent: 'cobalt'
     },
     {
+        id: 'p_incursion',
+        category: 'design',
+        categoryLabel: 'EFECTOS VISUALES · CINE IA',
+        badge: 'Incursión VFX en Machala',
+        title: 'Machala "Incursión" (Doomsday)',
+        subtitle: 'Una ciudad invertida descendiendo desde el cielo sobre Machala y Puerto Bolívar con acabado de superproducción.',
+        description: 'Inspirada en las incursiones de Avengers: Doomsday, esta pieza transforma el malecón de Puerto Bolívar y la catedral de Machala en una escena cinematográfica con otro mundo chocando desde el cielo, estelas de impacto y diseño sonoro envolvente.',
+        highlights: [
+            'Escenarios reales de Machala y Puerto Bolívar integrados con VFX e IA generativa',
+            'Composición de doble horizonte, estelas atmosféricas y ritmo de tráiler de cine',
+            'Formato vertical 9:16 diseñado para máximo impacto en Instagram Reels y TikTok'
+        ],
+        tech: ['Efectos Visuales', 'Cine IA', 'Campaña Viral', 'Vertical 9:16'],
+        inquiryPills: ['Video comercial', 'Animación 3D'],
+        accent: 'signal',
+        poster: 'videos/machala_incursion.webp',
+        reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
+    },
+    {
         id: 'p2',
         category: 'design',
         categoryLabel: 'EFECTOS VISUALES · CAMPAÑA VIRAL',
@@ -131,24 +131,24 @@ const portfolioProjects = [
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
     },
     {
-        id: 'p_spaceprint',
-        category: 'web',
-        categoryLabel: 'TIENDA ONLINE · VISOR 3D',
-        badge: 'Tienda Digital + WhatsApp',
-        title: 'Space Print 3D — Catálogo y Cotizador',
-        subtitle: 'Tienda en línea con más de 65 productos e impresión 3D personalizada con pedidos directos a WhatsApp.',
-        description: 'Página y catálogo real para Space Print 3D en Machala (con envíos a todo Ecuador). Los clientes exploran figuras por material, revisan trabajos reales o suben su propio modelo 3D para cotizar medidas y enviar su pedido directo a WhatsApp.',
+        id: 'p_veo',
+        category: 'design',
+        categoryLabel: 'VIDEO COMERCIAL · CINE IA',
+        badge: 'Spot Publicitario',
+        title: 'Comercial "Videos Imposibles"',
+        subtitle: 'Anuncio con acabado de película creado en estudio digital, sin costos de filmación en exteriores.',
+        description: 'Una escena de alto impacto en medio del desierto con luz, movimiento y sonido dignos de cine. Demuestra cómo cualquier negocio puede lanzar comerciales memorables sin gastar miles de dólares alquilando cámaras, autos o locaciones.',
         highlights: [
-            'Catálogo rápido con más de 65 productos y carrito directo a WhatsApp',
-            'Visor interactivo donde el cliente mira su pieza en 3D antes de pedir',
-            'Panel fácil para que el dueño actualice fotos, precios y productos'
+            'Acabado visual de gran marca accesible para negocios reales',
+            'Color, ritmo y sonido pensados para retener la mirada desde el segundo 1',
+            'Listo en formato vertical para Instagram, TikTok y anuncios pagados'
         ],
-        screenshot: 'images/projects/spaceprint3d-hero.webp',
-        liveUrl: 'https://spaceprint3d.run.place/',
-        liveDomain: 'spaceprint3d.run.place',
-        tech: ['Catálogo Online', 'Pedidos a WhatsApp', 'Visor 3D', 'Autoadministrable'],
-        inquiryPills: ['Catálogo a WhatsApp', 'Página web'],
-        accent: 'cobalt'
+        tech: ['Anuncio de Cine', 'Redes Sociales', 'Edición Profesional', 'Vertical 9:16'],
+        inquiryPills: ['Video comercial'],
+        accent: 'signal',
+        video: 'videos/veo_videos_imposibles.mp4',
+        poster: 'videos/veo_videos_imposibles.webp',
+        reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
     },
     {
         id: 'p_spartan',
@@ -181,12 +181,12 @@ function renderDualMarquee() {
     if (!row1 || !row2) return;
 
     const baseTiles = [
-        { id: 'p_incursion', img: 'videos/machala_incursion.webp', label: 'Machala Incursión Doomsday VFX' },
-        { id: 'p_veo', img: 'videos/veo_videos_imposibles.webp', label: 'Comercial Videos Imposibles' },
         { id: 'p1', img: 'images/projects/vuelve-hero.webp', label: 'Vuelve Tarjetas Digitales' },
-        { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', label: 'Books Shop Librería y Cafetería' },
-        { id: 'p2', img: 'videos/stranger_things_machala.webp', label: 'Machala Upside Down' },
         { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.webp', label: 'Space Print 3D Tienda Online' },
+        { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', label: 'Books Shop Librería y Cafetería' },
+        { id: 'p_incursion', img: 'videos/machala_incursion.webp', label: 'Machala Incursión Doomsday VFX' },
+        { id: 'p2', img: 'videos/stranger_things_machala.webp', label: 'Machala Upside Down' },
+        { id: 'p_veo', img: 'videos/veo_videos_imposibles.webp', label: 'Comercial Videos Imposibles' },
         { id: 'p_spartan', img: 'videos/spartan_halo_render.webp', label: 'Cinemática 3D Spartan' }
     ];
 
