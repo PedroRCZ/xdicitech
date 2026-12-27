@@ -6,8 +6,11 @@
       "firebase.json",
       ".firebaserc",
       ".git",
+      ".git/**",
       ".gitignore",
       ".github/**",
+      ".firebase/**",
+      ".impeccable/**",
       "README.md",
       "PRODUCT.md",
       "DESIGN.md",
@@ -20,7 +23,8 @@
       "package.json",
       "package-lock.json",
       "node_modules/**",
-      "**/.*"
+      "**/.*",
+      "**/.*/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,

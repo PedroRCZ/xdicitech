@@ -23,8 +23,20 @@ jobs:
           npm run build
           npm run check
 
+      - name: Check Firebase deploy secret
+        id: check_creds
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_XDICITECH_6D3EB }}
+        run: |
+          if [ -n "$FIREBASE_SA" ]; then
+            echo "has_sa=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_sa=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping Firebase deploy because FIREBASE_SERVICE_ACCOUNT_XDICITECH_6D3EB is not configured."
+          fi
+
       - name: Deploy live (push to main)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: steps.check_creds.outputs.has_sa == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
@@ -33,7 +45,7 @@ jobs:
           projectId: xdicitech-6d3eb
 
       - name: Deploy preview (pull request)
-        if: github.event_name == 'pull_request'
+        if: steps.check_creds.outputs.has_sa == 'true' && github.event_name == 'pull_request'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

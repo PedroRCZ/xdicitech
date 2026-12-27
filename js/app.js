@@ -524,7 +524,20 @@ function navigateProjectModal(delta) {
     openProjectModal(list[nextIdx].id);
 }
 
-function shareProjectLink(slug, title, btnEl) {
+function requestSimilarProject(projectId) {
+    const project = findProjectByKey(projectId);
+    if (!project) return;
+    closeProjectModal();
+    selectPlanAndScroll(
+        project.inquiryPills || ['Video comercial'],
+        `Me gustó ${project.title} y quiero algo similar para mi negocio.`
+    );
+}
+
+function shareProjectLink(projectIdOrSlug, btnEl) {
+    const project = findProjectByKey(projectIdOrSlug);
+    const slug = (project && (project.slug || project.id)) || projectIdOrSlug;
+    const title = (project && project.title) || 'xDiciTech';
     const shareUrl = `${window.location.origin}/?proyecto=${encodeURIComponent(slug)}`;
     if (typeof navigator.share === 'function') {
         navigator.share({
@@ -593,12 +606,10 @@ function openProjectModal(projectId, options = {}) {
     const navIdx = Math.max(0, navList.findIndex(p => p.id === project.id));
     const navLabel = `${String(navIdx + 1).padStart(2, '0')} / ${String(navList.length).padStart(2, '0')}`;
 
-    const safeTitle = project.title.replace(/'/g, '');
     const safeTitleAttr = project.title.replace(/"/g, '&quot;');
-    const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
     const projectSlug = project.slug || project.id;
     const shareBtnHtml = (typeof navigator.share === 'function')
-        ? `<button type="button" onclick="shareProjectLink('${projectSlug}', '${safeTitle}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Compartir</button>`
+        ? `<button type="button" onclick="shareProjectLink('${project.id}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Compartir</button>`
         : '';
 
     const modalNavHtml = `
@@ -675,7 +686,7 @@ function openProjectModal(projectId, options = {}) {
                         ${shareBtnHtml}
                         <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                         <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
-                        <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
+                        <button type="button" onclick="requestSimilarProject('${project.id}')" class="btn-press cta-signature">
                             <span>Quiero algo así</span>
                             ${svgIcon('arrow-right', 'w-4 h-4 shrink-0')}
                         </button>
@@ -724,7 +735,7 @@ function openProjectModal(projectId, options = {}) {
                     ${shareBtnHtml}
                     <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                     <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
-                    <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
+                    <button type="button" onclick="requestSimilarProject('${project.id}')" class="btn-press cta-signature">
                         <span>Quiero algo así</span>
                         ${svgIcon('arrow-right', 'w-4 h-4 shrink-0')}
                     </button>
@@ -1090,6 +1101,7 @@ window.onCardVideoPointerLeave = onCardVideoPointerLeave;
 window.openProjectModal = openProjectModal;
 window.closeProjectModal = closeProjectModal;
 window.navigateProjectModal = navigateProjectModal;
+window.requestSimilarProject = requestSimilarProject;
 window.shareProjectLink = shareProjectLink;
 window.unmuteModalVideo = unmuteModalVideo;
 window.copyProjectLink = copyProjectLink;
