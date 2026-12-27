@@ -11,6 +11,22 @@ function prefersReducedMotion() {
     return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
+// Inline SVG icon helper (replaces external Phosphor Icons CDN)
+function svgIcon(name, className = 'w-4 h-4 shrink-0') {
+    switch (name) {
+        case 'arrow-up-right':
+            return `<svg viewBox="0 0 24 24" class="icon-arrow-up-right ${className}" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>`;
+        case 'arrow-right':
+            return `<svg viewBox="0 0 24 24" class="icon-arrow-right ${className}" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+        case 'check':
+            return `<svg viewBox="0 0 24 24" class="${className}" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+        case 'play':
+            return `<svg viewBox="0 0 24 24" class="${className}" fill="currentColor" aria-hidden="true"><path d="M7.5 5.25c0-.8.88-1.29 1.56-.87l10.2 6.25a1.02 1.02 0 0 1 0 1.74l-10.2 6.25A1.02 1.02 0 0 1 7.5 17.75V5.25Z"/></svg>`;
+        default:
+            return '';
+    }
+}
+
 // ==========================================================================
 // 1. PORTFOLIO DATA (LENGUAJE CLARO, COMERCIAL Y CERCANO)
 // ==========================================================================
@@ -32,7 +48,7 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial'],
         accent: 'signal',
         video: 'videos/veo_videos_imposibles.mp4',
-        poster: 'videos/veo_videos_imposibles.jpg',
+        poster: 'videos/veo_videos_imposibles.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
     },
     {
@@ -52,7 +68,7 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
         video: 'videos/stranger_things_machala.mp4',
-        poster: 'videos/stranger_things_machala.jpg',
+        poster: 'videos/stranger_things_machala.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
     },
     {
@@ -68,11 +84,31 @@ const portfolioProjects = [
             'Tarjetas de regalo digitales listas para compartir por WhatsApp',
             'Panel sencillo para que el dueño vea clientes recurrentes y ventas'
         ],
-        screenshot: 'images/projects/vuelve-hero.png',
+        screenshot: 'images/projects/vuelve-hero.webp',
         liveUrl: 'https://vuelv.web.app/landing',
         liveDomain: 'vuelv.web.app/landing',
         tech: ['Clientes Frecuentes', 'Código QR', 'Google Wallet', 'Tarjetas de Regalo'],
         inquiryPills: ['Página web'],
+        accent: 'cobalt'
+    },
+    {
+        id: 'p_booksshop',
+        category: 'web',
+        categoryLabel: 'WEB DE MARCA · PEDIDOS A WHATSAPP',
+        badge: 'Sitio Web en Producción',
+        title: 'Books Shop — Librería & Cafetería Asiática',
+        subtitle: 'Sitio editorial para la primera librería-cafetería de El Oro: novedades, postres japoneses, regalos y pedidos directo a WhatsApp.',
+        description: 'Experiencia web creada para Books Shop en Machala y Pasaje (con envíos a todo Ecuador). Presenta novedades literarias, carta de mochis y bubble tea, regalos artesanales, plan acumulativo, postulaciones, franquicias y su tarjeta de clientes frecuentes Vuelve en una web cálida y veloz conectada a WhatsApp.',
+        highlights: [
+            'Vitrina de libros, cafetería japonesa y regalos artesanales con pedidos directo a WhatsApp',
+            'Secciones para plan acumulativo, dos sucursales en El Oro, empleo y franquicias',
+            'Integrada con tarjeta digital de fidelización Vuelve (QR y Google Wallet)'
+        ],
+        screenshot: 'images/projects/books-shop-ec-hero.webp',
+        liveUrl: 'https://books-shop-ec.web.app/',
+        liveDomain: 'books-shop-ec.web.app',
+        tech: ['Web Editorial', 'Pedidos a WhatsApp', 'Multisucursal', 'Fidelización QR'],
+        inquiryPills: ['Página web', 'Catálogo a WhatsApp'],
         accent: 'cobalt'
     },
     {
@@ -88,7 +124,7 @@ const portfolioProjects = [
             'Visor interactivo donde el cliente mira su pieza en 3D antes de pedir',
             'Panel fácil para que el dueño actualice fotos, precios y productos'
         ],
-        screenshot: 'images/projects/spaceprint3d-hero.png',
+        screenshot: 'images/projects/spaceprint3d-hero.webp',
         liveUrl: 'https://spaceprint3d.run.place/',
         liveDomain: 'spaceprint3d.run.place',
         tech: ['Catálogo Online', 'Pedidos a WhatsApp', 'Visor 3D', 'Autoadministrable'],
@@ -112,7 +148,7 @@ const portfolioProjects = [
         inquiryPills: ['Animación 3D'],
         accent: 'signal',
         video: 'videos/spartan_halo_render.mp4',
-        poster: 'videos/spartan_halo_render.jpg',
+        poster: 'videos/spartan_halo_render.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/'
     }
 ];
@@ -126,24 +162,26 @@ function renderDualMarquee() {
     if (!row1 || !row2) return;
 
     const baseTiles = [
-        { id: 'p_veo', img: 'videos/veo_videos_imposibles.jpg', label: 'Comercial Videos Imposibles' },
-        { id: 'p1', img: 'images/projects/vuelve-hero.png', label: 'Vuelve Tarjetas Digitales' },
-        { id: 'p2', img: 'videos/stranger_things_machala.jpg', label: 'Machala Upside Down' },
-        { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.png', label: 'Space Print 3D Tienda Online' },
-        { id: 'p_spartan', img: 'videos/spartan_halo_render.jpg', label: 'Cinemática 3D Spartan' }
+        { id: 'p_veo', img: 'videos/veo_videos_imposibles.webp', label: 'Comercial Videos Imposibles' },
+        { id: 'p1', img: 'images/projects/vuelve-hero.webp', label: 'Vuelve Tarjetas Digitales' },
+        { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', label: 'Books Shop Librería y Cafetería' },
+        { id: 'p2', img: 'videos/stranger_things_machala.webp', label: 'Machala Upside Down' },
+        { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.webp', label: 'Space Print 3D Tienda Online' },
+        { id: 'p_spartan', img: 'videos/spartan_halo_render.webp', label: 'Cinemática 3D Spartan' }
     ];
 
     const row1Items = [...baseTiles, ...baseTiles, ...baseTiles];
-    const row2Items = [...baseTiles.slice().reverse(), ...baseTiles.slice().reverse(), ...baseTiles.slice().reverse()];
+    const reversedTiles = baseTiles.slice().reverse();
+    const row2Items = [...reversedTiles, ...reversedTiles, ...reversedTiles];
 
-    const buildTile = (item) => `
-        <button type="button" onclick="openProjectModal('${item.id}')" aria-label="Ver proyecto ${item.label}" class="marquee-tile group">
-            <img src="${item.img}" alt="${item.label}" loading="lazy">
+    const buildTile = (item, isDuplicate) => `
+        <button type="button" onclick="openProjectModal('${item.id}')"${isDuplicate ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="Ver proyecto ${item.label}"`} class="marquee-tile group">
+            <img src="${item.img}" alt="${isDuplicate ? '' : item.label}" width="420" height="268" loading="lazy" decoding="async">
         </button>
     `;
 
-    row1.innerHTML = row1Items.map(buildTile).join('');
-    row2.innerHTML = row2Items.map(buildTile).join('');
+    row1.innerHTML = row1Items.map((item, idx) => buildTile(item, idx >= baseTiles.length)).join('');
+    row2.innerHTML = row2Items.map((item) => buildTile(item, true)).join('');
 }
 
 // ==========================================================================
@@ -196,7 +234,7 @@ function renderPortfolio(filter = 'all') {
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
                 <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
                     <span class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/20 font-sans font-semibold text-xs text-white inline-flex items-center gap-1.5">
-                        <i class="ph-fill ph-play text-[#FF4D00]" aria-hidden="true"></i>
+                        ${svgIcon('play', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
                         <span>Ver video</span>
                     </span>
                     <span class="px-2.5 py-1 rounded-full bg-black/75 font-mono text-[10px] text-[#C8C8D0]">VIDEO</span>
@@ -214,10 +252,10 @@ function renderPortfolio(filter = 'all') {
                         <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
                         <span>${p.liveDomain || p.liveUrl}</span>
                     </span>
-                    <i class="ph-bold ph-arrow-up-right text-xs text-[#60A5FA]" aria-hidden="true"></i>
+                    ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 text-[#60A5FA] shrink-0')}
                 </div>
                 <div class="relative flex-1 overflow-hidden bg-[#020203]">
-                    <img src="${p.screenshot}" alt="Vista previa de ${safeTitle}" loading="lazy" class="portfolio-media-zoom w-full h-full object-cover object-top">
+                    <img src="${p.screenshot}" alt="Vista previa de ${safeTitle}" width="1024" height="640" loading="lazy" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-top">
                 </div>
             </div>
         `;
@@ -226,7 +264,7 @@ function renderPortfolio(filter = 'all') {
             <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press cta-outline-pill">
                     <span>Visitar web</span>
-                    <i class="ph-bold ph-arrow-up-right text-sm" aria-hidden="true"></i>
+                    ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 shrink-0')}
                 </a>
                 <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press px-4 py-2.5 rounded-full bg-[#FF4D00] text-[#050505] font-display font-semibold text-xs sm:text-sm uppercase tracking-wider">
                     Detalle
@@ -235,7 +273,7 @@ function renderPortfolio(filter = 'all') {
         ` : `
             <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press cta-outline-pill shrink-0">
                 <span>Ver video</span>
-                <i class="ph-bold ph-play text-[#FF4D00] text-sm" aria-hidden="true"></i>
+                ${svgIcon('play', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
             </button>
         `;
 
@@ -261,7 +299,7 @@ function renderPortfolio(filter = 'all') {
                                 <ul class="space-y-2.5">
                                     ${(p.highlights || []).map(h => `
                                         <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F5F7]">
-                                            <i class="ph-bold ph-check text-[#FF4D00] mt-0.5 shrink-0" aria-hidden="true"></i>
+                                            ${svgIcon('check', 'w-4 h-4 text-[#FF4D00] mt-0.5 shrink-0')}
                                             <span>${h}</span>
                                         </li>
                                     `).join('')}
@@ -284,6 +322,7 @@ function renderPortfolio(filter = 'all') {
     if (typeof window.initStickyStackCards === 'function') {
         window.initStickyStackCards();
     }
+    window.refreshScrollMetrics?.();
 }
 
 function filterPortfolio(category) {
@@ -312,6 +351,7 @@ function openProjectModal(projectId) {
     if (!content || !modal) return;
 
     const safeTitle = project.title.replace(/'/g, '');
+    const safeTitleAttr = project.title.replace(/"/g, '&quot;');
     const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
 
     if (project.video) {
@@ -329,7 +369,7 @@ function openProjectModal(projectId) {
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                             </svg>
                             <span>Ver en Instagram</span>
-                            <i class="ph-bold ph-arrow-up-right text-xs" aria-hidden="true"></i>
+                            ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 shrink-0')}
                         </a>
                     ` : ''}
                 </div>
@@ -353,7 +393,7 @@ function openProjectModal(projectId) {
                         <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                         <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
                             <span>Quiero algo así</span>
-                            <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                            ${svgIcon('arrow-right', 'w-4 h-4 shrink-0')}
                         </button>
                     </div>
                 </div>
@@ -372,7 +412,7 @@ function openProjectModal(projectId) {
 
                 ${project.screenshot ? `
                     <div class="rounded-[20px] overflow-hidden border border-white/15 bg-[#020203]">
-                        <img src="${project.screenshot}" alt="Captura de ${project.title.replace(/"/g, '&quot;')}" class="w-full max-h-[240px] object-cover object-top">
+                        <img src="${project.screenshot}" alt="Captura de ${safeTitleAttr}" width="1024" height="640" decoding="async" class="w-full max-h-[240px] object-cover object-top">
                     </div>
                 ` : ''}
 
@@ -384,7 +424,7 @@ function openProjectModal(projectId) {
                         </span>
                         <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-2 rounded-full bg-[#2563EB]/20 border border-[#2563EB]/50 text-[#93C5FD] font-sans text-xs font-semibold inline-flex items-center gap-1.5">
                             <span>Visitar página</span>
-                            <i class="ph-bold ph-arrow-up-right" aria-hidden="true"></i>
+                            ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 shrink-0')}
                         </a>
                     </div>
                 ` : ''}
@@ -399,7 +439,7 @@ function openProjectModal(projectId) {
                     <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                     <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
                         <span>Quiero algo así</span>
-                        <i class="ph-bold ph-arrow-right" aria-hidden="true"></i>
+                        ${svgIcon('arrow-right', 'w-4 h-4 shrink-0')}
                     </button>
                 </div>
             </div>
@@ -449,6 +489,7 @@ function initNativeDialogs() {
 
 let mobileMenuToken = 0;
 let mobileMenuCloseTimer = null;
+let mobileMenuPrevFocus = null;
 
 function toggleMobileMenu(forceState) {
     const drawer = document.getElementById('mobile-menu');
@@ -457,10 +498,13 @@ function toggleMobileMenu(forceState) {
 
     const isOpen = !drawer.hasAttribute('hidden') && drawer.classList.contains('is-open');
     const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
+    if (nextOpen === isOpen) return;
+
     const token = ++mobileMenuToken;
     clearTimeout(mobileMenuCloseTimer);
 
     if (nextOpen) {
+        mobileMenuPrevFocus = document.activeElement;
         drawer.removeAttribute('hidden');
         drawer.inert = false;
         void drawer.offsetHeight;
@@ -470,7 +514,12 @@ function toggleMobileMenu(forceState) {
             btn.setAttribute('aria-expanded', 'true');
             btn.setAttribute('aria-label', 'Cerrar menú');
         }
+        const firstLink = drawer.querySelector('a, button');
+        if (firstLink && typeof firstLink.focus === 'function') {
+            firstLink.focus({ preventScroll: true });
+        }
     } else {
+        const focusWasInside = drawer.contains(document.activeElement);
         drawer.classList.remove('is-open');
         drawer.inert = true;
         document.body.style.overflow = '';
@@ -478,6 +527,13 @@ function toggleMobileMenu(forceState) {
             btn.setAttribute('aria-expanded', 'false');
             btn.setAttribute('aria-label', 'Abrir menú');
         }
+        if (focusWasInside) {
+            const restoreTarget = btn || mobileMenuPrevFocus;
+            if (restoreTarget && typeof restoreTarget.focus === 'function') {
+                restoreTarget.focus({ preventScroll: true });
+            }
+        }
+        mobileMenuPrevFocus = null;
         mobileMenuCloseTimer = setTimeout(() => {
             if (token === mobileMenuToken && !drawer.classList.contains('is-open')) {
                 drawer.setAttribute('hidden', '');
@@ -524,7 +580,34 @@ function setInquiryTimeline(btnEl) {
     if (!btnEl) return;
     selectedTimeline = btnEl.getAttribute('data-timeline') || 'Esta semana';
     document.querySelectorAll('#inquiry-timeline-pills [role="radio"]').forEach(b => {
-        b.setAttribute('aria-checked', b === btnEl ? 'true' : 'false');
+        const active = b === btnEl;
+        b.setAttribute('aria-checked', active ? 'true' : 'false');
+        b.setAttribute('tabindex', active ? '0' : '-1');
+    });
+}
+
+function initTimelineRadiogroupKeyboard() {
+    const group = document.getElementById('inquiry-timeline-pills');
+    if (!group) return;
+    const radios = Array.from(group.querySelectorAll('[role="radio"]'));
+    if (!radios.length) return;
+
+    radios.forEach(r => {
+        const checked = r.getAttribute('aria-checked') === 'true';
+        r.setAttribute('tabindex', checked ? '0' : '-1');
+    });
+
+    group.addEventListener('keydown', (e) => {
+        const key = e.key;
+        if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(key)) return;
+        const currentIndex = radios.indexOf(document.activeElement);
+        if (currentIndex === -1) return;
+        e.preventDefault();
+        const delta = (key === 'ArrowRight' || key === 'ArrowDown') ? 1 : -1;
+        const nextIndex = (currentIndex + delta + radios.length) % radios.length;
+        const nextRadio = radios[nextIndex];
+        setInquiryTimeline(nextRadio);
+        nextRadio.focus();
     });
 }
 
@@ -593,6 +676,7 @@ function sendDirectWhatsApp() {
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
     initNativeDialogs();
+    initTimelineRadiogroupKeyboard();
     renderDualMarquee();
     updateFilterCounts();
     renderPortfolio('all');
