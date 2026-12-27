@@ -777,7 +777,7 @@ button, [role="button"] {
 
     .stack-card {
         position: sticky;
-        top: calc(4rem + var(--stack-index, 0) * 20px);
+        top: calc(4rem + var(--stack-index, 0) * 16px);
         border-radius: 44px;
         will-change: transform;
     }

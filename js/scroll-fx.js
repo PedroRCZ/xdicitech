@@ -391,7 +391,7 @@ function initStickyStackCards() {
 
             if (nextTop !== null) {
                 const progress = Math.min(Math.max((vh - nextTop) / (vh * 0.78), 0), 1);
-                const targetScale = 1 - (total - 1 - i) * 0.025;
+                const targetScale = 1 - (total - 1 - i) * 0.022;
                 const currentScale = 1 - (1 - targetScale) * progress;
                 scaleStr = currentScale.toFixed(4);
             }

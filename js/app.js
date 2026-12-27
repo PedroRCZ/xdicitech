@@ -32,44 +32,24 @@ function svgIcon(name, className = 'w-4 h-4 shrink-0') {
 // ==========================================================================
 const portfolioProjects = [
     {
-        id: 'p_veo',
+        id: 'p_incursion',
         category: 'design',
-        categoryLabel: 'VIDEO COMERCIAL · CINE IA',
-        badge: 'Spot Publicitario',
-        title: 'Comercial "Videos Imposibles"',
-        subtitle: 'Anuncio con acabado de película creado en estudio digital, sin costos de filmación en exteriores.',
-        description: 'Una escena de alto impacto en medio del desierto con luz, movimiento y sonido dignos de cine. Demuestra cómo cualquier negocio puede lanzar comerciales memorables sin gastar miles de dólares alquilando cámaras, autos o locaciones.',
+        categoryLabel: 'EFECTOS VISUALES · CINE IA',
+        badge: 'Incursión VFX en Machala',
+        title: 'Machala "Incursión" (Doomsday)',
+        subtitle: 'Una ciudad invertida descendiendo desde el cielo sobre Machala y Puerto Bolívar con acabado de superproducción.',
+        description: 'Inspirada en las incursiones de Avengers: Doomsday, esta pieza transforma el malecón de Puerto Bolívar y la catedral de Machala en una escena cinematográfica con otro mundo chocando desde el cielo, estelas de impacto y diseño sonoro envolvente.',
         highlights: [
-            'Acabado visual de gran marca accesible para negocios reales',
-            'Color, ritmo y sonido pensados para retener la mirada desde el segundo 1',
-            'Listo en formato vertical para Instagram, TikTok y anuncios pagados'
+            'Escenarios reales de Machala y Puerto Bolívar integrados con VFX e IA generativa',
+            'Composición de doble horizonte, estelas atmosféricas y ritmo de tráiler de cine',
+            'Formato vertical 9:16 diseñado para máximo impacto en Instagram Reels y TikTok'
         ],
-        tech: ['Anuncio de Cine', 'Redes Sociales', 'Edición Profesional', 'Vertical 9:16'],
-        inquiryPills: ['Video comercial'],
-        accent: 'signal',
-        video: 'videos/veo_videos_imposibles.mp4',
-        poster: 'videos/veo_videos_imposibles.webp',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
-    },
-    {
-        id: 'p2',
-        category: 'design',
-        categoryLabel: 'EFECTOS VISUALES · CAMPAÑA VIRAL',
-        badge: 'Campaña Viral en Machala',
-        title: 'Machala "Upside Down"',
-        subtitle: 'El monumento más famoso de Machala transformado al estilo Stranger Things para captar todas las miradas.',
-        description: 'Tomamos un lugar que toda la ciudad reconoce y lo transformamos con efectos de cine y tormenta eléctrica. Una pieza creada para detener el dedo al hacer scroll, generar conversación y lograr miles de reproducciones orgánicas.',
-        highlights: [
-            'Lugar real de la ciudad intervenido con efectos de película',
-            'Historia visual pensada para que la gente la comparta sola',
-            'Ideal para lanzamientos, eventos y campañas que buscan hacerse notar'
-        ],
-        tech: ['Efectos Visuales', 'Campaña Local', 'Alto Alcance', 'Reels & TikTok'],
+        tech: ['Efectos Visuales', 'Cine IA', 'Campaña Viral', 'Vertical 9:16'],
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
-        video: 'videos/stranger_things_machala.mp4',
-        poster: 'videos/stranger_things_machala.webp',
-        reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
+        poster: 'videos/machala_incursion.webp',
+        embedUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/embed/',
+        reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
     },
     {
         id: 'p1',
@@ -92,6 +72,26 @@ const portfolioProjects = [
         accent: 'cobalt'
     },
     {
+        id: 'p_veo',
+        category: 'design',
+        categoryLabel: 'VIDEO COMERCIAL · CINE IA',
+        badge: 'Spot Publicitario',
+        title: 'Comercial "Videos Imposibles"',
+        subtitle: 'Anuncio con acabado de película creado en estudio digital, sin costos de filmación en exteriores.',
+        description: 'Una escena de alto impacto en medio del desierto con luz, movimiento y sonido dignos de cine. Demuestra cómo cualquier negocio puede lanzar comerciales memorables sin gastar miles de dólares alquilando cámaras, autos o locaciones.',
+        highlights: [
+            'Acabado visual de gran marca accesible para negocios reales',
+            'Color, ritmo y sonido pensados para retener la mirada desde el segundo 1',
+            'Listo en formato vertical para Instagram, TikTok y anuncios pagados'
+        ],
+        tech: ['Anuncio de Cine', 'Redes Sociales', 'Edición Profesional', 'Vertical 9:16'],
+        inquiryPills: ['Video comercial'],
+        accent: 'signal',
+        video: 'videos/veo_videos_imposibles.mp4',
+        poster: 'videos/veo_videos_imposibles.webp',
+        reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
+    },
+    {
         id: 'p_booksshop',
         category: 'web',
         categoryLabel: 'WEB DE MARCA · PEDIDOS A WHATSAPP',
@@ -110,6 +110,26 @@ const portfolioProjects = [
         tech: ['Web Editorial', 'Pedidos a WhatsApp', 'Multisucursal', 'Fidelización QR'],
         inquiryPills: ['Página web', 'Catálogo a WhatsApp'],
         accent: 'cobalt'
+    },
+    {
+        id: 'p2',
+        category: 'design',
+        categoryLabel: 'EFECTOS VISUALES · CAMPAÑA VIRAL',
+        badge: 'Campaña Viral en Machala',
+        title: 'Machala "Upside Down"',
+        subtitle: 'El monumento más famoso de Machala transformado al estilo Stranger Things para captar todas las miradas.',
+        description: 'Tomamos un lugar que toda la ciudad reconoce y lo transformamos con efectos de cine y tormenta eléctrica. Una pieza creada para detener el dedo al hacer scroll, generar conversación y lograr miles de reproducciones orgánicas.',
+        highlights: [
+            'Lugar real de la ciudad intervenido con efectos de película',
+            'Historia visual pensada para que la gente la comparta sola',
+            'Ideal para lanzamientos, eventos y campañas que buscan hacerse notar'
+        ],
+        tech: ['Efectos Visuales', 'Campaña Local', 'Alto Alcance', 'Reels & TikTok'],
+        inquiryPills: ['Video comercial', 'Animación 3D'],
+        accent: 'signal',
+        video: 'videos/stranger_things_machala.mp4',
+        poster: 'videos/stranger_things_machala.webp',
+        reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
     },
     {
         id: 'p_spaceprint',
@@ -162,6 +182,7 @@ function renderDualMarquee() {
     if (!row1 || !row2) return;
 
     const baseTiles = [
+        { id: 'p_incursion', img: 'videos/machala_incursion.webp', label: 'Machala Incursión Doomsday VFX' },
         { id: 'p_veo', img: 'videos/veo_videos_imposibles.webp', label: 'Comercial Videos Imposibles' },
         { id: 'p1', img: 'images/projects/vuelve-hero.webp', label: 'Vuelve Tarjetas Digitales' },
         { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', label: 'Books Shop Librería y Cafetería' },
@@ -240,6 +261,18 @@ function renderPortfolio(filter = 'all') {
                     <span class="px-2.5 py-1 rounded-full bg-black/75 font-mono text-[10px] text-[#C8C8D0]">VIDEO</span>
                 </div>
             </div>
+        ` : p.embedUrl ? `
+            <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver reel ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer">
+                <img src="${p.poster}" alt="Vista previa de ${safeTitle}" width="409" height="729" loading="lazy" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-center">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                    <span class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/20 font-sans font-semibold text-xs text-white inline-flex items-center gap-1.5">
+                        ${svgIcon('play', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
+                        <span>Ver reel</span>
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/75 font-mono text-[10px] text-[#C8C8D0]">REEL IG</span>
+                </div>
+            </div>
         ` : `
             <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver detalle de ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer flex flex-col">
                 <div class="h-8 px-4 bg-[#141418] border-b border-white/10 flex items-center justify-between shrink-0">
@@ -272,7 +305,7 @@ function renderPortfolio(filter = 'all') {
             </div>
         ` : `
             <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press cta-outline-pill shrink-0">
-                <span>Ver video</span>
+                <span>${p.embedUrl ? 'Ver reel' : 'Ver video'}</span>
                 ${svgIcon('play', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
             </button>
         `;
@@ -354,15 +387,22 @@ function openProjectModal(projectId) {
     const safeTitleAttr = project.title.replace(/"/g, '&quot;');
     const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
 
-    if (project.video) {
+    if (project.video || project.embedUrl) {
+        const mediaWidthClass = project.embedUrl ? 'max-w-[330px]' : 'max-w-[270px] sm:max-w-[300px]';
+        const mediaHtml = project.video
+            ? `<div class="w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
+                    <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
+               </div>`
+            : `<div class="w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden h-[540px] sm:h-[580px] bg-[#020203] border border-white/15">
+                    <iframe src="${project.embedUrl}" title="${safeTitleAttr}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-full border-0 bg-[#020203]"></iframe>
+               </div>`;
+
         content.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
                 <div class="md:col-span-5 flex flex-col items-center">
-                    <div class="w-full max-w-[270px] sm:max-w-[300px] mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
-                        <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
-                    </div>
+                    ${mediaHtml}
                     ${project.reelUrl ? `
-                        <a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" class="btn-press mt-3.5 w-full max-w-[270px] sm:max-w-[300px] py-3 px-4 rounded-full bg-[#141418] border border-white/15 text-white text-xs font-sans font-semibold flex items-center justify-center gap-2">
+                        <a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" class="btn-press mt-3.5 w-full ${mediaWidthClass} py-3 px-4 rounded-full bg-[#141418] border border-white/15 text-white text-xs font-sans font-semibold flex items-center justify-center gap-2">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-[#FF4D00] shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -453,11 +493,20 @@ function openProjectModal(projectId) {
     window.updateFloatingCtaVisibility?.();
 }
 
-function closeProjectModal() {
-    const modal = document.getElementById('project-modal');
+function stopModalMedia(modal) {
     if (!modal) return;
     const video = modal.querySelector('video');
     if (video) video.pause();
+    const iframe = modal.querySelector('iframe');
+    if (iframe) iframe.src = 'about:blank';
+    const content = document.getElementById('project-modal-content');
+    if (content && iframe) content.innerHTML = '';
+}
+
+function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
+    if (!modal) return;
+    stopModalMedia(modal);
     if (modal.open && typeof modal.close === 'function') modal.close();
     window.updateFloatingCtaVisibility?.();
 }
@@ -466,8 +515,7 @@ function initNativeDialogs() {
     const projectModal = document.getElementById('project-modal');
     if (projectModal) {
         projectModal.addEventListener('close', () => {
-            const video = projectModal.querySelector('video');
-            if (video) video.pause();
+            stopModalMedia(projectModal);
             window.updateFloatingCtaVisibility?.();
         });
     }
