@@ -48,7 +48,6 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
         poster: 'videos/machala_incursion.webp',
-        embedUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/embed/',
         reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
     },
     {
@@ -261,7 +260,7 @@ function renderPortfolio(filter = 'all') {
                     <span class="px-2.5 py-1 rounded-full bg-black/75 font-mono text-[10px] text-[#C8C8D0]">VIDEO</span>
                 </div>
             </div>
-        ` : p.embedUrl ? `
+        ` : (p.reelUrl && p.poster) ? `
             <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver reel ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer">
                 <img src="${p.poster}" alt="Vista previa de ${safeTitle}" width="409" height="729" loading="lazy" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-center">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
@@ -305,7 +304,7 @@ function renderPortfolio(filter = 'all') {
             </div>
         ` : `
             <button type="button" onclick="openProjectModal('${p.id}')" class="btn-press cta-outline-pill shrink-0">
-                <span>${p.embedUrl ? 'Ver reel' : 'Ver video'}</span>
+                <span>${(!p.video && p.reelUrl) ? 'Ver reel' : 'Ver video'}</span>
                 ${svgIcon('play', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
             </button>
         `;
@@ -387,15 +386,29 @@ function openProjectModal(projectId) {
     const safeTitleAttr = project.title.replace(/"/g, '&quot;');
     const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
 
-    if (project.video || project.embedUrl) {
-        const mediaWidthClass = project.embedUrl ? 'max-w-[330px]' : 'max-w-[270px] sm:max-w-[300px]';
+    if (project.video || (project.reelUrl && project.poster)) {
+        const mediaWidthClass = 'max-w-[270px] sm:max-w-[300px]';
         const mediaHtml = project.video
             ? `<div class="w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
                     <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
                </div>`
-            : `<div class="w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden h-[540px] sm:h-[580px] bg-[#020203] border border-white/15">
-                    <iframe src="${project.embedUrl}" title="${safeTitleAttr}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-full border-0 bg-[#020203]"></iframe>
-               </div>`;
+            : `<a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" aria-label="Reproducir ${safeTitleAttr} en Instagram" class="group relative block w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
+                    <img src="${project.poster}" alt="Vista previa de ${safeTitleAttr}" width="409" height="729" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
+                        <span class="w-16 h-16 rounded-full bg-[#FF4D00] text-[#050505] shadow-2xl shadow-black/80 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                            ${svgIcon('play', 'w-7 h-7 ml-0.5 shrink-0')}
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-sm border border-white/20 font-sans font-semibold text-xs text-white inline-flex items-center gap-1.5">
+                            <span>Reproducir en Instagram</span>
+                            ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 text-[#FF4D00] shrink-0')}
+                        </span>
+                    </div>
+                    <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono text-[#C8C8D0]">
+                        <span>@xdicitech</span>
+                        <span>REEL 9:16</span>
+                    </div>
+               </a>`;
 
         content.innerHTML = `
             <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
@@ -497,10 +510,6 @@ function stopModalMedia(modal) {
     if (!modal) return;
     const video = modal.querySelector('video');
     if (video) video.pause();
-    const iframe = modal.querySelector('iframe');
-    if (iframe) iframe.src = 'about:blank';
-    const content = document.getElementById('project-modal-content');
-    if (content && iframe) content.innerHTML = '';
 }
 
 function closeProjectModal() {
