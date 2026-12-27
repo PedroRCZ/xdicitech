@@ -111,6 +111,7 @@ const portfolioProjects = [
         tech: ['Efectos Visuales', 'Cine IA', 'Campaña Viral', 'Vertical 9:16'],
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
+        video: 'videos/machala_incursion.mp4',
         poster: 'videos/machala_incursion.webp',
         reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
     },
