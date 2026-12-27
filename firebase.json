@@ -7,15 +7,19 @@
       ".firebaserc",
       ".git",
       ".gitignore",
+      ".github/**",
       "README.md",
       "PRODUCT.md",
       "DESIGN.md",
       "tailwind.config.js",
       "css/tailwind.input.css",
+      "css/styles.css",
+      "js/app.js",
+      "js/scroll-fx.js",
+      "scripts/**",
       "package.json",
       "package-lock.json",
       "node_modules/**",
-      "xdicitech_web_oficial_cotizador_interactivo.html",
       "**/.*"
     ],
     "cleanUrls": true,
@@ -42,7 +46,16 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+          }
+        ]
+      },
+      {
+        "source": "**/*.woff2",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
           }
         ]
       },
@@ -61,6 +74,15 @@
           {
             "key": "Cache-Control",
             "value": "public, max-age=604800, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "/manifest.webmanifest",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
           }
         ]
       },

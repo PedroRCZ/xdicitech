@@ -1,193 +1,58 @@
----
-name: xDiciTech Studio
-description: High-contrast editorial AI cinema and creative engineering studio system (Dark Screening Stage + Warm Stone Dossier).
-colors:
-  obsidian-ground: "#06080D"
-  obsidian-band: "#090D16"
-  marquee-band: "#0A0E17"
-  stage-surface: "#0E131F"
-  stage-hover: "#141B2B"
-  control-surface: "#161F33"
-  control-hover: "#1E2A44"
-  recessed-frame: "#040609"
-  ink-white: "#FFFFFF"
-  ink-primary: "#F8FAFC"
-  ink-secondary: "#D1DAE6"
-  ink-muted: "#94A3B8"
-  line-dark: "#222C40"
-  line-dark-strong: "#384766"
-  stone-ground: "#F4F2EC"
-  paper-surface: "#FFFFFF"
-  ink-obsidian: "#090C12"
-  ink-obsidian-hover: "#1E2536"
-  ink-slate: "#2D3848"
-  ink-stone-muted: "#526075"
-  line-stone: "#D5D1C6"
-  line-stone-strong: "#ABA596"
-  signal-amber: "#FF6B2B"
-  signal-amber-hover: "#FF824C"
-  signal-amber-tint: "#FF9E75"
-  burnt-amber: "#C2410C"
-  cobalt-primary: "#3B82F6"
-  cobalt-deep: "#1D4ED8"
-  cobalt-deep-hover: "#1E40AF"
-  cobalt-soft: "#60A5FA"
-  cobalt-tint: "#93C5FD"
-  emerald-primary: "#10B981"
-  emerald-bright: "#34D399"
-  emerald-tint: "#6EE7B7"
-  emerald-ink: "#04130C"
-typography:
-  display:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "4.1rem"
-    fontWeight: 800
-    lineHeight: 1.03
-    letterSpacing: "-0.032em"
-  display-hero:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "3.75rem"
-    fontWeight: 800
-    lineHeight: 1.03
-  display-sm:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "2.4rem"
-    fontWeight: 800
-    lineHeight: 1.03
-  headline:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 1.08
-    letterSpacing: "-0.028em"
-  headline-sm:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "1.95rem"
-    fontWeight: 800
-    lineHeight: 1.08
-  title-lg:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "1.65rem"
-    fontWeight: 700
-    lineHeight: 1.25
-  title:
-    fontFamily: "Bricolage Grotesque, sans-serif"
-    fontSize: "1.35rem"
-    fontWeight: 700
-    lineHeight: 1.25
-  body:
-    fontFamily: "Manrope, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "JetBrains Mono, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    lineHeight: 1.4
-  micro:
-    fontFamily: "JetBrains Mono, monospace"
-    fontSize: "11px"
-    fontWeight: 600
-    lineHeight: 1.35
-rounded:
-  xs: "4px"
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
-  pill: "9999px"
-spacing:
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "28px"
-components:
-  button-signal:
-    backgroundColor: "{colors.signal-amber}"
-    textColor: "{colors.obsidian-ground}"
-    rounded: "{rounded.md}"
-    padding: "12px 24px"
-  button-whatsapp:
-    backgroundColor: "{colors.emerald-primary}"
-    textColor: "{colors.emerald-ink}"
-    rounded: "{rounded.md}"
-    padding: "16px 24px"
-  studio-card:
-    backgroundColor: "{colors.stage-surface}"
-    textColor: "{colors.ink-primary}"
-    rounded: "{rounded.lg}"
-    padding: "28px"
-  dossier-card:
-    backgroundColor: "{colors.paper-surface}"
-    textColor: "{colors.ink-obsidian}"
-    rounded: "{rounded.lg}"
-    padding: "28px"
-  monolith-card:
-    backgroundColor: "{colors.ink-obsidian}"
-    textColor: "{colors.ink-primary}"
-    rounded: "{rounded.lg}"
-    padding: "32px"
----
+# xDiciTech — Design & Architecture System
 
-# Design System: xDiciTech Studio
+Sistema visual y técnico actual de **xDiciTech** (Pedro Cruz · Machala, Ecuador), desplegado en Firebase Hosting (`https://xdicitech.web.app`).
 
-## Overview
+## Paleta de Color (Live)
 
-**Creative North Star: "Screening Stage & Executive Dossier"**
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--bg-obsidian` | `#050505` | Fondo principal oscuro (Hero, Marquee, Estudio, Proyectos, FAQ, Cotizador, Footer, `/bio`) |
+| `--bg-stage` | `#0C0C0E` | Superficies elevadas (tarjetas de portafolio, modal, vista previa de WhatsApp, `/bio`) |
+| `--bg-stage-hover` | `#141418` | Estados hover y botones secundarios oscuros |
+| `--bg-recessed` | `#020203` | Contenedores de video y capturas web |
+| `--bg-stone` | `#ECEAE4` | Hoja de inversión clara *Piedra Galería* (`#servicios`, `#proceso`, `#planes`) |
+| `--bg-paper` | `#F7F6F2` | Tarjetas secundarias dentro de `#planes` |
+| `--ink-white` / `--ink-primary` | `#FFFFFF` / `#F5F5F7` | Tipografía principal sobre oscuro |
+| `--ink-secondary` | `#C8C8D0` | Copys secundarios sobre oscuro |
+| `--ink-muted` | `#8A8A96` | Etiquetas mono, metadatos y hints |
+| `--ink-obsidian` / `--ink-slate` | `#09090B` / `#27272D` | Tipografía sobre *Piedra Galería* |
+| `--accent-signal` | `#FF4D00` (`#FF6A26` hover) | CTAs principales, categorías de Video/3D, acentos activos |
+| `--accent-cobalt` | `#2563EB` (`#60A5FA` / `#93C5FD` tint) | Categorías de Páginas & Tiendas web |
+| `--accent-emerald` | `#10B981` (`#34D399` tint) | Disponibilidad, indicadores *En vivo* y canal WhatsApp |
 
-xDiciTech breaks out of uniform dark-SaaS templates by pairing two high-contrast chapters: a **Deep Obsidian Screening Stage** (`#06080D`) where real Google Veo 3.1 commercials, asymmetric Bento reels, and an interactive production pipeline take center stage, followed by a **Warm Architectural Stone Dossier** (`#F4F2EC` with `#090C12` ink) where executives evaluate services, process milestones, and packages with effortless 17:1 contrast before closing in the Obsidian WhatsApp Brief Terminal.
+## Tipografía (Autoalojada en `/fonts/*.woff2`)
 
-## Colors
+Se eliminó la dependencia externa de `fonts.googleapis.com` y `fonts.gstatic.com`. Todas las fuentes se sirven con caché inmutable (`max-age=31536000, immutable`) y `font-display: swap`:
 
-Every foreground/background pair is engineered for verified WCAG AA/AAA contrast.
+- **Display:** `Kanit` (`500`, `600`, `700`, `900` — `latin` y `latin-ext`)
+- **Body:** `Manrope` variable (`400..700` — `latin` y `latin-ext`)
+- **Mono / Labels / Contadores:** `JetBrains Mono` variable (`400..700` — `latin` y `latin-ext`)
 
-### Primary
-- **Signal Amber** (`#FF6B2B`, hover `#FF824C`): Paired strictly with `#06080D` Obsidian ink on primary buttons (`7.6:1` AAA contrast). On dark tags, tinted to `#FF9E75`; on light stone surfaces, deepened to **Burnt Amber** (`#C2410C`, `5.2:1` contrast).
+## Páginas y Rutas (`cleanUrls: true`)
 
-### Secondary
-- **Cobalt Engineering** (`#3B82F6` / `#1D4ED8` on light, `#93C5FD` / `#60A5FA` on dark): Distinguishes custom software, web conversion systems, and code readouts.
+- **`/` (`index.html`):** Landing editorial completa (Hero con doble CTA, marquee dual con `srcset`, `#estudio` con scroll-scrub, `#servicios` + `#proceso` + `#planes` con plazos visibles, `#proyectos` con 7 tarjetas sticky ordenadas por impacto de negocio, `#faq`, `#cotizador` con rubro opcional + vista previa en vivo de WhatsApp y enlaces nativos `wa.me`).
+- **`/bio` (`bio.html`):** Hub móvil ultraligero para la biografía de Instagram (reemplaza Linktree en dominio propio).
+- **`404.html`:** Pantalla de error temática estilo visor (`REC · ERR 404`).
+- **`/manifest.webmanifest`:** Manifiesto PWA (`192×192` + `512×512` maskable) con accesos directos a `#cotizador`, `/bio` y `#proyectos`.
 
-### Tertiary
-- **Hardware Emerald** (`#10B981`, hover `#34D399`): Paired with `#04130C` deep ink (`8.9:1` AAA contrast) for WhatsApp conversion triggers, and `#6EE7B7` on dark tags for ESP32/IoT engineering.
+## Portafolio (Orden de Impacto de Negocio)
 
-### Neutral
-- **Dark Chapter:** `#06080D` ground, `#0E131F` card stage, `#222C40` structural hairlines (`#384766` strong), `#F8FAFC` / `#D1DAE6` / `#94A3B8` inks.
-- **Stone Dossier Chapter:** `#F4F2EC` stone ground, `#FFFFFF` paper sheets, `#D5D1C6` rules, `#090C12` primary ink (`17.4:1`), `#2D3848` body ink (`10.8:1`).
+1. `vuelve` — Vuelve — Tarjetas de Clientes y Regalos (`web`)
+2. `space-print-3d` — Space Print 3D — Catálogo y Cotizador (`web`)
+3. `books-shop` — Books Shop — Librería & Cafetería Asiática (`web`)
+4. `machala-incursion` — Machala "Incursión" (Doomsday) (`design`, MP4 con audio estéreo)
+5. `machala-upside-down` — Machala "Upside Down" (`design`, MP4 vista previa silenciosa)
+6. `videos-imposibles` — Comercial "Videos Imposibles" (`design`, MP4 vista previa silenciosa)
+7. `spartan-resting` — Cinemática 3D "Spartan Resting" (`design`, MP4 vista previa silenciosa)
 
-## Typography
+## Build y Despliegue
 
-**Display Font:** `Bricolage Grotesque` (weights 600–800)
-**Body Font:** `Manrope` (weights 400–800)
-**Label/Mono Font:** `JetBrains Mono` (tabular timecodes, pipeline specs, step markers)
+```bash
+npm install
+npm run build   # Compila Tailwind CSS y minifica styles.css, app.js y scroll-fx.js
+npm run check   # Verifica sintaxis de fuentes y bundles minificados
+```
 
-## Layout
-
-- **Hero:** Editorial signature rail over an asymmetric Cinema Showreel stage with live GPU progress bar and timecode.
-- **Portfolio:** 12-column asymmetric Bento grid (`7 + 5` lead reels followed by `4 + 4 + 4` architectural cells).
-- **Pipeline:** Interactive 3-tab production inspector (`5 + 7` split).
-- **Dossier Chapter:** Warm stone full-bleed region housing Services, 3-Step Process, and Solution Tiers with a central `#090C12` monolith tier.
-
-## Elevation & Depth
-
-Elevation is declared once per surface: `.studio-card` and `.dossier-card` use crisp structural 1px borders (`#222C40` and `#D5D1C6`), while `.monolith-card` uses physical dark drop shadow (`0 24px 48px -16px rgba(9, 12, 18, 0.32)`). Zero neon glows.
-
-## Shapes
-
-`16px` (`rounded-2xl`) outer cards, `12px` (`rounded-xl`) media frames and buttons, `9999px` (`rounded-full`) status pills and floating WhatsApp bar.
-
-## Components
-
-- **Choreographed Hero Entrance:** One-shot wave (`0ms` Lead H1 → `90ms` Support copy → `130ms` Cinema Stage → `150ms` CTAs; decorative metadata fades in place without movement).
-- **Live Showreel Monitor:** Blur-bridge crossfade (`180ms`, `blur(3px)`) on reel swap + `scaleX` progress bar + `tabular-nums` timecode.
-- **Off-Main-Thread Marquee:** Pure CSS `translate3d(-50%, 0, 0)` capability ribbon that pauses on hover and disables under `prefers-reduced-motion`.
-- **Floating Conversion Pill:** Appears smoothly after `520px` scroll and hides automatically when `#cotizador` enters view.
-
-## Do's and Don'ts
-
-**Do:**
-- Maintain dark ink (`#06080D` / `#04130C`) on bright Signal Amber (`#FF6B2B`) and Emerald (`#10B981`) buttons for AAA legibility.
-- Animate composite-only properties (`transform`, `opacity`) and gate hover lifts behind `@media (hover: hover) and (pointer: fine)`.
-
-**Don't:**
-- Never put white text on medium orange (`#F97316`) or low-contrast gray placeholders.
-- Never nest bordered cards inside `.studio-card` or `.dossier-card`.
+- **Hosting:** Firebase Hosting (`xdicitech-6d3eb`, sitio `xdicitech`), ignorando fuentes sin minificar (`css/styles.css`, `js/app.js`, `js/scroll-fx.js`), `scripts/**` y `.github/**`.
+- **Seguridad:** `Content-Security-Policy` estricto (`font-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` y `Permissions-Policy`.
+- **CI/CD:** `.github/workflows/firebase-hosting.yml` (push a `main` → `live`; PRs → canales de preview). Requiere el secreto `FIREBASE_SERVICE_ACCOUNT_XDICITECH_6D3EB` en GitHub.

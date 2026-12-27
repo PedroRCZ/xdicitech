@@ -1,0 +1,42 @@
+{
+  "name": "xDiciTech — Videos Comerciales, 3D y Páginas Web",
+  "short_name": "xDiciTech",
+  "description": "Estudio creativo y tecnológico en Machala, Ecuador por Pedro Cruz.",
+  "lang": "es-EC",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cotizar proyecto",
+      "short_name": "Cotizar",
+      "url": "/#cotizador"
+    },
+    {
+      "name": "Bio IG",
+      "short_name": "Bio IG",
+      "url": "/bio"
+    },
+    {
+      "name": "Portafolio",
+      "short_name": "Proyectos",
+      "url": "/#proyectos"
+    }
+  ]
+}

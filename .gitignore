@@ -5,7 +5,8 @@ desktop.ini
 .vscode/
 .idea/
 
-# Temporales, Firebase cache y logs
+# Temporales, dependencias, Firebase cache y logs
+node_modules/
 .firebase/
 *.log
 tmp/

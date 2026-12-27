@@ -1,0 +1,14 @@
+{
+  "name": "xdicitech-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web oficial y portafolio interactivo de xDiciTech (Machala, Ecuador).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check js/app.js && node --check js/scroll-fx.js && node --check js/app.min.js && node --check js/scroll-fx.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^3.4.17"
+  }
+}

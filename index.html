@@ -11,6 +11,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
 
     <!-- Open Graph / Twitter Card -->
     <meta property="og:type" content="website">
@@ -28,16 +29,13 @@
     <meta name="twitter:description" content="Estudio creativo y tecnológico en Machala, Ecuador por Pedro Cruz. Videos comerciales, diseño 3D, páginas web rápidas y catálogos a WhatsApp.">
     <meta name="twitter:image" content="https://xdicitech.web.app/images/og-cover.jpg">
 
-    <!-- Preload LCP Hero Asset -->
+    <!-- Preload LCP Hero Asset & Self-hosted Fonts -->
     <link rel="preload" as="image" href="images/hero-avatar-pedro.webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/kanit-900-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-latin.woff2" crossorigin>
 
-    <!-- Google Fonts: Kanit (Display), Manrope (Body), JetBrains Mono (Accents) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;500;600;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261227a">
-    <link rel="stylesheet" href="css/styles.css?v=20261227a">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261227c">
+    <link rel="stylesheet" href="css/styles.min.css?v=20261227c">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -221,7 +219,7 @@
 
             <!-- Hero Bottom Bar: Clear Value Blurb (Left) + Dual CTAs (Right) -->
             <div class="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-7 sm:pb-8 md:pb-10">
-                <p class="hero-anim-blurb font-display font-light uppercase tracking-wide leading-snug text-[#C8C8D0] text-xs sm:text-sm md:text-base lg:text-lg max-w-[270px] sm:max-w-[250px] md:max-w-[285px]">
+                <p class="hero-anim-blurb font-display font-medium uppercase tracking-wide leading-snug text-[#C8C8D0] text-xs sm:text-sm md:text-base lg:text-lg max-w-[270px] sm:max-w-[250px] md:max-w-[285px]">
                     Videos con calidad de cine, diseño 3D y páginas web rápidas creadas para que tu marca destaque y venda más.
                 </p>
 
@@ -681,6 +679,31 @@
                         </div>
                     </div>
 
+                    <!-- Group 1B: Optional Business-Type Qualifier Pills -->
+                    <div>
+                        <p class="text-sm sm:text-base font-medium text-white mb-3.5">
+                            Tipo de negocio <span class="text-xs text-[#8A8A96] font-normal ml-1">(opcional)</span>
+                        </p>
+                        <div id="inquiry-business-pills" class="flex flex-wrap gap-2.5" role="group" aria-label="Tipo de negocio">
+                            <button type="button" onclick="toggleBusinessType(this)" data-business="Restaurante / Café" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Restaurante / Café</span>
+                            </button>
+                            <button type="button" onclick="toggleBusinessType(this)" data-business="Tienda / Catálogo" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Tienda / Catálogo</span>
+                            </button>
+                            <button type="button" onclick="toggleBusinessType(this)" data-business="Marca Personal" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Marca Personal</span>
+                            </button>
+                            <button type="button" onclick="toggleBusinessType(this)" data-business="Empresa / Local" aria-pressed="false" class="inquiry-pill">
+                                <span class="pill-dot" aria-hidden="true"></span>
+                                <span>Empresa / Local</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Group 2: Single-select Timeline Pills -->
                     <div>
                         <p class="text-sm sm:text-base font-medium text-white mb-3.5">
@@ -810,7 +833,7 @@
         </div>
     </dialog>
 
-    <script defer src="js/scroll-fx.js?v=20261227a"></script>
-    <script defer src="js/app.js?v=20261227b"></script>
+    <script defer src="js/scroll-fx.min.js?v=20261227c"></script>
+    <script defer src="js/app.min.js?v=20261227c"></script>
 </body>
 </html>

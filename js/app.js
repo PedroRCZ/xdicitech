@@ -46,6 +46,7 @@ const portfolioProjects = [
             'Panel sencillo para que el dueño vea clientes recurrentes y ventas'
         ],
         screenshot: 'images/projects/vuelve-hero.webp',
+        screenshot480: 'images/projects/vuelve-hero-480.webp',
         liveUrl: 'https://vuelv.web.app/landing',
         liveDomain: 'vuelv.web.app/landing',
         tech: ['Clientes Frecuentes', 'Código QR', 'Google Wallet', 'Tarjetas de Regalo'],
@@ -67,6 +68,7 @@ const portfolioProjects = [
             'Panel fácil para que el dueño actualice fotos, precios y productos'
         ],
         screenshot: 'images/projects/spaceprint3d-hero.webp',
+        screenshot480: 'images/projects/spaceprint3d-hero-480.webp',
         liveUrl: 'https://spaceprint3d.run.place/',
         liveDomain: 'spaceprint3d.run.place',
         tech: ['Catálogo Online', 'Pedidos a WhatsApp', 'Visor 3D', 'Autoadministrable'],
@@ -88,6 +90,7 @@ const portfolioProjects = [
             'Integrada con tarjeta digital de fidelización Vuelve (QR y Google Wallet)'
         ],
         screenshot: 'images/projects/books-shop-ec-hero.webp',
+        screenshot480: 'images/projects/books-shop-ec-hero-480.webp',
         liveUrl: 'https://books-shop-ec.web.app/',
         liveDomain: 'books-shop-ec.web.app',
         tech: ['Web Editorial', 'Pedidos a WhatsApp', 'Multisucursal', 'Fidelización QR'],
@@ -112,6 +115,7 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
         video: 'videos/machala_incursion.mp4',
+        hasAudio: true,
         poster: 'videos/machala_incursion.webp',
         reelUrl: 'https://www.instagram.com/reel/DhRtdX2tzTQ/'
     },
@@ -133,6 +137,7 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial', 'Animación 3D'],
         accent: 'signal',
         video: 'videos/stranger_things_machala.mp4',
+        hasAudio: false,
         poster: 'videos/stranger_things_machala.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/'
     },
@@ -154,6 +159,7 @@ const portfolioProjects = [
         inquiryPills: ['Video comercial'],
         accent: 'signal',
         video: 'videos/veo_videos_imposibles.mp4',
+        hasAudio: false,
         poster: 'videos/veo_videos_imposibles.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/'
     },
@@ -162,19 +168,20 @@ const portfolioProjects = [
         slug: 'spartan-resting',
         category: 'design',
         categoryLabel: 'ANIMACIÓN 3D · ESTÉTICA ESPACIAL',
-        badge: 'Escena 3D y Sonido',
+        badge: 'Escena 3D Cinemática',
         title: 'Cinemática 3D "Spartan Resting"',
-        subtitle: 'Personaje espacial renderizado en 3D con iluminación realista, reflejos en el casco y diseño sonoro envolvente.',
+        subtitle: 'Personaje espacial renderizado en 3D con iluminación realista, reflejos en el casco y estética de ciencia ficción.',
         description: 'Pieza de animación 3D creada para mostrar el nivel de detalle, iluminación y atmósfera espacial que podemos llevar a la presentación de un producto, logotipo o campaña especial de tu marca.',
         highlights: [
             'Acabado 3D detallado con reflejos de luz naturales sobre materiales',
             'Movimiento de cámara suave con estética de cine y ciencia ficción',
-            'Sonido envolvente que refuerza la personalidad de la marca'
+            'Atmósfera sci-fi con sonido completo disponible en el Reel de Instagram'
         ],
         tech: ['Animación 3D', 'Iluminación de Estudio', 'Diseño Sonoro', 'Estética Sci-Fi'],
         inquiryPills: ['Animación 3D'],
         accent: 'signal',
         video: 'videos/spartan_halo_render.mp4',
+        hasAudio: false,
         poster: 'videos/spartan_halo_render.webp',
         reelUrl: 'https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/'
     }
@@ -186,30 +193,49 @@ const portfolioProjects = [
 function renderDualMarquee() {
     const row1 = document.getElementById('marquee-row-1');
     const row2 = document.getElementById('marquee-row-2');
+    const wall = document.getElementById('reel-wall');
     if (!row1 || !row2) return;
 
     const baseTiles = [
-        { id: 'p1', img: 'images/projects/vuelve-hero.webp', label: 'Vuelve Tarjetas Digitales' },
-        { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.webp', label: 'Space Print 3D Tienda Online' },
-        { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', label: 'Books Shop Librería y Cafetería' },
+        { id: 'p1', img: 'images/projects/vuelve-hero.webp', img480: 'images/projects/vuelve-hero-480.webp', label: 'Vuelve Tarjetas Digitales' },
+        { id: 'p_spaceprint', img: 'images/projects/spaceprint3d-hero.webp', img480: 'images/projects/spaceprint3d-hero-480.webp', label: 'Space Print 3D Tienda Online' },
+        { id: 'p_booksshop', img: 'images/projects/books-shop-ec-hero.webp', img480: 'images/projects/books-shop-ec-hero-480.webp', label: 'Books Shop Librería y Cafetería' },
         { id: 'p_incursion', img: 'videos/machala_incursion.webp', label: 'Machala Incursión Doomsday VFX' },
         { id: 'p2', img: 'videos/stranger_things_machala.webp', label: 'Machala Upside Down' },
         { id: 'p_veo', img: 'videos/veo_videos_imposibles.webp', label: 'Comercial Videos Imposibles' },
         { id: 'p_spartan', img: 'videos/spartan_halo_render.webp', label: 'Cinemática 3D Spartan' }
     ];
 
-    const row1Items = [...baseTiles, ...baseTiles, ...baseTiles];
+    const row1Items = [...baseTiles, ...baseTiles];
     const reversedTiles = baseTiles.slice().reverse();
-    const row2Items = [...reversedTiles, ...reversedTiles, ...reversedTiles];
+    const row2Items = [...reversedTiles, ...reversedTiles];
 
-    const buildTile = (item, isDuplicate) => `
-        <button type="button" onclick="openProjectModal('${item.id}')"${isDuplicate ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="Ver proyecto ${item.label}"`} class="marquee-tile group">
-            <img src="${item.img}" alt="${isDuplicate ? '' : item.label}" width="420" height="268" loading="lazy" decoding="async">
-        </button>
-    `;
+    const buildTileImg = (item, isDuplicate) => {
+        const srcsetAttr = item.img480
+            ? ` srcset="${item.img480} 480w, ${item.img} 1024w" sizes="(max-width: 639px) 260px, (max-width: 1023px) 340px, 420px"`
+            : '';
+        return `<img src="${item.img480 || item.img}"${srcsetAttr} alt="${isDuplicate ? '' : item.label}" width="420" height="268" loading="lazy" decoding="async">`;
+    };
+
+    const buildTile = (item, isDuplicate) => {
+        if (isDuplicate) {
+            return `<div data-project-id="${item.id}" aria-hidden="true" class="marquee-tile group">${buildTileImg(item, true)}</div>`;
+        }
+        return `<button type="button" onclick="openProjectModal('${item.id}')" aria-label="Ver proyecto ${item.label}" class="marquee-tile group">${buildTileImg(item, false)}</button>`;
+    };
 
     row1.innerHTML = row1Items.map((item, idx) => buildTile(item, idx >= baseTiles.length)).join('');
     row2.innerHTML = row2Items.map((item) => buildTile(item, true)).join('');
+
+    if (wall && !wall.dataset.marqueeClickBound) {
+        wall.dataset.marqueeClickBound = 'true';
+        wall.addEventListener('click', (e) => {
+            const tile = e.target.closest('[data-project-id]');
+            if (tile && tile.dataset.projectId) {
+                openProjectModal(tile.dataset.projectId);
+            }
+        });
+    }
 }
 
 // ==========================================================================
@@ -253,6 +279,9 @@ function renderPortfolio(filter = 'all') {
         const indexNum = String(idx + 1).padStart(2, '0');
         const safeTitle = p.title.replace(/"/g, '&quot;');
         const accentColor = p.accent === 'cobalt' ? 'text-[#60A5FA]' : 'text-[#FF6A26]';
+        const screenshotSrcset = p.screenshot480
+            ? ` srcset="${p.screenshot480} 480w, ${p.screenshot} 1024w" sizes="(max-width: 1023px) 94vw, 640px"`
+            : '';
 
         const primaryVisual = p.video ? `
             <div role="button" tabindex="0" onclick="openProjectModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('${p.id}');}" aria-label="Ver video ${safeTitle}" class="stack-media-tile relative aspect-[16/10] lg:h-full cursor-pointer">
@@ -295,7 +324,7 @@ function renderPortfolio(filter = 'all') {
                     ${svgIcon('arrow-up-right', 'w-3.5 h-3.5 text-[#60A5FA] shrink-0')}
                 </div>
                 <div class="relative flex-1 overflow-hidden bg-[#020203]">
-                    <img src="${p.screenshot}" alt="Vista previa de ${safeTitle}" width="1024" height="640" loading="lazy" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-top">
+                    <img src="${p.screenshot}"${screenshotSrcset} alt="Vista previa de ${safeTitle}" width="1024" height="640" loading="lazy" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-top">
                 </div>
             </div>
         `;
@@ -474,6 +503,83 @@ function filterPortfolio(category) {
 // ==========================================================================
 // 4. MODAL NATIVO (<dialog>) & MENÚ MÓVIL
 // ==========================================================================
+let activeModalProjectId = null;
+
+function getModalNavigationList() {
+    if (currentPortfolioFilter !== 'all') {
+        const filtered = portfolioProjects.filter(p => p.category === currentPortfolioFilter);
+        if (filtered.some(p => p.id === activeModalProjectId)) {
+            return filtered;
+        }
+    }
+    return portfolioProjects;
+}
+
+function navigateProjectModal(delta) {
+    const list = getModalNavigationList();
+    if (!list.length) return;
+    const idx = list.findIndex(p => p.id === activeModalProjectId);
+    const base = idx === -1 ? 0 : idx;
+    const nextIdx = (base + delta + list.length) % list.length;
+    openProjectModal(list[nextIdx].id);
+}
+
+function shareProjectLink(slug, title, btnEl) {
+    const shareUrl = `${window.location.origin}/?proyecto=${encodeURIComponent(slug)}`;
+    if (typeof navigator.share === 'function') {
+        navigator.share({
+            title: `${title} — xDiciTech`,
+            text: 'Mira este proyecto de xDiciTech',
+            url: shareUrl
+        }).then(() => {
+            trackEvent('project_share_native', { project: slug });
+        }).catch((err) => {
+            if (err && err.name === 'AbortError') return;
+            copyProjectLink(slug, btnEl);
+        });
+        return;
+    }
+    copyProjectLink(slug, btnEl);
+}
+
+function unmuteModalVideo() {
+    const video = document.getElementById('modal-active-video');
+    const btn = document.getElementById('modal-unmute-btn');
+    if (video) {
+        video.muted = false;
+        video.play().catch(() => {});
+    }
+    if (btn) btn.hidden = true;
+}
+
+function initModalVideoPlayback(project) {
+    if (!project || !project.video) return;
+    const video = document.getElementById('modal-active-video');
+    if (!video) return;
+    const unmuteBtn = document.getElementById('modal-unmute-btn');
+
+    if (project.hasAudio === false) {
+        video.muted = true;
+        video.play().catch(() => {});
+        return;
+    }
+
+    video.addEventListener('volumechange', () => {
+        if (unmuteBtn && !video.muted) {
+            unmuteBtn.hidden = true;
+        }
+    });
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+            video.muted = true;
+            if (unmuteBtn) unmuteBtn.hidden = false;
+            video.play().catch(() => {});
+        });
+    }
+}
+
 function openProjectModal(projectId, options = {}) {
     const project = findProjectByKey(projectId);
     if (!project) return;
@@ -482,17 +588,38 @@ function openProjectModal(projectId, options = {}) {
     const modal = document.getElementById('project-modal');
     if (!content || !modal) return;
 
+    activeModalProjectId = project.id;
+    const navList = getModalNavigationList();
+    const navIdx = Math.max(0, navList.findIndex(p => p.id === project.id));
+    const navLabel = `${String(navIdx + 1).padStart(2, '0')} / ${String(navList.length).padStart(2, '0')}`;
+
     const safeTitle = project.title.replace(/'/g, '');
     const safeTitleAttr = project.title.replace(/"/g, '&quot;');
     const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
     const projectSlug = project.slug || project.id;
+    const shareBtnHtml = (typeof navigator.share === 'function')
+        ? `<button type="button" onclick="shareProjectLink('${projectSlug}', '${safeTitle}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Compartir</button>`
+        : '';
+
+    const modalNavHtml = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/15 pr-12">
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="navigateProjectModal(-1)" aria-label="Proyecto anterior" class="btn-press px-3 py-1.5 rounded-full bg-[#141418] border border-white/15 text-xs font-mono text-[#C8C8D0] hover:text-white">← Anterior</button>
+                <span class="font-mono text-xs text-[#8A8A96] px-1 tabular-nums">${navLabel}</span>
+                <button type="button" onclick="navigateProjectModal(1)" aria-label="Proyecto siguiente" class="btn-press px-3 py-1.5 rounded-full bg-[#141418] border border-white/15 text-xs font-mono text-[#C8C8D0] hover:text-white">Siguiente →</button>
+            </div>
+        </div>
+    `;
 
     if (project.video || (project.reelUrl && project.poster)) {
         const mediaWidthClass = 'max-w-[270px] sm:max-w-[300px]';
+        const isSilentVideo = Boolean(project.video && project.hasAudio === false);
         const mediaHtml = project.video
-            ? `<div class="w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
-                    <video src="${project.video}" poster="${project.poster}" controls autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
-               </div>`
+            ? `<div class="relative w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
+                    <video id="modal-active-video" src="${project.video}" poster="${project.poster}" controls${isSilentVideo ? ' muted' : ''} autoplay loop playsinline class="w-full h-full object-cover bg-[#020203]"></video>
+                    ${project.hasAudio ? `<button type="button" id="modal-unmute-btn" hidden onclick="unmuteModalVideo()" class="btn-press absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-sm border border-[#FF4D00]/70 text-white font-mono text-[11px] font-semibold inline-flex items-center gap-1.5"><span>Activar sonido</span></button>` : ''}
+               </div>
+               ${isSilentVideo ? `<p class="mt-2.5 w-full ${mediaWidthClass} px-3 py-1.5 rounded-full bg-[#141418] border border-white/15 font-mono text-[10px] text-[#C8C8D0] text-center">Vista previa silenciosa · Audio completo en Instagram</p>` : ''}`
             : `<a href="${project.reelUrl}" target="_blank" rel="noopener noreferrer" aria-label="Reproducir ${safeTitleAttr} en Instagram" class="group relative block w-full ${mediaWidthClass} mx-auto rounded-[24px] overflow-hidden aspect-[9/16] bg-[#020203] border border-white/15">
                     <img src="${project.poster}" alt="Vista previa de ${safeTitleAttr}" width="409" height="729" decoding="async" class="portfolio-media-zoom w-full h-full object-cover object-center">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20"></div>
@@ -512,6 +639,7 @@ function openProjectModal(projectId, options = {}) {
                </a>`;
 
         content.innerHTML = `
+            ${modalNavHtml}
             <div class="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
                 <div class="md:col-span-5 flex flex-col items-center">
                     ${mediaHtml}
@@ -544,6 +672,7 @@ function openProjectModal(projectId, options = {}) {
                     </div>
 
                     <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-end gap-3">
+                        ${shareBtnHtml}
                         <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                         <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                         <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
@@ -556,6 +685,7 @@ function openProjectModal(projectId, options = {}) {
         `;
     } else {
         content.innerHTML = `
+            ${modalNavHtml}
             <div class="space-y-4 max-w-2xl mx-auto">
                 <div>
                     <span class="inline-block px-3 py-1 rounded-full bg-[#2563EB]/15 border border-[#2563EB]/45 text-[#93C5FD] font-mono text-xs mb-2">
@@ -591,6 +721,7 @@ function openProjectModal(projectId, options = {}) {
                 </div>
 
                 <div class="pt-4 border-t border-white/15 flex flex-wrap justify-end gap-3">
+                    ${shareBtnHtml}
                     <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                     <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                     <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
@@ -606,6 +737,7 @@ function openProjectModal(projectId, options = {}) {
     if (!modal.open && typeof modal.showModal === 'function') {
         modal.showModal();
     }
+    initModalVideoPlayback(project);
     if (!options.skipUrlSync) {
         syncProjectUrlParam(projectSlug);
     }
@@ -623,6 +755,7 @@ function closeProjectModal() {
     const modal = document.getElementById('project-modal');
     if (!modal) return;
     stopModalMedia(modal);
+    activeModalProjectId = null;
     if (modal.open && typeof modal.close === 'function') modal.close();
     syncProjectUrlParam(null);
     window.updateFloatingCtaVisibility?.();
@@ -633,6 +766,7 @@ function initNativeDialogs() {
     if (projectModal) {
         projectModal.addEventListener('close', () => {
             stopModalMedia(projectModal);
+            activeModalProjectId = null;
             syncProjectUrlParam(null);
             window.updateFloatingCtaVisibility?.();
         });
@@ -714,7 +848,24 @@ function toggleMobileMenu(forceState) {
 // 5. CUBERTO / AWWWARDS PILL INQUIRY -> CONVERSACIÓN NATURAL EN WHATSAPP
 // ==========================================================================
 let selectedTimeline = 'Esta semana';
+let selectedBusinessType = '';
 let sendQuoteTimer = null;
+
+function toggleBusinessType(btnEl) {
+    if (!btnEl) return;
+    const value = btnEl.getAttribute('data-business') || '';
+    const isAlreadySelected = btnEl.getAttribute('aria-pressed') === 'true';
+    document.querySelectorAll('#inquiry-business-pills [data-business]').forEach(b => {
+        b.setAttribute('aria-pressed', 'false');
+    });
+    if (isAlreadySelected) {
+        selectedBusinessType = '';
+    } else {
+        selectedBusinessType = value;
+        btnEl.setAttribute('aria-pressed', 'true');
+    }
+    updateWhatsAppPreviewAndLink();
+}
 
 function getSelectedServices() {
     const buttons = Array.from(document.querySelectorAll('#inquiry-service-pills [data-service]'));
@@ -807,9 +958,16 @@ function buildConversationalMessage() {
     const details = (detailsInput && detailsInput.value.trim()) || '';
     const services = getSelectedServices().join(', ');
 
-    let msg = name
-        ? `Hola Pedro, soy ${name}. `
-        : `Hola Pedro, vi la web de xDiciTech. `;
+    let msg = '';
+    if (name && selectedBusinessType) {
+        msg = `Hola Pedro, soy ${name} (${selectedBusinessType}). `;
+    } else if (name) {
+        msg = `Hola Pedro, soy ${name}. `;
+    } else if (selectedBusinessType) {
+        msg = `Hola Pedro, vi la web de xDiciTech (${selectedBusinessType}). `;
+    } else {
+        msg = `Hola Pedro, vi la web de xDiciTech. `;
+    }
 
     msg += `Me interesa conversar sobre: ${services}`;
     if (selectedTimeline) {
@@ -849,6 +1007,7 @@ function sendQuoteViaWhatsApp(event) {
     }
     trackEvent('whatsapp_quote_click', {
         services: getSelectedServices().join(', '),
+        business_type: selectedBusinessType || 'no_especificado',
         timeline: selectedTimeline
     });
     if (!event) {
@@ -905,7 +1064,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') toggleMobileMenu(false);
+    if (e.key === 'Escape') {
+        toggleMobileMenu(false);
+        return;
+    }
+    const modal = document.getElementById('project-modal');
+    if (modal && modal.open) {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            navigateProjectModal(-1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            navigateProjectModal(1);
+        }
+    }
 });
 
 window.prefersReducedMotion = prefersReducedMotion;
@@ -915,9 +1089,13 @@ window.onCardVideoPointerEnter = onCardVideoPointerEnter;
 window.onCardVideoPointerLeave = onCardVideoPointerLeave;
 window.openProjectModal = openProjectModal;
 window.closeProjectModal = closeProjectModal;
+window.navigateProjectModal = navigateProjectModal;
+window.shareProjectLink = shareProjectLink;
+window.unmuteModalVideo = unmuteModalVideo;
 window.copyProjectLink = copyProjectLink;
 window.trackEvent = trackEvent;
 window.toggleMobileMenu = toggleMobileMenu;
+window.toggleBusinessType = toggleBusinessType;
 window.toggleInquiryService = toggleInquiryService;
 window.setInquiryTimeline = setInquiryTimeline;
 window.selectServiceAndScroll = selectServiceAndScroll;
