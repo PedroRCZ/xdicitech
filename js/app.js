@@ -33,6 +33,7 @@ function svgIcon(name, className = 'w-4 h-4 shrink-0') {
 const portfolioProjects = [
     {
         id: 'p1',
+        slug: 'vuelve',
         category: 'web',
         categoryLabel: 'PLATAFORMA EN VIVO · FIDELIZACIÓN',
         badge: 'Sistema Web en Producción',
@@ -53,6 +54,7 @@ const portfolioProjects = [
     },
     {
         id: 'p_spaceprint',
+        slug: 'space-print-3d',
         category: 'web',
         categoryLabel: 'TIENDA ONLINE · VISOR 3D',
         badge: 'Tienda Digital + WhatsApp',
@@ -73,6 +75,7 @@ const portfolioProjects = [
     },
     {
         id: 'p_booksshop',
+        slug: 'books-shop',
         category: 'web',
         categoryLabel: 'WEB DE MARCA · PEDIDOS A WHATSAPP',
         badge: 'Sitio Web en Producción',
@@ -93,6 +96,7 @@ const portfolioProjects = [
     },
     {
         id: 'p_incursion',
+        slug: 'machala-incursion',
         category: 'design',
         categoryLabel: 'EFECTOS VISUALES · CINE IA',
         badge: 'Incursión VFX en Machala',
@@ -112,6 +116,7 @@ const portfolioProjects = [
     },
     {
         id: 'p2',
+        slug: 'machala-upside-down',
         category: 'design',
         categoryLabel: 'EFECTOS VISUALES · CAMPAÑA VIRAL',
         badge: 'Campaña Viral en Machala',
@@ -132,6 +137,7 @@ const portfolioProjects = [
     },
     {
         id: 'p_veo',
+        slug: 'videos-imposibles',
         category: 'design',
         categoryLabel: 'VIDEO COMERCIAL · CINE IA',
         badge: 'Spot Publicitario',
@@ -152,6 +158,7 @@ const portfolioProjects = [
     },
     {
         id: 'p_spartan',
+        slug: 'spartan-resting',
         category: 'design',
         categoryLabel: 'ANIMACIÓN 3D · ESTÉTICA ESPACIAL',
         badge: 'Escena 3D y Sonido',
@@ -357,6 +364,97 @@ function renderPortfolio(filter = 'all') {
     window.refreshScrollMetrics?.();
 }
 
+function readStoredUtm() {
+    try {
+        const raw = window.sessionStorage.getItem('xdicitech_utm');
+        return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+        return {};
+    }
+}
+
+function captureUtmParams() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const utm = {};
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(key => {
+            const val = params.get(key);
+            if (val) utm[key] = val.slice(0, 100);
+        });
+        if (Object.keys(utm).length > 0) {
+            window.sessionStorage.setItem('xdicitech_utm', JSON.stringify(utm));
+        }
+    } catch (_) {}
+}
+
+function trackEvent(eventName, params = {}) {
+    const payload = { ...readStoredUtm(), ...params };
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, payload);
+    }
+    if (typeof window.plausible === 'function') {
+        window.plausible(eventName, { props: payload });
+    }
+}
+
+function findProjectByKey(key) {
+    if (!key) return null;
+    const normalized = String(key).trim().toLowerCase();
+    return portfolioProjects.find(p => p.id.toLowerCase() === normalized || (p.slug && p.slug.toLowerCase() === normalized)) || null;
+}
+
+function syncProjectUrlParam(slugOrNull) {
+    if (!window.history || typeof window.history.replaceState !== 'function') return;
+    try {
+        const url = new URL(window.location.href);
+        if (slugOrNull) {
+            url.searchParams.set('proyecto', slugOrNull);
+        } else {
+            url.searchParams.delete('proyecto');
+            url.searchParams.delete('p');
+        }
+        window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) {}
+}
+
+function copyProjectLink(slug, btnEl) {
+    const shareUrl = `${window.location.origin}/?proyecto=${encodeURIComponent(slug)}`;
+    const markCopied = () => {
+        if (!btnEl) return;
+        const original = btnEl.dataset.originalLabel || btnEl.textContent;
+        btnEl.dataset.originalLabel = original;
+        btnEl.textContent = '¡Copiado!';
+        clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+            btnEl.textContent = original;
+        }, 1800);
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(shareUrl).then(markCopied).catch(() => {
+            fallbackCopyText(shareUrl, markCopied);
+        });
+    } else {
+        fallbackCopyText(shareUrl, markCopied);
+    }
+    trackEvent('project_share_copy', { project: slug });
+}
+
+function fallbackCopyText(text, onDone) {
+    try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (typeof onDone === 'function') onDone();
+    } catch (_) {}
+}
+
 function filterPortfolio(category) {
     currentPortfolioFilter = category;
     ['all', 'design', 'web'].forEach(b => {
@@ -369,13 +467,14 @@ function filterPortfolio(category) {
             : 'filter-btn btn-press px-5 py-2.5 rounded-full font-display font-medium text-xs sm:text-sm uppercase tracking-wider bg-[#0C0C0E] text-[#C8C8D0] border border-white/20';
     });
     renderPortfolio(category);
+    trackEvent('portfolio_filter', { category });
 }
 
 // ==========================================================================
 // 4. MODAL NATIVO (<dialog>) & MENÚ MÓVIL
 // ==========================================================================
-function openProjectModal(projectId) {
-    const project = portfolioProjects.find(p => p.id === projectId);
+function openProjectModal(projectId, options = {}) {
+    const project = findProjectByKey(projectId);
     if (!project) return;
 
     const content = document.getElementById('project-modal-content');
@@ -385,6 +484,7 @@ function openProjectModal(projectId) {
     const safeTitle = project.title.replace(/'/g, '');
     const safeTitleAttr = project.title.replace(/"/g, '&quot;');
     const pillsJson = JSON.stringify(project.inquiryPills || ['Video comercial']).replace(/"/g, "'");
+    const projectSlug = project.slug || project.id;
 
     if (project.video || (project.reelUrl && project.poster)) {
         const mediaWidthClass = 'max-w-[270px] sm:max-w-[300px]';
@@ -443,6 +543,7 @@ function openProjectModal(projectId) {
                     </div>
 
                     <div class="pt-5 border-t border-white/15 flex flex-wrap items-center justify-end gap-3">
+                        <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                         <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                         <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
                             <span>Quiero algo así</span>
@@ -489,6 +590,7 @@ function openProjectModal(projectId) {
                 </div>
 
                 <div class="pt-4 border-t border-white/15 flex flex-wrap justify-end gap-3">
+                    <button type="button" onclick="copyProjectLink('${projectSlug}', this)" class="btn-press px-4 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#C8C8D0] hover:text-white text-xs font-display uppercase tracking-wider font-semibold">Copiar enlace</button>
                     <button type="button" onclick="closeProjectModal()" class="btn-press px-5 py-2.5 rounded-full bg-[#141418] border border-white/15 text-[#F5F5F7] text-xs font-display uppercase tracking-wider font-semibold">Cerrar</button>
                     <button type="button" onclick="closeProjectModal(); selectPlanAndScroll(${pillsJson}, 'Me gustó ${safeTitle} y quiero algo similar para mi negocio.');" class="btn-press cta-signature">
                         <span>Quiero algo así</span>
@@ -503,6 +605,10 @@ function openProjectModal(projectId) {
     if (!modal.open && typeof modal.showModal === 'function') {
         modal.showModal();
     }
+    if (!options.skipUrlSync) {
+        syncProjectUrlParam(projectSlug);
+    }
+    trackEvent('project_open', { project: projectSlug, category: project.category });
     window.updateFloatingCtaVisibility?.();
 }
 
@@ -517,6 +623,7 @@ function closeProjectModal() {
     if (!modal) return;
     stopModalMedia(modal);
     if (modal.open && typeof modal.close === 'function') modal.close();
+    syncProjectUrlParam(null);
     window.updateFloatingCtaVisibility?.();
 }
 
@@ -525,6 +632,7 @@ function initNativeDialogs() {
     if (projectModal) {
         projectModal.addEventListener('close', () => {
             stopModalMedia(projectModal);
+            syncProjectUrlParam(null);
             window.updateFloatingCtaVisibility?.();
         });
     }
@@ -622,6 +730,7 @@ function setSelectedServices(serviceList) {
         const match = wanted.has(btn.getAttribute('data-service'));
         btn.setAttribute('aria-pressed', match ? 'true' : 'false');
     });
+    updateWhatsAppPreviewAndLink();
 }
 
 function toggleInquiryService(btnEl) {
@@ -631,6 +740,7 @@ function toggleInquiryService(btnEl) {
     // Keep at least 1 pill selected so the inquiry always makes sense
     if (isPressed && allPressed.length <= 1) return;
     btnEl.setAttribute('aria-pressed', isPressed ? 'false' : 'true');
+    updateWhatsAppPreviewAndLink();
 }
 
 function setInquiryTimeline(btnEl) {
@@ -641,6 +751,7 @@ function setInquiryTimeline(btnEl) {
         b.setAttribute('aria-checked', active ? 'true' : 'false');
         b.setAttribute('tabindex', active ? '0' : '-1');
     });
+    updateWhatsAppPreviewAndLink();
 }
 
 function initTimelineRadiogroupKeyboard() {
@@ -670,6 +781,7 @@ function initTimelineRadiogroupKeyboard() {
 
 function selectServiceAndScroll(serviceName) {
     setSelectedServices([serviceName]);
+    updateWhatsAppPreviewAndLink();
     const cotizador = document.getElementById('cotizador');
     if (cotizador) cotizador.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
@@ -680,6 +792,8 @@ function selectPlanAndScroll(services, presetNote) {
     if (detailsInput && presetNote) {
         detailsInput.value = presetNote;
     }
+    updateWhatsAppPreviewAndLink();
+    trackEvent('plan_select', { services: Array.isArray(services) ? services.join(', ') : String(services) });
     const cotizador = document.getElementById('cotizador');
     if (cotizador) cotizador.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
 }
@@ -709,9 +823,21 @@ function buildConversationalMessage() {
     return msg;
 }
 
-function sendQuoteViaWhatsApp() {
-    const text = encodeURIComponent(buildConversationalMessage());
-    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${text}`;
+function updateWhatsAppPreviewAndLink() {
+    const message = buildConversationalMessage();
+    const preview = document.getElementById('whatsapp-message-preview');
+    if (preview) {
+        preview.textContent = message;
+    }
+    const link = document.getElementById('whatsapp-send-link');
+    if (link) {
+        link.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+    }
+}
+
+function sendQuoteViaWhatsApp(event) {
+    updateWhatsAppPreviewAndLink();
+    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildConversationalMessage())}`;
     const btnLabel = document.getElementById('whatsapp-send-label');
     if (btnLabel) {
         clearTimeout(sendQuoteTimer);
@@ -720,10 +846,22 @@ function sendQuoteViaWhatsApp() {
             btnLabel.textContent = 'Conversar por WhatsApp';
         }, 1800);
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    trackEvent('whatsapp_quote_click', {
+        services: getSelectedServices().join(', '),
+        timeline: selectedTimeline
+    });
+    if (!event) {
+        const link = document.getElementById('whatsapp-send-link');
+        if (link) {
+            link.click();
+        } else {
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    }
 }
 
-function sendDirectWhatsApp() {
+function sendDirectWhatsApp(locationLabel = 'direct') {
+    trackEvent('whatsapp_direct_click', { location: locationLabel });
     const msg = encodeURIComponent('Hola Pedro, vi los trabajos de xDiciTech y me gustaría conversar sobre una idea para mi negocio.');
     window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, '_blank', 'noopener,noreferrer');
 }
@@ -732,11 +870,18 @@ function sendDirectWhatsApp() {
 // 6. INICIALIZACIÓN
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
+    captureUtmParams();
     initNativeDialogs();
     initTimelineRadiogroupKeyboard();
     renderDualMarquee();
     updateFilterCounts();
     renderPortfolio('all');
+
+    const nameInput = document.getElementById('quote-name');
+    const detailsInput = document.getElementById('quote-details');
+    if (nameInput) nameInput.addEventListener('input', updateWhatsAppPreviewAndLink);
+    if (detailsInput) detailsInput.addEventListener('input', updateWhatsAppPreviewAndLink);
+    updateWhatsAppPreviewAndLink();
 
     window.observeRevealElements?.();
     window.initHeroMagnet?.();
@@ -745,6 +890,17 @@ document.addEventListener('DOMContentLoaded', () => {
     window.initStickyStackCards?.();
     window.initScrollProgress?.();
     window.initScrollFloatingCta?.();
+
+    const params = new URLSearchParams(window.location.search);
+    const deepKey = params.get('proyecto') || params.get('p');
+    if (deepKey) {
+        const match = findProjectByKey(deepKey);
+        if (match) {
+            const sec = document.getElementById('proyectos');
+            if (sec) sec.scrollIntoView({ behavior: 'auto' });
+            openProjectModal(match.id);
+        }
+    }
 });
 
 document.addEventListener('keydown', (e) => {
@@ -758,6 +914,8 @@ window.onCardVideoPointerEnter = onCardVideoPointerEnter;
 window.onCardVideoPointerLeave = onCardVideoPointerLeave;
 window.openProjectModal = openProjectModal;
 window.closeProjectModal = closeProjectModal;
+window.copyProjectLink = copyProjectLink;
+window.trackEvent = trackEvent;
 window.toggleMobileMenu = toggleMobileMenu;
 window.toggleInquiryService = toggleInquiryService;
 window.setInquiryTimeline = setInquiryTimeline;

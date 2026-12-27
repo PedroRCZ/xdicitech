@@ -311,9 +311,9 @@ function initAboutScrubText() {
 
     readScrub = (vh) => {
         const rect = section.getBoundingClientRect();
-        const start = vh * 0.85;
-        const end = vh * 0.18;
-        const rawProgress = (start - rect.top) / Math.max(start - end + rect.height * 0.35, 1);
+        const start = vh * 0.88;
+        const end = vh * 0.28;
+        const rawProgress = (start - rect.top) / Math.max(start - end + rect.height * 0.22, 1);
         const progress = Math.min(Math.max(rawProgress, 0), 1);
         const litCount = Math.floor(progress * total);
         return litCount === lastLitCount ? null : litCount;
@@ -324,7 +324,7 @@ function initAboutScrubText() {
         const to = lastLitCount === -1 ? total - 1 : Math.max(lastLitCount, litCount);
         const upper = Math.min(to, total - 1);
         for (let i = Math.max(from, 0); i <= upper; i++) {
-            charSpans[i].style.opacity = i <= litCount ? '1' : '0.2';
+            charSpans[i].style.opacity = i <= litCount ? '1' : '0.35';
         }
         lastLitCount = litCount;
     };

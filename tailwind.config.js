@@ -2,6 +2,7 @@ module.exports = {
     content: [
         './index.html',
         './404.html',
+        './bio.html',
         './js/app.js'
     ],
     future: {

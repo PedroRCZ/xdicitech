@@ -36,8 +36,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Kanit:wght@300;500;600;700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261226c">
-    <link rel="stylesheet" href="css/styles.css?v=20261226c">
+    <link rel="stylesheet" href="css/tailwind.min.css?v=20261227a">
+    <link rel="stylesheet" href="css/styles.css?v=20261227a">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -78,6 +78,64 @@
                 { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Monitoreo Inteligente para Locales" } }
             ]
         }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "¿Cuánto cuesta un video comercial o una página web?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Cada presupuesto se arma a la medida de lo que realmente necesitas: la duración de tu video o si buscas una página informativa, un catálogo con pedidos a WhatsApp o un sistema más completo. Escríbeme abajo y te doy opciones claras, con precio cerrado y sin letras pequeñas."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿En cuántos días entregan el trabajo?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Un video comercial para redes toma entre 3 y 6 días hábiles incluyendo revisiones. Una página web o catálogo digital queda listo entre 5 y 10 días hábiles. Si es un proyecto grande, acordamos entregas paso a paso desde el primer día."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Trabajan con negocios fuera de Machala?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Por supuesto. Estamos en Machala (El Oro) para reuniones presenciales e instalación de equipos en la provincia, y trabajamos a distancia sin complicaciones con negocios de Guayaquil, Quito, Cuenca y otros países."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "¿Qué necesito tener listo para empezar?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Solo contarnos qué vendes y qué te gustaría lograr. Si ya tienes logo o fotos de tus productos las usamos; y si estás empezando desde cero, nosotros nos encargamos del diseño y los textos por ti."
+                }
+            }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Portafolio de xDiciTech",
+        "itemListOrder": "https://schema.org/ItemListOrderAscending",
+        "numberOfItems": 7,
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Vuelve — Tarjetas de Clientes y Regalos", "url": "https://vuelv.web.app/landing" },
+            { "@type": "ListItem", "position": 2, "name": "Space Print 3D — Catálogo y Cotizador", "url": "https://spaceprint3d.run.place/" },
+            { "@type": "ListItem", "position": 3, "name": "Books Shop — Librería & Cafetería Asiática", "url": "https://books-shop-ec.web.app/" },
+            { "@type": "ListItem", "position": 4, "name": "Machala \"Incursión\" (Doomsday)", "url": "https://www.instagram.com/reel/DhRtdX2tzTQ/" },
+            { "@type": "ListItem", "position": 5, "name": "Machala \"Upside Down\"", "url": "https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/" },
+            { "@type": "ListItem", "position": 6, "name": "Comercial \"Videos Imposibles\"", "url": "https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/" },
+            { "@type": "ListItem", "position": 7, "name": "Cinemática 3D \"Spartan Resting\"", "url": "https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/" }
+        ]
     }
     </script>
 </head>
@@ -122,6 +180,7 @@
                 <nav class="hidden md:flex flex-1 items-center justify-between text-base lg:text-[1.3rem] max-w-4xl ml-auto" aria-label="Navegación principal">
                     <a href="#estudio" class="hero-nav-link py-1">Estudio</a>
                     <a href="#servicios" class="hero-nav-link py-1">Servicios</a>
+                    <a href="#planes" class="hero-nav-link py-1">Planes</a>
                     <a href="#proyectos" class="hero-nav-link py-1">Proyectos</a>
                     <a href="#cotizador" class="hero-nav-link py-1">Hablemos</a>
                 </nav>
@@ -138,7 +197,7 @@
 
             <!-- Giant Display Wordmark -->
             <div class="relative z-10 overflow-hidden mt-4 sm:mt-3 md:-mt-2">
-                <h1 class="hero-heading hero-wordmark hero-anim-title">XDICITECH</h1>
+                <h1 class="hero-heading hero-wordmark hero-anim-title">XDICITECH<span class="sr-only"> — Estudio de Videos Comerciales, Diseño 3D y Páginas Web en Machala, Ecuador</span></h1>
             </div>
 
             <!-- Floating Magnetic 3D Character Centerpiece: Pedro Cruz 3D Avatar -->
@@ -160,13 +219,17 @@
                 </div>
             </div>
 
-            <!-- Hero Bottom Bar: Clear Value Blurb (Left) + Signature CTA (Right) -->
+            <!-- Hero Bottom Bar: Clear Value Blurb (Left) + Dual CTAs (Right) -->
             <div class="relative z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-7 sm:pb-8 md:pb-10">
                 <p class="hero-anim-blurb font-display font-light uppercase tracking-wide leading-snug text-[#C8C8D0] text-xs sm:text-sm md:text-base lg:text-lg max-w-[270px] sm:max-w-[250px] md:max-w-[285px]">
                     Videos con calidad de cine, diseño 3D y páginas web rápidas creadas para que tu marca destaque y venda más.
                 </p>
 
-                <div class="hero-anim-cta self-start sm:self-end">
+                <div class="hero-anim-cta self-start sm:self-end flex flex-wrap items-center gap-3">
+                    <a href="#proyectos" class="btn-press cta-outline-pill">
+                        <span>Ver proyectos</span>
+                        <svg viewBox="0 0 24 24" class="icon-arrow-right w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                    </a>
                     <a href="#cotizador" class="btn-press cta-signature">
                         <span>Hablemos</span>
                         <svg viewBox="0 0 24 24" class="icon-arrow-up-right w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
@@ -374,6 +437,7 @@
                             <div>
                                 <span class="font-mono text-xs font-bold text-[#C23B00] uppercase">VIDEO Y ANUNCIOS</span>
                                 <h4 class="font-display font-bold text-2xl uppercase text-[#09090B] mt-2">Impacto en Redes</h4>
+                                <p class="font-mono text-[11px] font-semibold text-[#C23B00] mt-1">Entrega: 3–6 días hábiles · Precio cerrado</p>
                                 <p class="text-sm text-[#27272D] mt-2 mb-5">
                                     Ideal para lanzar un producto, destacar frente a la competencia o atraer clientes con videos que nadie pasa de largo.
                                 </p>
@@ -397,6 +461,7 @@
                                     <span class="px-2.5 py-0.5 rounded-full bg-[#FF4D00] text-[#050505] font-mono text-[10px] font-bold">MÁS ELEGIDO</span>
                                 </div>
                                 <h4 class="font-display font-bold text-2xl uppercase text-white mt-2">Página Web + WhatsApp</h4>
+                                <p class="font-mono text-[11px] font-semibold text-[#FF6A26] mt-1">Entrega: 5–10 días hábiles · Precio cerrado</p>
                                 <p class="text-sm text-[#C8C8D0] mt-2 mb-5">
                                     Tu negocio abierto día y noche para mostrar lo que vendes con nivel profesional y recibir pedidos listos en tu celular.
                                 </p>
@@ -417,6 +482,7 @@
                             <div>
                                 <span class="font-mono text-xs font-bold text-[#1D4ED8] uppercase">PROYECTO COMPLETO</span>
                                 <h4 class="font-display font-bold text-2xl uppercase text-[#09090B] mt-2">Marca, Web y Tecnología</h4>
+                                <p class="font-mono text-[11px] font-semibold text-[#1D4ED8] mt-1">Entrega por fases · Propuesta en 24h</p>
                                 <p class="text-sm text-[#27272D] mt-2 mb-5">
                                     Para empresas que quieren renovarse por completo: nueva imagen, campaña de videos, sistema a medida o monitoreo.
                                 </p>
@@ -465,6 +531,17 @@
 
                 <!-- Sticky Stacking Cards Container -->
                 <div id="portfolio-stack" class="relative"></div>
+                <noscript>
+                    <ul class="space-y-4 text-sm text-[#C8C8D0] border-t border-white/15 pt-8">
+                        <li><a href="https://vuelv.web.app/landing" class="text-white underline">Vuelve — Tarjetas de Clientes y Regalos</a>: sistema de fidelización con código QR, Google Wallet y tarjetas de regalo.</li>
+                        <li><a href="https://spaceprint3d.run.place/" class="text-white underline">Space Print 3D — Catálogo y Cotizador</a>: tienda en línea con más de 65 productos, visor 3D y pedidos a WhatsApp.</li>
+                        <li><a href="https://books-shop-ec.web.app/" class="text-white underline">Books Shop — Librería &amp; Cafetería Asiática</a>: sitio editorial en Machala y Pasaje con pedidos directo a WhatsApp.</li>
+                        <li><a href="https://www.instagram.com/reel/DhRtdX2tzTQ/" class="text-white underline">Machala "Incursión" (Doomsday)</a>: pieza VFX e IA generativa ambientada en Machala y Puerto Bolívar.</li>
+                        <li><a href="https://www.instagram.com/xdicitech/reel/DRh56HCjPyJ/" class="text-white underline">Machala "Upside Down"</a>: campaña viral VFX sobre el monumento más famoso de Machala.</li>
+                        <li><a href="https://www.instagram.com/xdicitech/reel/DQwlkVujSMD/" class="text-white underline">Comercial "Videos Imposibles"</a>: anuncio publicitario cinematográfico creado en estudio digital.</li>
+                        <li><a href="https://www.instagram.com/xdicitech/reel/DbHoou8OMe9/" class="text-white underline">Cinemática 3D "Spartan Resting"</a>: animación 3D con iluminación realista y diseño sonoro.</li>
+                    </ul>
+                </noscript>
             </div>
         </section>
 
@@ -544,7 +621,7 @@
                     </p>
 
                     <div class="pt-4 space-y-3 border-t border-white/12 max-w-sm">
-                        <button type="button" onclick="sendDirectWhatsApp()" class="btn-press w-full flex items-center justify-between py-2.5 text-sm text-[#F5F5F7] hover:text-[#34D399] transition-colors cursor-pointer">
+                        <a href="https://wa.me/593998985649?text=Hola%20Pedro%2C%20vi%20los%20trabajos%20de%20xDiciTech%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20idea%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_direct_click', { location: 'cotizador' })" class="btn-press w-full flex items-center justify-between py-2.5 text-sm text-[#F5F5F7] hover:text-[#34D399] transition-colors cursor-pointer">
                             <span class="inline-flex items-center gap-2.5">
                                 <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#10B981] shrink-0" aria-hidden="true">
                                     <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
@@ -552,7 +629,7 @@
                                 <span>WhatsApp · Chat directo</span>
                             </span>
                             <svg viewBox="0 0 24 24" class="icon-arrow-up-right w-3.5 h-3.5 text-[#8A8A96] shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-                        </button>
+                        </a>
 
                         <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-between py-2.5 text-sm text-[#F5F5F7] hover:text-[#FF6A26] transition-colors">
                             <span class="inline-flex items-center gap-2.5">
@@ -644,19 +721,31 @@
                         </div>
                     </div>
 
+                    <!-- Vista previa en vivo del mensaje a WhatsApp -->
+                    <div class="rounded-[20px] bg-[#0C0C0E] border border-white/12 p-4 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-[#8A8A96]">Vista previa del mensaje a WhatsApp</span>
+                            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#34D399]">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                                <span>Listo para enviar</span>
+                            </span>
+                        </div>
+                        <p id="whatsapp-message-preview" class="text-xs sm:text-sm text-[#C8C8D0] whitespace-pre-line leading-relaxed"></p>
+                    </div>
+
                     <!-- Submit Row -->
                     <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <p class="text-xs text-[#8A8A96]">
                             Te respondo personalmente en menos de 24 horas.
                         </p>
 
-                        <button type="button" onclick="sendQuoteViaWhatsApp()" class="btn-press cta-signature px-8 py-4 self-start sm:self-auto">
+                        <a id="whatsapp-send-link" href="https://wa.me/593998985649?text=Hola%20Pedro%2C%20vi%20la%20web%20de%20xDiciTech.%20Me%20interesa%20conversar%20sobre%3A%20Video%20comercial%20(esta%20semana)." target="_blank" rel="noopener noreferrer" onclick="sendQuoteViaWhatsApp(event)" class="btn-press cta-signature px-8 py-4 self-start sm:self-auto">
                             <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current shrink-0" aria-hidden="true">
                                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
                             </svg>
                             <span id="whatsapp-send-label">Conversar por WhatsApp</span>
                             <svg viewBox="0 0 24 24" class="icon-arrow-right w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -665,12 +754,12 @@
 
     <!-- Píldora Flotante WhatsApp -->
     <div id="floating-whatsapp-bar" class="floating-cta fixed z-40">
-        <button type="button" onclick="sendDirectWhatsApp()" aria-label="Hablar con Pedro Cruz por WhatsApp" class="btn-press w-14 h-14 sm:w-auto sm:h-12 sm:px-5 rounded-full bg-[#10B981] text-[#04130C] font-display font-bold uppercase tracking-wide text-xs sm:text-sm shadow-2xl shadow-black/70 inline-flex items-center justify-center gap-2 whitespace-nowrap">
+        <a href="https://wa.me/593998985649?text=Hola%20Pedro%2C%20vi%20los%20trabajos%20de%20xDiciTech%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20idea%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_direct_click', { location: 'floating' })" aria-label="Hablar con Pedro Cruz por WhatsApp" class="btn-press w-14 h-14 sm:w-auto sm:h-12 sm:px-5 rounded-full bg-[#10B981] text-[#04130C] font-display font-bold uppercase tracking-wide text-xs sm:text-sm shadow-2xl shadow-black/70 inline-flex items-center justify-center gap-2 whitespace-nowrap">
             <svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-5 sm:h-5 fill-current shrink-0" aria-hidden="true">
                 <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
             </svg>
             <span class="hidden sm:inline">WhatsApp directo</span>
-        </button>
+        </a>
     </div>
 
     <!-- Footer Monumental -->
@@ -688,12 +777,13 @@
                 <a href="#estudio" class="hover:text-white transition-colors">Estudio</a>
                 <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
                 <a href="#proyectos" class="hover:text-white transition-colors">Proyectos</a>
-                <button type="button" onclick="sendDirectWhatsApp()" class="hover:text-[#34D399] inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                <a href="/bio" class="hover:text-white transition-colors">Bio IG</a>
+                <a href="https://wa.me/593998985649?text=Hola%20Pedro%2C%20vi%20los%20trabajos%20de%20xDiciTech%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20idea%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" onclick="trackEvent('whatsapp_direct_click', { location: 'footer' })" class="hover:text-[#34D399] inline-flex items-center gap-1.5 transition-colors cursor-pointer">
                     <svg viewBox="0 0 24 24" class="w-4 h-4 fill-[#10B981] shrink-0" aria-hidden="true">
                         <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43ZM12.07 21.85h-.01a9.89 9.89 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.87 9.87 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.97 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
                     </svg>
                     <span>WhatsApp</span>
-                </button>
+                </a>
                 <a href="https://www.instagram.com/xdicitech/" target="_blank" rel="noopener noreferrer" class="hover:text-[#FF6A26] inline-flex items-center gap-1.5 transition-colors">
                     <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-[#FF4D00] shrink-0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -720,7 +810,7 @@
         </div>
     </dialog>
 
-    <script defer src="js/scroll-fx.js?v=20261226c"></script>
-    <script defer src="js/app.js?v=20261226d"></script>
+    <script defer src="js/scroll-fx.js?v=20261227a"></script>
+    <script defer src="js/app.js?v=20261227a"></script>
 </body>
 </html>

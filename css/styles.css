@@ -510,24 +510,35 @@ button, [role="button"] {
     }
 }
 
+@keyframes heroCenterReveal {
+    from {
+        opacity: 0.01;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .hero-anim-nav {
-    animation: refFadeDown 700ms var(--ease-ref) 0ms both;
+    animation: refFadeDown 420ms var(--ease-out) 0ms both;
 }
 
 .hero-anim-title {
-    animation: refFadeUp 700ms var(--ease-ref) 150ms both;
-}
-
-.hero-anim-blurb {
-    animation: refFadeUp 700ms var(--ease-ref) 350ms both;
-}
-
-.hero-anim-cta {
-    animation: refFadeUp 700ms var(--ease-ref) 500ms both;
+    animation: refFadeUp 480ms var(--ease-out) 40ms both;
 }
 
 .hero-anim-centerpiece {
-    animation: refFadeUp 750ms var(--ease-ref) 580ms both;
+    animation: heroCenterReveal 520ms var(--ease-out) 90ms both;
+}
+
+.hero-anim-blurb {
+    animation: refFadeUp 480ms var(--ease-out) 140ms both;
+}
+
+.hero-anim-cta {
+    animation: refFadeUp 480ms var(--ease-out) 190ms both;
 }
 
 /* --------------------------------------------------------------------------
@@ -642,7 +653,7 @@ button, [role="button"] {
 
 /* Scroll-Scrubbed Character Reveal */
 .scrub-char {
-    opacity: 0.2;
+    opacity: 0.35;
     transition: opacity 90ms linear;
 }
 
